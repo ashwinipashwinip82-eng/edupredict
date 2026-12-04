@@ -1,0 +1,246 @@
+{% extends "base.html" %}
+
+{% block title %}Student Registration - EduPredict Educational Analytics Platform{% endblock %}
+
+{% block content %}
+<div class="row justify-content-center py-5">
+  <div class="col-md-10 col-lg-8">
+    <div class="card shadow-lg rounded-4 overflow-hidden" style="border: 1.5px solid #cbd5e1;">
+      <!-- Formal Oxford Academic Header -->
+      <div class="p-4 text-center text-white" style="background-color: #0a192f; border-bottom: 2px solid #1e3a8a;">
+        <div class="rounded-circle p-3 d-inline-flex align-items-center justify-content-center mb-2" style="width: 60px; height: 60px; background-color: rgba(255, 255, 255, 0.1); border: 1.5px solid rgba(255, 255, 255, 0.2);">
+          <i class="fa-solid fa-user-graduate fa-2x" style="color: #93c5fd;"></i>
+        </div>
+        <h4 class="fw-bold mb-1">Student Account Registration</h4>
+        <p class="small mb-0" style="color: #cbd5e1 !important;">Create your student profile to access learning interest predictions, teaching methodology analysis, and smart recommendations.</p>
+      </div>
+
+      <div class="card-body p-4 p-md-5 bg-white">
+        <!-- Security Clarification Notice -->
+        <div class="p-2 px-3 mb-4 rounded-3 d-flex align-items-center gap-2" style="background-color: #eff6ff; border: 1.5px solid #bfdbfe;">
+          <i class="fa-solid fa-circle-info text-primary"></i>
+          <small class="text-dark fw-semibold" style="font-size: 0.8rem;">
+            Student accounts are automatically assigned the <strong>STUDENT</strong> role. Access personalized predictions, learning recommendations, and assessment history.
+          </small>
+        </div>
+
+        <form method="POST" action="{{ url_for('register') }}" onsubmit="return validatePasswords()">
+          <div class="row g-3">
+            <!-- Full Name -->
+            <div class="col-md-6">
+              <label for="full_name" class="form-label fw-bold text-dark" style="font-size: 0.9rem;">Full Name <span class="text-danger">*</span></label>
+              <div class="input-group">
+                <span class="input-group-text bg-light text-muted border-end-0" style="border: 1.5px solid #cbd5e1; border-right: none;"><i class="fa-solid fa-user"></i></span>
+                <input type="text" class="form-control border-start-0 ps-0" id="full_name" name="full_name" 
+                       placeholder="e.g. Anita Sharma" required value="{{ form.get('full_name', '') if form else '' }}"
+                       style="border: 1.5px solid #cbd5e1; border-left: none;">
+              </div>
+            </div>
+
+            <!-- Student ID / Register Number -->
+            <div class="col-md-6">
+              <label for="student_reg_no" class="form-label fw-bold text-dark" style="font-size: 0.9rem;">Student ID / Register No. <span class="text-danger">*</span></label>
+              <div class="input-group">
+                <span class="input-group-text bg-light text-muted border-end-0" style="border: 1.5px solid #cbd5e1; border-right: none;"><i class="fa-solid fa-id-card"></i></span>
+                <input type="text" class="form-control border-start-0 ps-0" id="student_reg_no" name="student_reg_no" 
+                       placeholder="e.g. MCA2026-042" required value="{{ form.get('student_reg_no', '') if form else '' }}"
+                       style="border: 1.5px solid #cbd5e1; border-left: none;">
+              </div>
+            </div>
+
+            <!-- Email Address -->
+            <div class="col-12">
+              <label for="email" class="form-label fw-bold text-dark" style="font-size: 0.9rem;">Institutional / Student Email <span class="text-danger">*</span></label>
+              <div class="input-group">
+                <span class="input-group-text bg-light text-muted border-end-0" style="border: 1.5px solid #cbd5e1; border-right: none;"><i class="fa-solid fa-envelope"></i></span>
+                <input type="email" class="form-control border-start-0 ps-0" id="email" name="email" 
+                       placeholder="e.g. anita.sharma@college.edu" required value="{{ form.get('email', '') if form else '' }}"
+                       style="border: 1.5px solid #cbd5e1; border-left: none;">
+              </div>
+            </div>
+
+            <!-- Education Level -->
+            <div class="col-md-4">
+              <label for="education_level" class="form-label fw-bold text-dark" style="font-size: 0.9rem;">Education Level <span class="text-danger">*</span></label>
+              <select class="form-select" id="education_level" name="education_level" required style="border: 1.5px solid #cbd5e1;">
+                <option value="Postgraduate" selected>Postgraduate (PG)</option>
+                <option value="Undergraduate">Undergraduate (UG)</option>
+                <option value="Diploma">Diploma / Polytechnic</option>
+              </select>
+            </div>
+
+            <!-- Course Category -->
+            <div class="col-md-4">
+              <label for="course_category" class="form-label fw-bold text-dark" style="font-size: 0.9rem;">Course Category <span class="text-danger">*</span></label>
+              <select class="form-select" id="course_category" name="course_category" required onchange="filterCourses()" style="border: 1.5px solid #cbd5e1;">
+                <option value="Computer Applications" selected>Computer Applications</option>
+                <option value="Engineering">Engineering &amp; Technology</option>
+                <option value="Other">Management, Commerce &amp; Other</option>
+              </select>
+            </div>
+
+            <!-- Enrolled Course / Degree -->
+            <div class="col-md-4">
+              <label for="course" class="form-label fw-bold text-dark" style="font-size: 0.9rem;">Enrolled Degree / Course <span class="text-danger">*</span></label>
+              <select class="form-select" id="course" name="course" required style="border: 1.5px solid #cbd5e1;">
+                <!-- Computer Applications -->
+                <optgroup label="Computer Applications" class="opt-comp-app">
+                  <option value="Master of Computer Applications (MCA)" selected>Master of Computer Applications (MCA)</option>
+                  <option value="Bachelor of Computer Applications (BCA)">Bachelor of Computer Applications (BCA)</option>
+                  <option value="B.Sc. Computer Science">B.Sc. Computer Science</option>
+                  <option value="M.Sc. Computer Science">M.Sc. Computer Science</option>
+                  <option value="B.Sc. Information Technology">B.Sc. Information Technology</option>
+                  <option value="M.Sc. Information Technology">M.Sc. Information Technology</option>
+                  <option value="B.Tech Computer Science">B.Tech Computer Science</option>
+                  <option value="M.Tech Computer Science">M.Tech Computer Science</option>
+                  <option value="Diploma in Computer Science">Diploma in Computer Science</option>
+                </optgroup>
+                <!-- Engineering -->
+                <optgroup label="Engineering & Technology" class="opt-eng">
+                  <option value="Computer Science & Engineering (B.E./B.Tech)">Computer Science &amp; Engineering (CSE)</option>
+                  <option value="Information Science & Engineering (B.E./B.Tech)">Information Science &amp; Engineering (ISE)</option>
+                  <option value="Information Technology (B.Tech)">Information Technology (IT)</option>
+                  <option value="Artificial Intelligence & Machine Learning (B.Tech)">Artificial Intelligence &amp; ML (AIML)</option>
+                  <option value="Data Science (B.Tech)">Data Science (B.Tech)</option>
+                  <option value="Cyber Security (B.Tech)">Cyber Security (B.Tech)</option>
+                  <option value="Electronics & Communication Engineering (B.E./B.Tech)">Electronics &amp; Communication (ECE)</option>
+                  <option value="Electrical & Electronics Engineering (B.E./B.Tech)">Electrical &amp; Electronics (EEE)</option>
+                  <option value="Mechanical Engineering (B.E./B.Tech)">Mechanical Engineering</option>
+                  <option value="Civil Engineering (B.E./B.Tech)">Civil Engineering</option>
+                </optgroup>
+                <!-- Other -->
+                <optgroup label="Other Disciplines" class="opt-other">
+                  <option value="Bachelor of Business Administration (BBA)">Bachelor of Business Administration (BBA)</option>
+                  <option value="Bachelor of Commerce (B.Com)">Bachelor of Commerce (B.Com)</option>
+                  <option value="Bachelor of Arts (BA)">Bachelor of Arts (BA)</option>
+                  <option value="Master of Arts (MA)">Master of Arts (MA)</option>
+                  <option value="Bachelor of Science - Other (B.Sc.)">Bachelor of Science - Other</option>
+                  <option value="Master of Science - Other (M.Sc.)">Master of Science - Other</option>
+                </optgroup>
+              </select>
+            </div>
+
+            <!-- Year of Study -->
+            <div class="col-md-4">
+              <label for="year_of_study" class="form-label fw-bold text-dark" style="font-size: 0.9rem;">Year of Study <span class="text-danger">*</span></label>
+              <select class="form-select" id="year_of_study" name="year_of_study" required style="border: 1.5px solid #cbd5e1;">
+                <option value="1st Year">1st Year</option>
+                <option value="2nd Year" selected>2nd Year</option>
+                <option value="3rd Year">3rd Year</option>
+                <option value="4th Year">4th Year</option>
+              </select>
+            </div>
+
+            <!-- Preferred Language of Instruction (12 Options) -->
+            <div class="col-md-4">
+              <label for="preferred_language" class="form-label fw-bold text-dark" style="font-size: 0.9rem;">Preferred Instruction Language <span class="text-danger">*</span></label>
+              <select class="form-select" id="preferred_language" name="preferred_language" required style="border: 1.5px solid #cbd5e1;">
+                <option value="English" selected>English</option>
+                <option value="Kannada">Kannada</option>
+                <option value="Hindi">Hindi</option>
+                <option value="Tamil">Tamil</option>
+                <option value="Telugu">Telugu</option>
+                <option value="Malayalam">Malayalam</option>
+                <option value="Marathi">Marathi</option>
+                <option value="Bengali">Bengali</option>
+                <option value="Gujarati">Gujarati</option>
+                <option value="Punjabi">Punjabi</option>
+                <option value="Urdu">Urdu</option>
+                <option value="Other">Other Language</option>
+              </select>
+            </div>
+
+            <!-- Specialization -->
+            <div class="col-md-4">
+              <label for="specialization" class="form-label fw-bold text-dark" style="font-size: 0.9rem;">Specialization / Branch</label>
+              <input type="text" class="form-control" id="specialization" name="specialization" 
+                     placeholder="e.g. Software Development / Data Science" value="Computer Applications"
+                     style="border: 1.5px solid #cbd5e1;">
+            </div>
+
+            <!-- Age Group -->
+            <div class="col-md-6">
+              <label for="age_group" class="form-label fw-bold text-dark" style="font-size: 0.9rem;">Age Group <span class="text-danger">*</span></label>
+              <select class="form-select" id="age_group" name="age_group" required style="border: 1.5px solid #cbd5e1;">
+                <option value="22-25" selected>22-25 Years (Postgraduate Typical)</option>
+                <option value="18-21">18-21 Years (Undergraduate Typical)</option>
+                <option value="26-30">26-30 Years (Continuing Education)</option>
+              </select>
+            </div>
+
+            <!-- Gender -->
+            <div class="col-md-6">
+              <label for="gender" class="form-label fw-bold text-dark" style="font-size: 0.9rem;">Gender <span class="text-danger">*</span></label>
+              <select class="form-select" id="gender" name="gender" required style="border: 1.5px solid #cbd5e1;">
+                <option value="Male" selected>Male</option>
+                <option value="Female">Female</option>
+                <option value="Other">Other / Prefer not to say</option>
+              </select>
+            </div>
+
+            <!-- Password -->
+            <div class="col-md-6">
+              <label for="password" class="form-label fw-bold text-dark" style="font-size: 0.9rem;">Password <span class="text-danger">*</span></label>
+              <input type="password" class="form-control" id="password" name="password" 
+                     placeholder="Min. 6 characters" required minlength="6"
+                     style="border: 1.5px solid #cbd5e1;">
+            </div>
+
+            <!-- Confirm Password -->
+            <div class="col-md-6">
+              <label for="confirm_password" class="form-label fw-bold text-dark" style="font-size: 0.9rem;">Confirm Password <span class="text-danger">*</span></label>
+              <input type="password" class="form-control" id="confirm_password" name="confirm_password" 
+                     placeholder="Re-enter password" required minlength="6"
+                     style="border: 1.5px solid #cbd5e1;">
+            </div>
+
+            <div class="col-12 mt-4">
+              <button type="submit" class="btn btn-primary btn-lg w-100 fw-bold shadow-sm py-2" style="background-color: #1e40af; border-color: #1e40af;">
+                <i class="fa-solid fa-user-check me-2"></i> Register Student Account
+              </button>
+            </div>
+          </div>
+        </form>
+
+        <div class="text-center mt-4 pt-3 border-top" style="border-color: #cbd5e1 !important;">
+          <span class="text-muted small">Already have a student account?</span>
+          <a href="{{ url_for('student_login') }}" class="fw-bold ms-1 text-primary text-decoration-none">Student Sign In Here</a>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<script>
+  function validatePasswords() {
+    const p1 = document.getElementById('password').value;
+    const p2 = document.getElementById('confirm_password').value;
+    if (p1 !== p2) {
+      alert('Passwords do not match. Please re-enter your password carefully.');
+      return false;
+    }
+    return true;
+  }
+
+  function filterCourses() {
+    const cat = document.getElementById('course_category').value;
+    const courseSelect = document.getElementById('course');
+    const optgroups = courseSelect.querySelectorAll('optgroup');
+    
+    optgroups.forEach(group => {
+      if (cat === 'Engineering' && group.classList.contains('opt-eng')) {
+        group.style.display = '';
+        courseSelect.value = group.querySelector('option').value;
+      } else if (cat === 'Computer Applications' && group.classList.contains('opt-comp-app')) {
+        group.style.display = '';
+        courseSelect.value = group.querySelector('option').value;
+      } else if (cat === 'Other' && group.classList.contains('opt-other')) {
+        group.style.display = '';
+        courseSelect.value = group.querySelector('option').value;
+      } else {
+        group.style.display = 'none';
+      }
+    });
+  }
+</script>
+{% endblock %}

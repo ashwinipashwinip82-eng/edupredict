@@ -1,0 +1,38 @@
+{% extends "dashboard_base.html" %}
+
+{% block title %}Student Engagement - EduPredict{% endblock %}
+{% block header_title %}Student Engagement &amp; Behavioral Patterns{% endblock %}
+{% block breadcrumb %}Student Engagement{% endblock %}
+
+{% block content %}
+<div class="card shadow-sm border-0 rounded-4 overflow-hidden mb-4" style="border: 1.5px solid #e2e8f0 !important;">
+  <div class="card-header bg-white py-3 px-4 border-bottom">
+    <h5 class="fw-bold mb-0 text-dark"><i class="fa-solid fa-chart-line text-success me-2"></i>Cohort Engagement Indicators Across Interest Tiers</h5>
+  </div>
+  <div class="card-body p-4 bg-white">
+    <div class="row g-4">
+      <div class="col-md-4">
+        <div class="p-3 rounded-4 border text-center bg-light">
+          <h6 class="text-muted fw-bold small text-uppercase">High Interest Tier</h6>
+          <h2 class="fw-bold text-success">88.5%</h2>
+          <small class="text-muted">Avg Attendance &bull; 12.4 hrs/wk study</small>
+        </div>
+      </div>
+      <div class="col-md-4">
+        <div class="p-3 rounded-4 border text-center bg-light">
+          <h6 class="text-muted fw-bold small text-uppercase">Medium Interest Tier</h6>
+          <h2 class="fw-bold text-warning">76.2%</h2>
+          <small class="text-muted">Avg Attendance &bull; 7.8 hrs/wk study</small>
+        </div>
+      </div>
+      <div class="col-md-4">
+        <div class="p-3 rounded-4 border text-center bg-light">
+          <h6 class="text-muted fw-bold small text-uppercase">Low / At-Risk Tier</h6>
+          <h2 class="fw-bold text-danger">58.4%</h2>
+          <small class="text-muted">Avg Attendance &bull; 3.2 hrs/wk study</small>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+{% endblock %}

@@ -1,0 +1,230 @@
+{% extends "dashboard_base.html" %}
+
+{% block title %}Student Dashboard - EduPredict{% endblock %}
+{% block header_title %}Student Personal Dashboard{% endblock %}
+{% block breadcrumb %}Student Portal{% endblock %}
+
+{% block content %}
+<!-- Welcome Banner -->
+<div class="dashboard-header-card p-4 mb-4">
+  <div class="row align-items-center g-3">
+    <div class="col-lg-8">
+      <div class="d-flex align-items-center gap-2 mb-2">
+        <span class="badge px-3 py-1 rounded-pill" style="background-color: rgba(255,255,255,0.2); font-size: 0.75rem; letter-spacing: 0.05em; font-weight: 700;">
+          <i class="fa-solid fa-graduation-cap me-1"></i> STUDENT PORTAL
+        </span>
+        <span class="badge bg-light text-dark px-2 py-1 rounded-pill small">
+          {{ profile.course if profile else 'Computer Applications' }} &bull; {{ profile.year_of_study if profile else '2nd Year' }}
+        </span>
+      </div>
+      <h2 class="fw-bold mb-2 text-white">Welcome back, {{ profile.full_name if profile else session.get('user_name', 'Student') }}!</h2>
+      <p class="text-light-emphasis mb-0" style="font-size: 0.95rem; max-width: 680px; color: #cbd5e1;">
+        Access personalized learning interest predictions, explore optimal teaching methodologies aligned with Bloom's Taxonomy, and monitor your academic indicators.
+      </p>
+    </div>
+    <div class="col-lg-4 text-lg-end">
+      <a href="{{ url_for('student_assessment') }}" class="btn btn-warning btn-lg fw-bold px-4 py-2 shadow-sm rounded-3 text-dark">
+        <i class="fa-solid fa-clipboard-check me-2"></i> Start Learning Assessment
+      </a>
+    </div>
+  </div>
+</div>
+
+<!-- Quick Statistic Cards (4 Modern Cards) -->
+<div class="row g-3 mb-4">
+  <div class="col-sm-6 col-xl-3">
+    <div class="stat-card h-100 p-3">
+      <div class="d-flex align-items-center justify-content-between mb-2">
+        <span class="stat-card-title">Completed Assessments</span>
+        <div class="stat-card-icon icon-blue">
+          <i class="fa-solid fa-chart-simple"></i>
+        </div>
+      </div>
+      <div class="stat-card-value text-primary">{{ history|length }}</div>
+      <small class="text-muted"><i class="fa-solid fa-clock-rotate-left text-primary me-1"></i> Recorded evaluations</small>
+    </div>
+  </div>
+
+  <div class="col-sm-6 col-xl-3">
+    <div class="stat-card h-100 p-3">
+      <div class="d-flex align-items-center justify-content-between mb-2">
+        <span class="stat-card-title">Latest Interest Status</span>
+        <div class="stat-card-icon icon-emerald">
+          <i class="fa-solid fa-brain"></i>
+        </div>
+      </div>
+      <div class="stat-card-value text-success">
+        {% if history and history[0].predicted_interest %}
+          {{ history[0].predicted_interest }}
+        {% else %}
+          Active
+        {% endif %}
+      </div>
+      <small class="text-muted">
+        {% if history and history[0].confidence %}
+          {{ (history[0].confidence * 100)|round(1) }}% Model Confidence
+        {% else %}
+          Ready for Assessment
+        {% endif %}
+      </small>
+    </div>
+  </div>
+
+  <div class="col-sm-6 col-xl-3">
+    <div class="stat-card h-100 p-3">
+      <div class="d-flex align-items-center justify-content-between mb-2">
+        <span class="stat-card-title">Top Recommended Method</span>
+        <div class="stat-card-icon icon-indigo">
+          <i class="fa-solid fa-wand-magic-sparkles"></i>
+        </div>
+      </div>
+      <div class="stat-card-value" style="font-size: 1.3rem;">
+        {% if history and history[0].primary_methodology %}
+          {{ history[0].primary_methodology }}
+        {% else %}
+          Project-Based
+        {% endif %}
+      </div>
+      <small class="text-muted"><i class="fa-solid fa-award text-warning me-1"></i> Bloom's Optimized</small>
+    </div>
+  </div>
+
+  <div class="col-sm-6 col-xl-3">
+    <div class="stat-card h-100 p-3">
+      <div class="d-flex align-items-center justify-content-between mb-2">
+        <span class="stat-card-title">Enrolled Curriculum</span>
+        <div class="stat-card-icon icon-amber">
+          <i class="fa-solid fa-book-open"></i>
+        </div>
+      </div>
+      <div class="stat-card-value text-dark" style="font-size: 1.25rem;">
+        {{ profile.course if profile else 'MCA' }}
+      </div>
+      <small class="text-muted"><i class="fa-solid fa-language text-info me-1"></i> {{ profile.preferred_language if profile and profile.preferred_language else 'English' }}</small>
+    </div>
+  </div>
+</div>
+
+<!-- Main Dashboard Grid -->
+<div class="row g-4 mb-4">
+  <!-- Left Column: Recent Predictions Table & Actions -->
+  <div class="col-lg-8">
+    <div class="card shadow-sm border-0 rounded-4 overflow-hidden h-100" style="border: 1.5px solid #e2e8f0 !important;">
+      <div class="card-header bg-white py-3 px-4 d-flex justify-content-between align-items-center border-bottom">
+        <h5 class="fw-bold mb-0 text-dark">
+          <i class="fa-solid fa-clock-rotate-left text-primary me-2"></i>My Recent Learning Predictions
+        </h5>
+        <a href="{{ url_for('student_history') }}" class="btn btn-sm btn-outline-primary rounded-pill px-3 fw-semibold">
+          View All History
+        </a>
+      </div>
+      <div class="card-body p-0">
+        {% if history %}
+        <div class="table-responsive">
+          <table class="table table-hover align-middle mb-0">
+            <thead class="table-light text-secondary small text-uppercase">
+              <tr>
+                <th class="ps-4">Subject</th>
+                <th>Academic Score</th>
+                <th>Study Hrs</th>
+                <th>Attendance</th>
+                <th>Predicted Interest</th>
+                <th>Confidence</th>
+                <th class="pe-4">Primary Method</th>
+              </tr>
+            </thead>
+            <tbody>
+              {% for h in history[:5] %}
+              <tr>
+                <td class="ps-4 fw-bold text-dark">{{ h.subject }}</td>
+                <td>{{ h.prior_marks }}%</td>
+                <td>{{ h.study_hours }} hrs/wk</td>
+                <td>{{ h.attendance }}%</td>
+                <td>
+                  <span class="badge {% if h.predicted_interest == 'High' %}bg-success-subtle text-success{% elif h.predicted_interest == 'Medium' %}bg-warning-subtle text-warning-emphasis{% else %}bg-danger-subtle text-danger{% endif %} rounded-pill px-2 py-1 fw-bold">
+                    {{ h.predicted_interest }}
+                  </span>
+                </td>
+                <td class="fw-semibold text-muted">
+                  {{ (h.confidence * 100)|round(1) if h.confidence else 'N/A' }}%
+                </td>
+                <td class="pe-4">
+                  <span class="badge bg-primary-subtle text-primary rounded-pill px-2 py-1">
+                    {{ h.primary_methodology }}
+                  </span>
+                </td>
+              </tr>
+              {% endfor %}
+            </tbody>
+          </table>
+        </div>
+        {% else %}
+        <div class="text-center py-5 px-4">
+          <div class="rounded-circle d-inline-flex align-items-center justify-content-center p-3 mb-3" style="background: #eff6ff; width: 64px; height: 64px;">
+            <i class="fa-solid fa-clipboard-question fa-2x text-primary"></i>
+          </div>
+          <h5 class="fw-bold text-dark">No Predictions Recorded Yet</h5>
+          <p class="text-muted small mx-auto" style="max-width: 420px;">
+            You have not completed any learning assessments yet. Take your first assessment to discover your predicted interest and optimal pedagogical strategy.
+          </p>
+          <a href="{{ url_for('student_assessment') }}" class="btn btn-primary fw-bold px-4 py-2 rounded-3 shadow-sm">
+            <i class="fa-solid fa-play me-1"></i> Start First Assessment
+          </a>
+        </div>
+        {% endif %}
+      </div>
+    </div>
+  </div>
+
+  <!-- Right Column: Student Profile Snapshot & Quick Links -->
+  <div class="col-lg-4">
+    <div class="card shadow-sm border-0 rounded-4 p-4 h-100" style="border: 1.5px solid #e2e8f0 !important; background: #ffffff;">
+      <h5 class="fw-bold text-dark mb-3">
+        <i class="fa-solid fa-id-card-clip text-primary me-2"></i>Academic Profile
+      </h5>
+      
+      <div class="d-flex align-items-center gap-3 p-3 rounded-3 mb-3" style="background: #f8fafc; border: 1px solid #e2e8f0;">
+        <div class="rounded-circle d-flex align-items-center justify-content-center text-white fw-bold shadow-sm"
+             style="width: 50px; height: 50px; background-color: #1e40af; font-size: 1.4rem;">
+          {{ profile.full_name[0]|upper if profile and profile.full_name else 'S' }}
+        </div>
+        <div class="overflow-hidden">
+          <h6 class="fw-bold mb-0 text-dark text-truncate">{{ profile.full_name if profile else 'Student' }}</h6>
+          <small class="text-muted d-block">{{ profile.email if profile else 'student@pedagogy.edu' }}</small>
+          <span class="badge bg-primary-subtle text-primary mt-1" style="font-size: 0.7rem;">
+            ID: {{ profile.student_reg_no if profile else 'N/A' }}
+          </span>
+        </div>
+      </div>
+
+      <ul class="list-group list-group-flush small mb-4">
+        <li class="list-group-item px-0 d-flex justify-content-between text-muted">
+          <span>Degree / Course:</span>
+          <strong class="text-dark">{{ profile.course if profile else 'MCA' }}</strong>
+        </li>
+        <li class="list-group-item px-0 d-flex justify-content-between text-muted">
+          <span>Year of Study:</span>
+          <strong class="text-dark">{{ profile.year_of_study if profile else '2nd Year' }}</strong>
+        </li>
+        <li class="list-group-item px-0 d-flex justify-content-between text-muted">
+          <span>Department:</span>
+          <strong class="text-dark">{{ profile.department if profile and profile.department else 'Computer Science' }}</strong>
+        </li>
+        <li class="list-group-item px-0 d-flex justify-content-between text-muted">
+          <span>Instruction Language:</span>
+          <strong class="text-dark">{{ profile.preferred_language if profile and profile.preferred_language else 'English' }}</strong>
+        </li>
+      </ul>
+
+      <div class="d-grid gap-2 mt-auto">
+        <a href="{{ url_for('student_profile') }}" class="btn btn-outline-primary fw-semibold rounded-3 py-2">
+          <i class="fa-solid fa-user-pen me-1"></i> Edit Profile Information
+        </a>
+        <a href="{{ url_for('student_recommendations') }}" class="btn btn-light border fw-semibold rounded-3 py-2 text-dark">
+          <i class="fa-solid fa-wand-magic-sparkles text-success me-1"></i> View Pedagogical Guidance
+        </a>
+      </div>
+    </div>
+  </div>
+</div>
+{% endblock %}

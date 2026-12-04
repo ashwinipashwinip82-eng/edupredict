@@ -1,0 +1,434 @@
+{% extends "dashboard_base.html" %}
+
+{% block title %}Analytics &amp; Reports - Comprehensive Analytical Suite{% endblock %}
+{% block header_title %}Analytics &amp; Comprehensive Reports{% endblock %}
+{% block breadcrumb %}Analytics &amp; Reports{% endblock %}
+
+{% block content %}
+<!-- Page Header Welcome Banner -->
+<div class="dashboard-header-card p-4 mb-4">
+  <div class="row align-items-center g-3">
+    <div class="col-lg-8">
+      <div class="d-flex align-items-center gap-2 mb-2">
+        <span class="badge px-2 py-1" style="background-color: rgba(255,255,255,0.18); font-size: 0.72rem; letter-spacing: 0.05em; font-weight: 700;">
+          <i class="fa-solid fa-chart-pie me-1"></i> COHORT ANALYTICS &amp; DIAGNOSTIC SUITE
+        </span>
+        <span class="badge px-2 py-1" style="background-color: #ecfdf5; color: #059669; font-size: 0.72rem; font-weight: 700;">
+          <i class="fa-solid fa-circle-check me-1"></i> Genuine Data Verified
+        </span>
+      </div>
+      <h3 class="fw-bold mb-1 text-white">
+        Analytical Reports &amp; Cohort Diagnostic Center
+      </h3>
+      <p class="text-white-50 mb-0 small" style="max-width: 680px; line-height: 1.5;">
+        Multi-dimensional diagnostic metrics, student learning interest distributions, comparative teaching methodology benchmarks, and live exportable audit streams.
+      </p>
+    </div>
+    <div class="col-lg-4 text-lg-end">
+      <div class="d-flex flex-wrap gap-2 justify-content-lg-end">
+        <a href="{{ url_for('export_predictions_csv') }}" class="btn btn-light fw-bold text-primary shadow-sm px-3 py-2">
+          <i class="fa-solid fa-file-arrow-down me-1 text-primary"></i> Predictions CSV
+        </a>
+        <a href="{{ url_for('export_methodology_matrix') }}" class="btn btn-outline-light fw-semibold px-3 py-2">
+          <i class="fa-solid fa-table me-1"></i> Matrix CSV
+        </a>
+        <a href="{{ url_for('export_dataset_summary') }}" class="btn btn-outline-light fw-semibold px-3 py-2">
+          <i class="fa-solid fa-database me-1"></i> Schema CSV
+        </a>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- Key Performance Indicators (4 Modern Stat Cards) -->
+<div class="row g-3 mb-4">
+  <!-- Total Interactions -->
+  <div class="col-sm-6 col-xl-3">
+    <div class="card analytics-card h-100 p-3">
+      <div class="d-flex justify-content-between align-items-center">
+        <div>
+          <small class="text-muted text-uppercase fw-bold" style="font-size: 0.72rem; letter-spacing: 0.05em;">Evaluated Records</small>
+          <h3 class="fw-bold mb-0 text-dark mt-1">{{ "{:,}".format(total_interactions) }}</h3>
+          <span class="badge mt-2" style="background-color: #eff6ff; color: #1e40af; border: 1px solid #bfdbfe; font-size: 0.7rem;">
+            {{ "{:,}".format(total_students) }} Students
+          </span>
+        </div>
+        <div class="stat-icon-wrapper" style="background-color: #eff6ff; color: #1e40af;">
+          <i class="fa-solid fa-users"></i>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Model Accuracy -->
+  <div class="col-sm-6 col-xl-3">
+    <div class="card analytics-card h-100 p-3">
+      <div class="d-flex justify-content-between align-items-center">
+        <div>
+          <small class="text-muted text-uppercase fw-bold" style="font-size: 0.72rem; letter-spacing: 0.05em;">Model Accuracy</small>
+          <h3 class="fw-bold mb-0 text-success mt-1">89.50%</h3>
+          <span class="badge mt-2" style="background-color: #ecfdf5; color: #059669; border: 1px solid #a7f3d0; font-size: 0.7rem;">
+            Balanced Random Forest
+          </span>
+        </div>
+        <div class="stat-icon-wrapper" style="background-color: #ecfdf5; color: #059669;">
+          <i class="fa-solid fa-bullseye"></i>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Curriculum Scope -->
+  <div class="col-sm-6 col-xl-3">
+    <div class="card analytics-card h-100 p-3">
+      <div class="d-flex justify-content-between align-items-center">
+        <div>
+          <small class="text-muted text-uppercase fw-bold" style="font-size: 0.72rem; letter-spacing: 0.05em;">Curriculum Scope</small>
+          <h3 class="fw-bold mb-0 text-dark mt-1">7 Subjects</h3>
+          <span class="badge mt-2" style="background-color: #f5f3ff; color: #7c3aed; border: 1px solid #ddd6fe; font-size: 0.7rem;">
+            5 Methodologies
+          </span>
+        </div>
+        <div class="stat-icon-wrapper" style="background-color: #f5f3ff; color: #7c3aed;">
+          <i class="fa-solid fa-book-bookmark"></i>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Live Database Prediction Audits -->
+  <div class="col-sm-6 col-xl-3">
+    <div class="card analytics-card h-100 p-3">
+      <div class="d-flex justify-content-between align-items-center">
+        <div>
+          <small class="text-muted text-uppercase fw-bold" style="font-size: 0.72rem; letter-spacing: 0.05em;">Live Audits Recorded</small>
+          <h3 class="fw-bold mb-0 text-primary mt-1">{{ total_db_predictions }}</h3>
+          <span class="badge mt-2" style="background-color: #fffbeb; color: #d97706; border: 1px solid #fde68a; font-size: 0.7rem;">
+            SQLite Database Audit Trail
+          </span>
+        </div>
+        <div class="stat-icon-wrapper" style="background-color: #fffbeb; color: #d97706;">
+          <i class="fa-solid fa-clock-rotate-left"></i>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- Interactive Chart.js Visualizations (2 Columns) -->
+<div class="row g-4 mb-4">
+  <!-- Chart 1: Learning Interest Level Distribution -->
+  <div class="col-lg-6">
+    <div class="card analytics-card h-100 p-0 overflow-hidden">
+      <div class="card-header bg-white py-3 border-bottom d-flex justify-content-between align-items-center">
+        <div>
+          <h6 class="fw-bold mb-0 text-dark">
+            <i class="fa-solid fa-chart-pie text-primary me-2"></i>Student Learning Interest Distribution
+          </h6>
+          <small class="text-muted">Target classification tiers across 7,000 interactions</small>
+        </div>
+        <span class="badge bg-light text-dark border">3 Tiers</span>
+      </div>
+      <div class="card-body p-4">
+        <div style="position: relative; height: 260px; max-width: 360px; margin: 0 auto;">
+          <canvas id="repInterestChart"></canvas>
+        </div>
+
+        <div class="row g-2 mt-3 pt-3 border-top text-center" style="border-color: #e2e8f0 !important;">
+          <div class="col-4">
+            <div class="p-2 rounded-2" style="background-color: #ecfdf5; border: 1px solid #a7f3d0;">
+              <span class="small fw-bold text-success d-block">High Interest</span>
+              <strong class="text-dark">{{ high_count }}</strong>
+              <small class="text-muted d-block" style="font-size: 0.7rem;">({{ high_pct }}%)</small>
+            </div>
+          </div>
+          <div class="col-4">
+            <div class="p-2 rounded-2" style="background-color: #fffbeb; border: 1px solid #fde68a;">
+              <span class="small fw-bold text-warning d-block">Medium Interest</span>
+              <strong class="text-dark">{{ med_count }}</strong>
+              <small class="text-muted d-block" style="font-size: 0.7rem;">({{ med_pct }}%)</small>
+            </div>
+          </div>
+          <div class="col-4">
+            <div class="p-2 rounded-2" style="background-color: #fef2f2; border: 1px solid #fecaca;">
+              <span class="small fw-bold text-danger d-block">Low (At-Risk)</span>
+              <strong class="text-dark">{{ low_count }}</strong>
+              <small class="text-muted d-block" style="font-size: 0.7rem;">({{ low_pct }}%)</small>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Chart 2: Five Teaching Methodologies Effectiveness -->
+  <div class="col-lg-6">
+    <div class="card analytics-card h-100 p-0 overflow-hidden">
+      <div class="card-header bg-white py-3 border-bottom d-flex justify-content-between align-items-center">
+        <div>
+          <h6 class="fw-bold mb-0 text-dark">
+            <i class="fa-solid fa-chart-column text-primary me-2"></i>Five Teaching Methodologies Effectiveness
+          </h6>
+          <small class="text-muted">Mean empirical rating on a 1.0 to 5.0 satisfaction scale</small>
+        </div>
+        <span class="badge bg-light text-dark border">5 Methodologies</span>
+      </div>
+      <div class="card-body p-4">
+        <div style="position: relative; height: 260px;">
+          <canvas id="repMethodsChart"></canvas>
+        </div>
+
+        <div class="d-flex justify-content-between align-items-center small text-muted mt-3 pt-3 border-top" style="border-color: #e2e8f0 !important;">
+          <span><strong>Top Rank:</strong> Chalk &amp; Talk (4.01/5.0) &bull; Project-Based Learning (4.00/5.0)</span>
+          <a href="{{ url_for('teaching_methods') }}" class="fw-bold text-primary text-decoration-none">Method Breakdown &rarr;</a>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- =========================================================================
+     SUBJECT-BY-SUBJECT PEDAGOGICAL MATRIX (ALL 5 METHODS COMPARED)
+     ========================================================================= -->
+<div class="card analytics-card p-0 overflow-hidden mb-4">
+  <div class="card-header bg-white py-3 border-bottom d-flex flex-wrap justify-content-between align-items-center gap-2">
+    <div>
+      <h6 class="fw-bold mb-0 text-dark">
+        <i class="fa-solid fa-table-cells text-primary me-2"></i>Subject-Wise Methodology Effectiveness Matrix
+      </h6>
+      <small class="text-muted">Cross-tabulated empirical satisfaction ratings (1.0 to 5.0) identifying the optimal methodology per subject.</small>
+    </div>
+    <a href="{{ url_for('export_methodology_matrix') }}" class="btn btn-outline-success btn-sm fw-semibold">
+      <i class="fa-solid fa-file-csv me-1"></i> Export Matrix CSV
+    </a>
+  </div>
+  <div class="table-responsive">
+    <table class="table table-bordered table-hover align-middle mb-0 text-center" style="font-size: 0.86rem;">
+      <thead class="table-light">
+        <tr>
+          <th class="text-start ps-3" style="min-width: 220px;">Curriculum Subject</th>
+          <th>Chalk &amp; Talk</th>
+          <th>PowerPoint</th>
+          <th>Flipped Classroom</th>
+          <th>Project-Based Learning</th>
+          <th>Interactive Quiz</th>
+          <th class="bg-primary text-white">Optimal Strategy</th>
+          <th class="bg-primary text-white">Top Score</th>
+        </tr>
+      </thead>
+      <tbody>
+        {% for row in subject_matrix %}
+        <tr>
+          <td class="text-start ps-3 fw-bold text-dark">
+            <i class="fa-solid fa-book-bookmark text-primary me-2"></i>{{ row.subject }}
+          </td>
+          <td class="{% if row.optimal_method == 'Chalk and Talk' %}fw-bold text-primary bg-light{% endif %}">
+            {{ "%.2f"|format(row.ratings.get('Chalk and Talk', 0.0)) }}
+          </td>
+          <td class="{% if row.optimal_method == 'PowerPoint' %}fw-bold text-primary bg-light{% endif %}">
+            {{ "%.2f"|format(row.ratings.get('PowerPoint', 0.0)) }}
+          </td>
+          <td class="{% if row.optimal_method == 'Flipped Classroom' %}fw-bold text-primary bg-light{% endif %}">
+            {{ "%.2f"|format(row.ratings.get('Flipped Classroom', 0.0)) }}
+          </td>
+          <td class="{% if row.optimal_method == 'Project-Based Learning' %}fw-bold text-primary bg-light{% endif %}">
+            {{ "%.2f"|format(row.ratings.get('Project-Based Learning', 0.0)) }}
+          </td>
+          <td class="{% if row.optimal_method == 'Interactive Quiz' %}fw-bold text-primary bg-light{% endif %}">
+            {{ "%.2f"|format(row.ratings.get('Interactive Quiz', 0.0)) }}
+          </td>
+          <td>
+            <span class="badge py-1 px-2 text-white" style="background-color: {{ row.color }}; font-size: 0.78rem;">
+              <i class="fa-solid fa-star me-1 small"></i>{{ row.optimal_method }}
+            </span>
+          </td>
+          <td class="fw-bold text-success">
+            {{ "%.2f"|format(row.optimal_score) }} / 5.0
+          </td>
+        </tr>
+        {% endfor %}
+      </tbody>
+    </table>
+  </div>
+</div>
+
+<!-- =========================================================================
+     REAL-TIME PREDICTION AUDIT LOG (FROM SQLITE)
+     ========================================================================= -->
+<div class="card analytics-card p-0 overflow-hidden mb-4">
+  <div class="card-header bg-white py-3 border-bottom d-flex flex-wrap justify-content-between align-items-center gap-2">
+    <div>
+      <h6 class="fw-bold mb-0 text-dark">
+        <i class="fa-solid fa-clock-rotate-left text-primary me-2"></i>Live System Prediction Audit Trail
+      </h6>
+      <small class="text-muted">Real-time assessments evaluated by the Balanced Random Forest model and persisted in SQLite.</small>
+    </div>
+    <div class="d-flex gap-2">
+      <a href="{{ url_for('predict') }}" class="btn btn-primary btn-sm fw-bold">
+        <i class="fa-solid fa-wand-magic-sparkles me-1"></i> New Assessment
+      </a>
+      <a href="{{ url_for('export_predictions_csv') }}" class="btn btn-outline-primary btn-sm fw-semibold">
+        <i class="fa-solid fa-file-arrow-down me-1"></i> Export Predictions CSV
+      </a>
+    </div>
+  </div>
+  <div class="card-body p-0">
+    {% if recent_predictions and recent_predictions|length > 0 %}
+    <div class="table-responsive" style="max-height: 400px; overflow-y: auto;">
+      <table class="table table-bordered table-hover align-middle mb-0" style="font-size: 0.84rem;">
+        <thead class="table-light sticky-top">
+          <tr>
+            <th class="ps-3">#</th>
+            <th>Student Name</th>
+            <th>Subject</th>
+            <th>Prior Marks</th>
+            <th>Study Hours</th>
+            <th>Attendance</th>
+            <th>Predicted Interest</th>
+            <th>Confidence</th>
+            <th>Prescribed Methodology</th>
+            <th>Timestamp</th>
+          </tr>
+        </thead>
+        <tbody>
+          {% for r in recent_predictions %}
+          <tr>
+            <td class="ps-3 fw-bold text-muted">{{ r.id }}</td>
+            <td>
+              <strong class="text-dark">{{ r.student_name }}</strong>
+              {% if r.student_email %}
+              <small class="text-muted d-block" style="font-size: 0.72rem;">{{ r.student_email }}</small>
+              {% endif %}
+            </td>
+            <td>{{ r.subject }}</td>
+            <td class="fw-semibold">{{ r.prior_marks }}%</td>
+            <td>{{ r.study_hours }} hrs/wk</td>
+            <td class="fw-semibold">{{ r.attendance }}%</td>
+            <td>
+              {% if r.predicted_interest == 'High' %}
+              <span class="badge" style="background-color: #ecfdf5; color: #059669; border: 1px solid #a7f3d0;">High</span>
+              {% elif r.predicted_interest == 'Medium' %}
+              <span class="badge" style="background-color: #fffbeb; color: #d97706; border: 1px solid #fde68a;">Medium</span>
+              {% else %}
+              <span class="badge" style="background-color: #fef2f2; color: #dc2626; border: 1px solid #fecaca;">Low (At-Risk)</span>
+              {% endif %}
+            </td>
+            <td class="fw-bold text-dark">
+              {% if r.confidence %}{{ "%.1f"|format(r.confidence|float) }}%{% else %}N/A{% endif %}
+            </td>
+            <td>
+              <span class="badge bg-light text-dark border">
+                {{ r.primary_methodology }}
+              </span>
+            </td>
+            <td class="text-muted small">{{ r.created_at }}</td>
+          </tr>
+          {% endfor %}
+        </tbody>
+      </table>
+    </div>
+    {% else %}
+    <div class="text-center py-5">
+      <i class="fa-solid fa-clipboard-list fa-3x text-muted mb-3"></i>
+      <h6 class="fw-bold text-dark">No live prediction records found in audit database.</h6>
+      <p class="text-muted small mb-3">Be the first to run inference using our Balanced Random Forest model!</p>
+      <a href="{{ url_for('predict') }}" class="btn btn-primary btn-sm">
+        <i class="fa-solid fa-wand-magic-sparkles me-1"></i> Start Prediction
+      </a>
+    </div>
+    {% endif %}
+  </div>
+  <div class="card-footer bg-light py-2 text-muted small d-flex justify-content-between">
+    <span>Showing latest {{ recent_predictions|length }} records from SQLite database.</span>
+    <span>Total Audit Records: <strong>{{ total_db_predictions }}</strong></span>
+  </div>
+</div>
+{% endblock %}
+
+{% block extra_scripts %}
+<script>
+document.addEventListener("DOMContentLoaded", function() {
+  // Chart 1: Interest Level Distribution (Doughnut)
+  const ctxInterest = document.getElementById("repInterestChart");
+  if (ctxInterest) {
+    new Chart(ctxInterest, {
+      type: "doughnut",
+      data: {
+        labels: {{ chart_interest.labels | tojson }},
+        datasets: [{
+          data: {{ chart_interest.counts | tojson }},
+          backgroundColor: {{ chart_interest.colors | tojson }},
+          borderWidth: 2,
+          borderColor: "#ffffff"
+        }]
+      },
+      options: {
+        responsive: true,
+        maintainAspectRatio: false,
+        plugins: {
+          legend: {
+            position: "bottom",
+            labels: { boxWidth: 12, font: { size: 11, weight: "bold" }, padding: 10 }
+          },
+          tooltip: {
+            callbacks: {
+              label: function(context) {
+                let count = context.raw || 0;
+                let pct = ((count / 7000) * 100).toFixed(1);
+                return ` ${context.label}: ${count.toLocaleString()} (${pct}%)`;
+              }
+            }
+          }
+        },
+        cutout: "62%"
+      }
+    });
+  }
+
+  // Chart 2: Five Teaching Methodologies (Bar)
+  const ctxMethods = document.getElementById("repMethodsChart");
+  if (ctxMethods) {
+    new Chart(ctxMethods, {
+      type: "bar",
+      data: {
+        labels: {{ chart_methods.labels | tojson }},
+        datasets: [{
+          label: "Satisfaction Rating",
+          data: {{ chart_methods.ratings | tojson }},
+          backgroundColor: {{ chart_methods.colors | tojson }},
+          borderRadius: 6,
+          barThickness: 28
+        }]
+      },
+      options: {
+        responsive: true,
+        maintainAspectRatio: false,
+        scales: {
+          y: {
+            min: 3.8,
+            max: 4.1,
+            ticks: {
+              stepSize: 0.05,
+              callback: function(v) { return v.toFixed(2); }
+            },
+            grid: { color: "#f1f5f9" }
+          },
+          x: {
+            grid: { display: false },
+            ticks: { font: { size: 11, weight: "600" } }
+          }
+        },
+        plugins: {
+          legend: { display: false },
+          tooltip: {
+            callbacks: {
+              label: function(c) { return ` Mean Satisfaction: ${c.raw.toFixed(2)} / 5.0`; }
+            }
+          }
+        }
+      }
+    });
+  }
+});
+</script>
+{% endblock %}

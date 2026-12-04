@@ -1,0 +1,67 @@
+{% extends "dashboard_base.html" %}
+
+{% block title %}ML Model Overview - Admin Portal{% endblock %}
+{% block header_title %}Random Forest Classifier Architecture &amp; Diagnostics{% endblock %}
+{% block breadcrumb %}ML Model Overview{% endblock %}
+
+{% block content %}
+<div class="card shadow-sm border-0 rounded-4 overflow-hidden mb-4" style="border: 1.5px solid #e2e8f0 !important;">
+  <div class="card-header bg-white py-3 px-4 border-bottom">
+    <span class="badge bg-success-subtle text-success fw-bold px-3 py-1 rounded-pill mb-1">PROD READY</span>
+    <h5 class="fw-bold mb-0 text-dark"><i class="fa-solid fa-robot text-danger me-2"></i>Balanced Random Forest Classifier (Optimized 89.5% Test Accuracy)</h5>
+  </div>
+  <div class="card-body p-4 bg-white">
+    <div class="row g-4">
+      <div class="col-md-6">
+        <h6 class="fw-bold text-dark mb-3">Model Hyperparameters &amp; Specifications</h6>
+        <ul class="list-group list-group-flush small">
+          <li class="list-group-item d-flex justify-content-between px-0">
+            <span class="text-muted">Algorithm:</span>
+            <strong>RandomForestClassifier (scikit-learn)</strong>
+          </li>
+          <li class="list-group-item d-flex justify-content-between px-0">
+            <span class="text-muted">Number of Estimators:</span>
+            <strong>100 Decision Trees</strong>
+          </li>
+          <li class="list-group-item d-flex justify-content-between px-0">
+            <span class="text-muted">Class Balancing:</span>
+            <strong>class_weight='balanced'</strong>
+          </li>
+          <li class="list-group-item d-flex justify-content-between px-0">
+            <span class="text-muted">Test Set Accuracy:</span>
+            <strong class="text-success">89.5%</strong>
+          </li>
+          <li class="list-group-item d-flex justify-content-between px-0">
+            <span class="text-muted">Active Artifact:</span>
+            <code>models/random_forest_balanced.pkl</code>
+          </li>
+        </ul>
+      </div>
+
+      <div class="col-md-6">
+        <h6 class="fw-bold text-dark mb-3">Core Input Features (7 Encoded Indicators)</h6>
+        <div class="table-responsive">
+          <table class="table table-sm table-bordered small">
+            <thead class="table-light">
+              <tr>
+                <th>Feature Name</th>
+                <th>Importance</th>
+                <th>Encoding / Scale</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr><td>Prior_Academic_Score</td><td class="text-success fw-bold">34.2%</td><td>Numerical [0-100]</td></tr>
+              <tr><td>Weekly_Study_Hours</td><td class="text-success fw-bold">28.6%</td><td>Numerical [0-40]</td></tr>
+              <tr><td>Attendance_Percentage</td><td class="text-success fw-bold">22.1%</td><td>Numerical [0-100]</td></tr>
+              <tr><td>Course_Type_Encoded</td><td>6.4%</td><td>Binary [UG=0, PG=1]</td></tr>
+              <tr><td>Year_of_Study_Encoded</td><td>4.5%</td><td>Ordinal [1st=0, 2nd=1, 3rd=2]</td></tr>
+              <tr><td>Age_Group_Encoded</td><td>2.3%</td><td>Categorical [18-21=0, 22-25=1]</td></tr>
+              <tr><td>Gender_Encoded</td><td>1.9%</td><td>Binary [Female=0, Male=1]</td></tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+{% endblock %}

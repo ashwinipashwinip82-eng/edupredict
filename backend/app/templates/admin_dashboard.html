@@ -1,0 +1,207 @@
+{% extends "dashboard_base.html" %}
+
+{% block title %}Admin Dashboard - EduPredict{% endblock %}
+{% block header_title %}System Administration &amp; Control Center{% endblock %}
+{% block breadcrumb %}Admin Portal{% endblock %}
+
+{% block content %}
+<!-- Welcome Header Banner -->
+<div class="dashboard-header-card p-4 mb-4" style="background: linear-gradient(135deg, #0f172a, #1e3a8a);">
+  <div class="row align-items-center g-3">
+    <div class="col-lg-8">
+      <div class="d-flex align-items-center gap-2 mb-2">
+        <span class="badge px-3 py-1 rounded-pill" style="background-color: rgba(255,255,255,0.2); font-weight: 700;">
+          <i class="fa-solid fa-shield-halved me-1 text-warning"></i> ADMINISTRATOR CONTROL HUB
+        </span>
+        <span class="badge bg-warning text-dark px-2 py-1 rounded-pill small fw-bold">
+          System Superuser
+        </span>
+      </div>
+      <h2 class="fw-bold mb-2 text-white">Administrator Control Center</h2>
+      <p class="text-light-emphasis mb-0" style="font-size: 0.95rem; max-width: 680px; color: #cbd5e1;">
+        Manage student registrations, review and approve faculty access requests, curate curriculum courses and subjects, inspect dataset integrity, and audit ML prediction pipelines.
+      </p>
+    </div>
+    <div class="col-lg-4 text-lg-end">
+      <div class="d-flex flex-wrap gap-2 justify-content-lg-end">
+        <a href="{{ url_for('admin_faculty') }}" class="btn btn-warning fw-bold px-3 py-2 shadow-sm rounded-3 text-dark">
+          <i class="fa-solid fa-user-check me-1"></i> Approve Faculty ({{ metrics.pending_faculty }})
+        </a>
+        <a href="{{ url_for('admin_courses') }}" class="btn btn-outline-light fw-semibold px-3 py-2 rounded-3">
+          <i class="fa-solid fa-graduation-cap me-1"></i> Manage Courses
+        </a>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- 6 System KPI Cards Grid -->
+<div class="row g-3 mb-4">
+  <!-- 1. Total Students -->
+  <div class="col-sm-6 col-xl-2">
+    <div class="stat-card h-100 p-3">
+      <div class="d-flex align-items-center justify-content-between mb-2">
+        <span class="stat-card-title">Students</span>
+        <div class="stat-card-icon icon-blue">
+          <i class="fa-solid fa-user-graduate"></i>
+        </div>
+      </div>
+      <div class="stat-card-value text-primary">{{ metrics.total_students }}</div>
+      <small class="text-muted"><a href="{{ url_for('admin_students') }}" class="text-decoration-none">Manage &rarr;</a></small>
+    </div>
+  </div>
+
+  <!-- 2. Total Faculty -->
+  <div class="col-sm-6 col-xl-2">
+    <div class="stat-card h-100 p-3">
+      <div class="d-flex align-items-center justify-content-between mb-2">
+        <span class="stat-card-title">Faculty</span>
+        <div class="stat-card-icon icon-emerald">
+          <i class="fa-solid fa-chalkboard-user"></i>
+        </div>
+      </div>
+      <div class="stat-card-value text-success">{{ metrics.total_faculty }}</div>
+      <small class="text-muted">
+        {% if metrics.pending_faculty > 0 %}
+          <span class="text-danger fw-bold">{{ metrics.pending_faculty }} Pending</span>
+        {% else %}
+          All Approved
+        {% endif %}
+      </small>
+    </div>
+  </div>
+
+  <!-- 3. Master Courses -->
+  <div class="col-sm-6 col-xl-2">
+    <div class="stat-card h-100 p-3">
+      <div class="d-flex align-items-center justify-content-between mb-2">
+        <span class="stat-card-title">Courses</span>
+        <div class="stat-card-icon icon-indigo">
+          <i class="fa-solid fa-graduation-cap"></i>
+        </div>
+      </div>
+      <div class="stat-card-value text-indigo" style="color: #4f46e5;">{{ metrics.total_courses }}</div>
+      <small class="text-muted"><a href="{{ url_for('admin_courses') }}" class="text-decoration-none">3 Categories &rarr;</a></small>
+    </div>
+  </div>
+
+  <!-- 4. Curriculum Subjects -->
+  <div class="col-sm-6 col-xl-2">
+    <div class="stat-card h-100 p-3">
+      <div class="d-flex align-items-center justify-content-between mb-2">
+        <span class="stat-card-title">Subjects</span>
+        <div class="stat-card-icon icon-amber">
+          <i class="fa-solid fa-book-open"></i>
+        </div>
+      </div>
+      <div class="stat-card-value text-warning">{{ metrics.total_subjects }}</div>
+      <small class="text-muted"><a href="{{ url_for('admin_subjects') }}" class="text-decoration-none">Curriculum &rarr;</a></small>
+    </div>
+  </div>
+
+  <!-- 5. Methodologies -->
+  <div class="col-sm-6 col-xl-2">
+    <div class="stat-card h-100 p-3">
+      <div class="d-flex align-items-center justify-content-between mb-2">
+        <span class="stat-card-title">Pedagogies</span>
+        <div class="stat-card-icon" style="background: #fdf2f8; color: #db2777;">
+          <i class="fa-solid fa-layer-group"></i>
+        </div>
+      </div>
+      <div class="stat-card-value" style="color: #db2777;">{{ metrics.total_methodologies }}</div>
+      <small class="text-muted"><a href="{{ url_for('admin_methodologies') }}" class="text-decoration-none">20 Models &rarr;</a></small>
+    </div>
+  </div>
+
+  <!-- 6. Total Predictions -->
+  <div class="col-sm-6 col-xl-2">
+    <div class="stat-card h-100 p-3">
+      <div class="d-flex align-items-center justify-content-between mb-2">
+        <span class="stat-card-title">Predictions</span>
+        <div class="stat-card-icon" style="background: #ecfeff; color: #0891b2;">
+          <i class="fa-solid fa-brain"></i>
+        </div>
+      </div>
+      <div class="stat-card-value" style="color: #0891b2;">{{ metrics.total_predictions }}</div>
+      <small class="text-muted"><a href="{{ url_for('export_predictions_csv') }}" class="text-decoration-none">CSV Export &rarr;</a></small>
+    </div>
+  </div>
+</div>
+
+<!-- Pending Faculty Approval Alert Section -->
+{% if metrics.pending_faculty > 0 %}
+<div class="card shadow-sm border-0 rounded-4 p-4 mb-4" style="background: #fffbeb; border: 1.5px solid #fde68a !important;">
+  <div class="d-flex align-items-center justify-content-between flex-wrap gap-3">
+    <div class="d-flex align-items-center gap-3">
+      <div class="rounded-circle p-2 bg-warning text-dark" style="width: 44px; height: 44px; display: flex; align-items: center; justify-content: center;">
+        <i class="fa-solid fa-bell fa-lg"></i>
+      </div>
+      <div>
+        <h5 class="fw-bold text-dark mb-0">Action Required: {{ metrics.pending_faculty }} Faculty Registration(s) Awaiting Approval</h5>
+        <small class="text-muted">Review institutional credentials and grant portal authorization.</small>
+      </div>
+    </div>
+    <a href="{{ url_for('admin_faculty') }}" class="btn btn-warning fw-bold text-dark px-4 py-2 rounded-3 shadow-sm">
+      <i class="fa-solid fa-user-check me-1"></i> Review Requests Now
+    </a>
+  </div>
+</div>
+{% endif %}
+
+<!-- Recent Prediction Audit Log Table -->
+<div class="card shadow-sm border-0 rounded-4 overflow-hidden mb-4" style="border: 1.5px solid #e2e8f0 !important;">
+  <div class="card-header bg-white py-3 px-4 d-flex justify-content-between align-items-center border-bottom">
+    <h5 class="fw-bold mb-0 text-dark">
+      <i class="fa-solid fa-clock-rotate-left text-primary me-2"></i>Recent System Prediction Audit Log
+    </h5>
+    <a href="{{ url_for('export_predictions_csv') }}" class="btn btn-sm btn-outline-success rounded-pill px-3 fw-semibold">
+      <i class="fa-solid fa-file-csv me-1"></i> Export All to CSV
+    </a>
+  </div>
+
+  <div class="card-body p-0">
+    <div class="table-responsive">
+      <table class="table table-hover align-middle mb-0">
+        <thead class="table-light text-secondary small text-uppercase">
+          <tr>
+            <th class="ps-4">Record ID</th>
+            <th>Student Name</th>
+            <th>Email</th>
+            <th>Subject</th>
+            <th>Marks</th>
+            <th>Attendance</th>
+            <th>Predicted Interest</th>
+            <th>Confidence</th>
+            <th>Recommended Method</th>
+            <th class="pe-4">Timestamp</th>
+          </tr>
+        </thead>
+        <tbody>
+          {% for r in metrics.recent_predictions %}
+          <tr>
+            <td class="ps-4 fw-bold text-muted">#{{ r.id }}</td>
+            <td class="fw-bold text-dark">{{ r.student_name }}</td>
+            <td class="small text-muted">{{ r.student_email or 'Guest / Local' }}</td>
+            <td class="fw-semibold text-dark">{{ r.subject }}</td>
+            <td>{{ r.prior_marks }}%</td>
+            <td>{{ r.attendance }}%</td>
+            <td>
+              <span class="badge {% if r.predicted_interest == 'High' %}bg-success-subtle text-success{% elif r.predicted_interest == 'Medium' %}bg-warning-subtle text-warning-emphasis{% else %}bg-danger-subtle text-danger{% endif %} rounded-pill px-2 py-1 fw-bold">
+                {{ r.predicted_interest }}
+              </span>
+            </td>
+            <td class="small fw-semibold text-muted">{{ (r.confidence * 100)|round(1) if r.confidence else 'N/A' }}%</td>
+            <td>
+              <span class="badge bg-primary-subtle text-primary rounded-pill px-2 py-1">
+                {{ r.primary_methodology }}
+              </span>
+            </td>
+            <td class="pe-4 small text-muted">{{ r.created_at }}</td>
+          </tr>
+          {% endfor %}
+        </tbody>
+      </table>
+    </div>
+  </div>
+</div>
+{% endblock %}

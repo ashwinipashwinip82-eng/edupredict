@@ -1,0 +1,175 @@
+{% extends "dashboard_base.html" %}
+
+{% block title %}Prediction Result - EduPredict{% endblock %}
+{% block header_title %}Learning Interest Prediction &amp; Recommendation{% endblock %}
+{% block breadcrumb %}Prediction Results{% endblock %}
+
+{% block content %}
+<div class="row justify-content-center">
+  <div class="col-lg-10">
+
+    <!-- Top Result Banner -->
+    <div class="card shadow-sm rounded-4 overflow-hidden mb-4 border-0"
+         style="background: linear-gradient(135deg, {% if primary_rec.predicted_interest == 'High' %}#065f46, #047857{% elif primary_rec.predicted_interest == 'Medium' %}#92400e, #b45309{% else %}#991b1b, #b91c1c{% endif %}); color: white;">
+      <div class="card-body p-4 p-md-5">
+        <div class="row align-items-center g-4">
+          <div class="col-md-8">
+            <span class="badge px-3 py-1 rounded-pill mb-2" style="background: rgba(255,255,255,0.25); font-weight: 700;">
+              <i class="fa-solid fa-circle-check me-1"></i> RANDOM FOREST ML INFERENCE VERIFIED
+            </span>
+            <h1 class="display-6 fw-bold mb-1 text-white">
+              Predicted Interest: 
+              <span class="text-warning text-decoration-underline">{{ primary_rec.predicted_interest }} Interest</span>
+            </h1>
+            <p class="mb-0 text-white-50" style="font-size: 1rem;">
+              Target Subject: <strong class="text-white">{{ selected_subject }}</strong> &bull; Student: <strong class="text-white">{{ student.Student_ID }}</strong>
+            </p>
+          </div>
+          
+          <div class="col-md-4 text-md-end">
+            <div class="p-3 rounded-4 d-inline-block text-center" style="background: rgba(0,0,0,0.2); min-width: 170px;">
+              <small class="text-uppercase text-white-50 fw-bold d-block mb-1" style="font-size: 0.72rem;">Model Confidence</small>
+              <h2 class="display-6 fw-bold mb-0 text-warning">{{ (primary_rec.confidence * 100)|round(1) }}%</h2>
+              <small class="text-white-50" style="font-size: 0.75rem;">Random Forest Probability</small>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Probability Breakdown Cards -->
+    <div class="row g-3 mb-4">
+      <div class="col-md-4">
+        <div class="card p-3 rounded-4 shadow-sm border text-center {% if primary_rec.predicted_interest == 'High' %}border-success bg-success-subtle{% endif %}">
+          <small class="text-muted fw-bold d-block text-uppercase">High Interest Tier</small>
+          <h3 class="fw-bold mb-0 text-success">{{ (primary_rec.probabilities.High * 100)|round(1) if primary_rec.probabilities else 'N/A' }}%</h3>
+        </div>
+      </div>
+      <div class="col-md-4">
+        <div class="card p-3 rounded-4 shadow-sm border text-center {% if primary_rec.predicted_interest == 'Medium' %}border-warning bg-warning-subtle{% endif %}">
+          <small class="text-muted fw-bold d-block text-uppercase">Medium Interest Tier</small>
+          <h3 class="fw-bold mb-0 text-warning">{{ (primary_rec.probabilities.Medium * 100)|round(1) if primary_rec.probabilities else 'N/A' }}%</h3>
+        </div>
+      </div>
+      <div class="col-md-4">
+        <div class="card p-3 rounded-4 shadow-sm border text-center {% if primary_rec.predicted_interest == 'Low' %}border-danger bg-danger-subtle{% endif %}">
+          <small class="text-muted fw-bold d-block text-uppercase">Low / At-Risk Tier</small>
+          <h3 class="fw-bold mb-0 text-danger">{{ (primary_rec.probabilities.Low * 100)|round(1) if primary_rec.probabilities else 'N/A' }}%</h3>
+        </div>
+      </div>
+    </div>
+
+    <!-- Recommended Pedagogical Methodologies (Dual Card) -->
+    <div class="card shadow-sm rounded-4 border-0 mb-4 overflow-hidden" style="border: 1.5px solid #e2e8f0 !important;">
+      <div class="card-header bg-white py-3 px-4 border-bottom">
+        <h5 class="fw-bold mb-0 text-dark">
+          <i class="fa-solid fa-wand-magic-sparkles text-primary me-2"></i>Recommended Pedagogical Strategies
+        </h5>
+      </div>
+      <div class="card-body p-4 bg-white">
+        <div class="row g-4">
+          <!-- Primary Strategy -->
+          <div class="col-md-7">
+            <div class="p-4 rounded-4 h-100" style="background-color: #eff6ff; border: 2px solid #bfdbfe;">
+              <div class="d-flex justify-content-between align-items-center mb-2">
+                <span class="badge bg-primary px-3 py-1 rounded-pill fw-bold text-uppercase" style="font-size: 0.72rem;">
+                  Optimal Primary Strategy
+                </span>
+                <span class="badge bg-white text-dark border fw-bold">
+                  <i class="fa-solid fa-star text-warning me-1"></i> Satisfaction: {{ primary_rec.effectiveness_score }} / 5.0
+                </span>
+              </div>
+              <h3 class="fw-bold mb-2" style="color: #1e40af;">{{ primary_rec.primary_methodology }}</h3>
+              <p class="text-dark mb-3" style="font-size: 0.95rem; line-height: 1.6;">
+                {{ primary_rec.pedagogical_rationale }}
+              </p>
+              
+              <div class="p-3 bg-white rounded-3 border">
+                <strong class="text-primary small d-block mb-1"><i class="fa-solid fa-lightbulb me-1"></i> Practical Action Step:</strong>
+                <span class="small text-muted">{{ primary_rec.recommended_action }}</span>
+              </div>
+            </div>
+          </div>
+
+          <!-- Secondary / Companion Strategy -->
+          <div class="col-md-5">
+            <div class="p-4 rounded-4 h-100" style="background-color: #f8fafc; border: 2px solid #cbd5e1;">
+              <span class="badge bg-secondary px-3 py-1 rounded-pill fw-bold text-uppercase mb-2" style="font-size: 0.72rem;">
+                Companion Strategy
+              </span>
+              <h4 class="fw-bold mb-2 text-dark">{{ primary_rec.secondary_methodology }}</h4>
+              <p class="text-muted small mb-3" style="line-height: 1.6;">
+                Acts as a supportive instructional companion to address diverse cognitive modes and provide concept reinforcement.
+              </p>
+              <div class="p-3 bg-white rounded-3 border small text-muted">
+                <i class="fa-solid fa-circle-check text-success me-1"></i> Blended implementation ensures both foundational understanding and hands-on skill synthesis.
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Evaluated Parameters Summary -->
+    <div class="card shadow-sm rounded-4 border-0 p-4 mb-4" style="border: 1.5px solid #e2e8f0 !important; background: #ffffff;">
+      <h6 class="fw-bold text-dark mb-3"><i class="fa-solid fa-sliders text-secondary me-2"></i>Evaluated Student Indicators</h6>
+      <div class="row g-3 text-center">
+        <div class="col-3">
+          <div class="p-2 bg-light rounded-3">
+            <small class="text-muted d-block">Prior Academic Score</small>
+            <strong class="text-dark">{{ student.Prior_Academic_Score }}%</strong>
+          </div>
+        </div>
+        <div class="col-3">
+          <div class="p-2 bg-light rounded-3">
+            <small class="text-muted d-block">Weekly Study Hours</small>
+            <strong class="text-dark">{{ student.Weekly_Study_Hours }} hrs</strong>
+          </div>
+        </div>
+        <div class="col-3">
+          <div class="p-2 bg-light rounded-3">
+            <small class="text-muted d-block">Attendance</small>
+            <strong class="text-dark">{{ student.Attendance_Percentage }}%</strong>
+          </div>
+        </div>
+        <div class="col-3">
+          <div class="p-2 bg-light rounded-3">
+            <small class="text-muted d-block">Target Subject</small>
+            <strong class="text-dark text-truncate d-block">{{ selected_subject }}</strong>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Bottom Actions -->
+    <div class="d-flex justify-content-between align-items-center mb-5">
+      {% if session.get('user_role') == 'FACULTY' %}
+      <a href="{{ url_for('faculty_predict') }}" class="btn btn-outline-secondary px-4 py-2 rounded-3 fw-semibold">
+        <i class="fa-solid fa-rotate-left me-1"></i> Run Another Prediction
+      </a>
+      <div class="d-flex gap-2">
+        <a href="{{ url_for('faculty_students') }}" class="btn btn-outline-primary px-4 py-2 rounded-3 fw-semibold">
+          <i class="fa-solid fa-users me-1"></i> Student Management
+        </a>
+        <a href="{{ url_for('faculty_recommendations') }}" class="btn btn-primary px-4 py-2 rounded-3 fw-bold shadow-sm" style="background-color: #1e40af;">
+          <i class="fa-solid fa-wand-magic-sparkles me-1"></i> Explore All Recommendations
+        </a>
+      </div>
+      {% else %}
+      <a href="{{ url_for('student_assessment') }}" class="btn btn-outline-secondary px-4 py-2 rounded-3 fw-semibold">
+        <i class="fa-solid fa-rotate-left me-1"></i> Retake Assessment
+      </a>
+      <div class="d-flex gap-2">
+        <a href="{{ url_for('student_history') }}" class="btn btn-outline-primary px-4 py-2 rounded-3 fw-semibold">
+          <i class="fa-solid fa-clock-rotate-left me-1"></i> View My Prediction History
+        </a>
+        <a href="{{ url_for('student_recommendations') }}" class="btn btn-primary px-4 py-2 rounded-3 fw-bold shadow-sm" style="background-color: #1e40af;">
+          <i class="fa-solid fa-wand-magic-sparkles me-1"></i> Explore All Recommendations
+        </a>
+      </div>
+      {% endif %}
+    </div>
+
+  </div>
+</div>
+{% endblock %}

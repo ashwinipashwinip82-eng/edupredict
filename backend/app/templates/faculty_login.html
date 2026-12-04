@@ -1,0 +1,125 @@
+{% extends "base.html" %}
+
+{% block title %}Faculty Sign In - EduPredict Educational Analytics Platform{% endblock %}
+
+{% block content %}
+<div class="row justify-content-center align-items-center py-5">
+  <div class="col-md-8 col-lg-5">
+    <div class="card shadow-lg rounded-4 overflow-hidden" style="border: 1.5px solid #cbd5e1;">
+      <!-- Header -->
+      <div class="p-4 text-center text-white" style="background-color: #064e3b; border-bottom: 2px solid #047857;">
+        <div class="rounded-circle p-3 d-inline-flex align-items-center justify-content-center mb-2" style="width: 64px; height: 64px; background-color: rgba(255, 255, 255, 0.1); border: 1.5px solid rgba(255, 255, 255, 0.2);">
+          <i class="fa-solid fa-chalkboard-user fa-2x" style="color: #a7f3d0;"></i>
+        </div>
+        <h4 class="fw-bold mb-1">EduPredict Faculty Portal</h4>
+        <p class="small mb-0" style="color: #d1fae5 !important;">Subject Pedagogical Analytics & Curriculum Insights</p>
+      </div>
+
+      <div class="card-body p-4 p-md-5 bg-white">
+        <!-- Quick Fill Demo Pill -->
+        <div class="p-2 px-3 mb-4 rounded-3 border d-flex align-items-center justify-content-between" style="background-color: #ecfdf5; border-color: #a7f3d0 !important;">
+          <div class="d-flex align-items-center gap-2">
+            <i class="fa-solid fa-id-badge text-success small"></i>
+            <small class="fw-bold text-dark" style="font-size: 0.78rem;">Faculty Credentials</small>
+          </div>
+          <button type="button" class="btn btn-sm btn-outline-success py-0 px-2 fw-semibold" style="font-size: 0.72rem;" onclick="fillFacultyCredentials()">
+            Auto-fill Faculty
+          </button>
+        </div>
+
+        <form method="POST" action="{{ url_for('faculty_login', next=request.args.get('next')) }}">
+          <!-- Identifier: Faculty Email or Institutional ID -->
+          <div class="mb-3">
+            <label for="email" class="form-label fw-bold text-dark" style="font-size: 0.9rem;">
+              Faculty Email or Institutional ID
+            </label>
+            <div class="input-group">
+              <span class="input-group-text bg-light text-muted border-end-0" style="border: 1.5px solid #cbd5e1; border-right: none;">
+                <i class="fa-solid fa-id-badge"></i>
+              </span>
+              <input type="text" class="form-control border-start-0 ps-0" id="email" name="email" 
+                     placeholder="faculty@pedagogy.edu or FAC-2026-001" required value="{{ email or '' }}" autofocus
+                     style="border: 1.5px solid #cbd5e1; border-left: none;">
+            </div>
+            <small class="text-muted" style="font-size: 0.72rem;">Enter your university faculty email address or assigned Faculty ID.</small>
+          </div>
+
+          <!-- Password Field with Show/Hide -->
+          <div class="mb-3">
+            <div class="d-flex justify-content-between align-items-center mb-1">
+              <label for="password" class="form-label fw-bold text-dark mb-0" style="font-size: 0.9rem;">Password</label>
+              <a href="{{ url_for('forgot_password') }}" class="small text-success text-decoration-none">Forgot password?</a>
+            </div>
+            <div class="input-group">
+              <span class="input-group-text bg-light text-muted border-end-0" style="border: 1.5px solid #cbd5e1; border-right: none;">
+                <i class="fa-solid fa-lock"></i>
+              </span>
+              <input type="password" class="form-control border-start-0 border-end-0 ps-0" id="password" name="password" 
+                     placeholder="Enter your faculty password" required
+                     style="border: 1.5px solid #cbd5e1; border-left: none; border-right: none;">
+              <button class="btn btn-outline-secondary border-start-0 bg-white" type="button" id="togglePasswordBtn" onclick="togglePasswordVisibility()"
+                      style="border: 1.5px solid #cbd5e1; border-left: none;">
+                <i class="fa-solid fa-eye" id="passwordToggleIcon"></i>
+              </button>
+            </div>
+          </div>
+
+          <!-- Remember Me Checkbox -->
+          <div class="form-check mb-4">
+            <input class="form-check-input" type="checkbox" name="remember_me" id="remember_me" value="1" style="border-color: #cbd5e1;">
+            <label class="form-check-label small text-muted fw-semibold" for="remember_me">
+              Remember me on this browser
+            </label>
+          </div>
+
+          <!-- Submit Button -->
+          <div class="d-grid gap-2">
+            <button type="submit" class="btn btn-success btn-lg fw-bold shadow-sm py-2" style="background-color: #059669; border-color: #059669;">
+              <i class="fa-solid fa-chalkboard-user me-2"></i> Sign In to Faculty Portal
+            </button>
+          </div>
+        </form>
+
+        <!-- Approval Notice -->
+        <div class="p-3 rounded-3 mt-4 text-start" style="background: #f0fdf4; border: 1px dashed #86efac; font-size: 0.8rem;">
+          <div class="d-flex align-items-center gap-2 text-dark">
+            <i class="fa-solid fa-shield-halved text-success"></i>
+            <span><strong>Institutional Faculty Clearance:</strong> Faculty accounts are created and verified by system administrators.</span>
+          </div>
+        </div>
+
+        <!-- Switch Role Portal Link -->
+        <div class="mt-4 p-3 rounded-3 text-center" style="background-color: #f8fafc; border: 1.5px solid #e2e8f0;">
+          <span class="small text-muted d-block mb-1">Need a different portal?</span>
+          <a href="{{ url_for('login') }}" class="fw-bold text-dark text-decoration-none small">
+            <i class="fa-solid fa-arrows-split-up-and-left me-1"></i> Switch Portal (Student or Admin) &rarr;
+          </a>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+{% endblock %}
+
+{% block scripts %}
+<script>
+function togglePasswordVisibility() {
+  const pwdInput = document.getElementById('password');
+  const icon = document.getElementById('passwordToggleIcon');
+  if (pwdInput.type === 'password') {
+    pwdInput.type = 'text';
+    icon.classList.remove('fa-eye');
+    icon.classList.add('fa-eye-slash');
+  } else {
+    pwdInput.type = 'password';
+    icon.classList.remove('fa-eye-slash');
+    icon.classList.add('fa-eye');
+  }
+}
+
+function fillFacultyCredentials() {
+  document.getElementById('email').value = 'faculty@pedagogy.edu';
+  document.getElementById('password').value = 'Faculty@Pedagogy2026';
+}
+</script>
+{% endblock %}

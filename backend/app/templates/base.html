@@ -1,0 +1,270 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>{% block title %}EduPredict - Student Learning Interest Prediction & Teaching Method Recommendation System{%
+    endblock %}</title>
+
+  <!-- Bootstrap 5.3 CSS -->
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
+  <!-- Font Awesome 6 Icons -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+  <!-- Custom Modern EdTech SaaS Styling -->
+  <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+</head>
+
+<body id="home">
+
+  <!-- Modern Sticky SaaS Navigation Bar -->
+  <nav class="navbar navbar-expand-lg navbar-dark navbar-saas sticky-top">
+    <div class="container">
+      <!-- Project Brand Logo -->
+      <a class="navbar-brand d-flex align-items-center text-white" href="{{ url_for('index') }}">
+        <div class="rounded-3 p-2 me-2 d-inline-flex align-items-center justify-content-center shadow-sm"
+          style="width: 38px; height: 38px; background-color: #1e40af !important; border: 1.5px solid rgba(255, 255, 255, 0.2);">
+          <i class="fa-solid fa-graduation-cap text-white"></i>
+        </div>
+        <div class="d-flex flex-column">
+          <span class="fw-bold tracking-tight lh-1" style="font-size: 1.25rem;">Edu<span
+              style="color: #93c5fd !important;">Predict</span></span>
+          <small class="text-white-50" style="font-size: 0.65rem; font-weight: 500; letter-spacing: 0.04em;">Understand
+            Learning. Improve Teaching.</small>
+        </div>
+      </a>
+
+      <button class="navbar-toggler border-0" type="button" data-bs-toggle="collapse" data-bs-target="#saasNav"
+        aria-controls="saasNav" aria-expanded="false" aria-label="Toggle navigation">
+        <span class="navbar-toggler-icon"></span>
+      </button>
+
+      <div class="collapse navbar-collapse" id="saasNav">
+        <!-- Navigation Links (Core 6 Pillars + Public Layout) -->
+        <ul class="navbar-nav me-auto mb-2 mb-lg-0 ms-lg-4">
+          <li class="nav-item">
+            <a class="nav-link {% if request.endpoint == 'index' and not request.query_string %}active{% endif %}"
+              href="{{ url_for('index') }}">
+              Home
+            </a>
+          </li>
+          <li class="nav-item">
+            <a class="nav-link {% if request.endpoint == 'dashboard' %}active{% endif %}" href="{{ url_for('dashboard') }}">
+              Dashboard
+            </a>
+          </li>
+          <li class="nav-item">
+            <a class="nav-link {% if request.endpoint == 'dataset_view' %}active{% endif %}" href="{{ url_for('dataset_view') }}">
+              Dataset
+            </a>
+          </li>
+          <li class="nav-item">
+            <a class="nav-link {% if request.endpoint in ['teaching_methods', 'methodologies'] %}active{% endif %}"
+              href="{{ url_for('teaching_methods') }}">
+              Method Analysis
+            </a>
+          </li>
+          <li class="nav-item">
+            <a class="nav-link {% if request.endpoint == 'predict' %}active{% endif %}" href="{{ url_for('predict') }}">
+              Prediction
+            </a>
+          </li>
+          <li class="nav-item">
+            <a class="nav-link {% if request.endpoint == 'recommendations_view' %}active{% endif %}" href="{{ url_for('recommendations_view') }}">
+              Recommendations
+            </a>
+          </li>
+          <li class="nav-item">
+            <a class="nav-link {% if request.endpoint == 'reports_view' %}active{% endif %}" href="{{ url_for('reports_view') }}">
+              Reports
+            </a>
+          </li>
+          <li class="nav-item">
+            <a class="nav-link {% if request.endpoint == 'about' %}active{% endif %}" href="{{ url_for('about') }}">
+              About
+            </a>
+          </li>
+        </ul>
+
+        <!-- Right Side User Authentication / Portal Controls -->
+        <div class="d-flex align-items-center gap-2 mt-3 mt-lg-0">
+          {% if session.get('user_id') %}
+          <!-- Authenticated Session Shortcut -->
+          {% if session.get('user_role') == 'ADMIN' %}
+          <a class="btn btn-warning btn-sm text-dark fw-bold px-3 py-2 shadow-sm rounded-3"
+            href="{{ url_for('admin_dashboard') }}">
+            <i class="fa-solid fa-shield-halved me-1"></i> Admin Portal
+          </a>
+          {% elif session.get('user_role') == 'FACULTY' %}
+          <a class="btn btn-success btn-sm text-white fw-bold px-3 py-2 shadow-sm rounded-3"
+            href="{{ url_for('faculty_dashboard') }}" style="background-color: #059669; border-color: #059669;">
+            <i class="fa-solid fa-chalkboard-user me-1"></i> Faculty Portal
+          </a>
+          {% else %}
+          <a class="btn btn-outline-light btn-sm fw-bold px-3 py-2 rounded-3" href="{{ url_for('student_dashboard') }}">
+            <i class="fa-solid fa-user-graduate me-1"></i> Student Portal
+          </a>
+          {% endif %}
+          <a href="{{ url_for('logout') }}" class="btn btn-outline-danger btn-sm px-2 py-2 rounded-3" title="Sign Out">
+            <i class="fa-solid fa-arrow-right-from-bracket"></i>
+          </a>
+          {% else %}
+          <!-- Unauthenticated Visitor Options -->
+          <a class="nav-link text-white small fw-semibold px-2 d-none d-lg-inline-block" href="{{ url_for('login') }}">
+            <i class="fa-solid fa-layer-group me-1"></i> Choose Portal
+          </a>
+          <div class="dropdown">
+            <button class="btn btn-outline-light btn-sm fw-semibold px-3 py-2 rounded-3 dropdown-toggle" type="button"
+              data-bs-toggle="dropdown" aria-expanded="false">
+              <i class="fa-solid fa-right-to-bracket me-1"></i> Sign In
+            </button>
+            <ul class="dropdown-menu dropdown-menu-end shadow-sm border-0" style="border-radius: 10px;">
+              <li>
+                <a class="dropdown-item py-2 fw-semibold text-dark" href="{{ url_for('student_login') }}">
+                  <i class="fa-solid fa-user-graduate text-primary me-2"></i> Student Portal
+                </a>
+              </li>
+              <li>
+                <a class="dropdown-item py-2 fw-semibold text-dark" href="{{ url_for('faculty_login') }}">
+                  <i class="fa-solid fa-chalkboard-user text-success me-2"></i> Faculty Portal
+                </a>
+              </li>
+              <li>
+                <hr class="dropdown-divider my-1">
+              </li>
+              <li>
+                <a class="dropdown-item py-2 fw-semibold text-dark" href="{{ url_for('admin_login') }}">
+                  <i class="fa-solid fa-shield-halved text-warning me-2"></i> Admin Portal
+                </a>
+              </li>
+            </ul>
+          </div>
+          <a class="btn btn-primary btn-sm fw-bold px-3 py-2 shadow-sm rounded-3" href="{{ url_for('predict') }}"
+            style="background-color: var(--blue-700); border-color: var(--blue-700);">
+            Start Assessment <i class="fa-solid fa-arrow-right ms-1"></i>
+          </a>
+          {% endif %}
+        </div>
+      </div>
+    </div>
+  </nav>
+
+  <!-- Flash Notifications -->
+  <div class="container mt-3">
+    {% with messages = get_flashed_messages(with_categories=true) %}
+    {% if messages %}
+    {% for category, message in messages %}
+    <div
+      class="alert alert-{{ category if category != 'error' else 'danger' }} alert-dismissible fade show shadow-sm border-0 rounded-3 d-flex align-items-center"
+      role="alert">
+      <i class="fa-solid 
+              {% if category == 'success' %}fa-circle-check text-success
+              {% elif category == 'danger' or category == 'error' %}fa-triangle-exclamation text-danger
+              {% elif category == 'warning' %}fa-circle-exclamation text-warning
+              {% else %}fa-circle-info text-info{% endif %} 
+              fa-lg me-3"></i>
+      <div>{{ message }}</div>
+      <button type="button" class="btn-close" data-bs-dismiss="alert" aria-label="Close"></button>
+    </div>
+    {% endfor %}
+    {% endif %}
+    {% endwith %}
+  </div>
+
+  <!-- Master Content Block -->
+  <div class="flex-grow-1">
+    {% block content %}{% endblock %}
+  </div>
+
+  <!-- Commercial EdTech SaaS Footer -->
+  <footer class="footer-saas">
+    <div class="container">
+      <div class="row g-4 justify-content-between">
+        <!-- Col 1: Brand & Academic Mission -->
+        <div class="col-lg-4 col-md-6">
+          <div class="d-flex align-items-center mb-3">
+            <div class="rounded-3 p-2 me-2 d-inline-flex align-items-center justify-content-center"
+              style="width: 36px; height: 36px; background-color: #1e40af !important;">
+              <i class="fa-solid fa-graduation-cap text-white small"></i>
+            </div>
+            <h5 class="fw-bold text-white mb-0">Edu<span style="color: #93c5fd;">Predict</span></h5>
+          </div>
+          <p class="text-white-50 small mb-1 fw-bold">"Understand Learning. Improve Teaching."</p>
+          <p class="text-muted small mb-3 leading-relaxed" style="line-height: 1.6;">
+            Data-Driven Evaluation of Teaching Methodology Effectiveness: Predicting Student Learning Interest and
+            Recommending Optimal Pedagogical Strategies Using Machine Learning.
+          </p>
+          <div class="d-flex gap-2 flex-wrap">
+            <span class="badge bg-dark border border-secondary text-light small px-2 py-1">MCA Major Project</span>
+            <span class="badge bg-dark border border-secondary text-light small px-2 py-1">Python 3.13</span>
+            <span class="badge bg-dark border border-secondary text-light small px-2 py-1">Flask SaaS</span>
+            <span class="badge bg-dark border border-secondary text-light small px-2 py-1">Scikit-Learn</span>
+            <span class="badge bg-dark border border-secondary text-light small px-2 py-1">SQLite DB</span>
+          </div>
+        </div>
+
+        <!-- Col 2: Quick Platform Links -->
+        <div class="col-lg-2 col-md-3 col-6">
+          <h6>Navigation</h6>
+          <a href="{{ url_for('index') }}">Home</a>
+          <a href="{{ url_for('dashboard') }}">Dashboard</a>
+          <a href="{{ url_for('dataset_view') }}">Dataset Overview</a>
+          <a href="{{ url_for('teaching_methods') }}">Method Analysis</a>
+          <a href="{{ url_for('predict') }}">Interest Prediction</a>
+          <a href="{{ url_for('recommendations_view') }}">Recommendations</a>
+          <a href="{{ url_for('reports_view') }}">Reports &amp; Exports</a>
+        </div>
+
+        <!-- Col 3: Research & Methodologies -->
+        <div class="col-lg-3 col-md-3 col-6">
+          <h6>Methodologies</h6>
+          <a href="{{ url_for('teaching_methods') }}">Chalk and Talk (Proofs)</a>
+          <a href="{{ url_for('teaching_methods') }}">Project-Based Learning</a>
+          <a href="{{ url_for('teaching_methods') }}">PowerPoint &amp; Schemas</a>
+          <a href="{{ url_for('teaching_methods') }}">Interactive Quizzes</a>
+          <a href="{{ url_for('teaching_methods') }}">Flipped Classroom</a>
+          <a href="{{ url_for('reports_view') }}">Cohort Diagnostic Reports</a>
+        </div>
+
+        <!-- Col 4: Academic Project & Contact Details -->
+        <div class="col-lg-3 col-md-6" id="contact">
+          <h6>Academic Project Inquiries</h6>
+          <p class="small text-muted mb-2">
+            Developed as an MCA Major Project under postgraduate computer applications curriculum.
+          </p>
+          <div class="small text-muted mb-2">
+            <i class="fa-solid fa-envelope text-primary me-2"></i> project.edupredict@academic.edu
+          </div>
+          <div class="small text-muted mb-3">
+            <i class="fa-solid fa-graduation-cap text-primary me-2"></i> Master of Computer Applications (MCA)
+          </div>
+          <div class="d-flex gap-2">
+            <a href="{{ url_for('login') }}" class="btn btn-outline-light btn-sm w-50 rounded-3">
+              <i class="fa-solid fa-user-graduate me-1"></i> Student Portal
+            </a>
+            <a href="{{ url_for('admin_login') }}" class="btn btn-outline-warning btn-sm w-50 rounded-3">
+              <i class="fa-solid fa-shield-halved me-1"></i> Admin Portal
+            </a>
+          </div>
+        </div>
+      </div>
+
+      <!-- Bottom Copyright & Academic Ethics -->
+      <div class="footer-bottom d-flex flex-column flex-md-row justify-content-between align-items-center">
+        <div class="text-muted small mb-2 mb-md-0">
+          &copy; 2026 EduPredict. Master of Computer Applications (MCA) Major Project. All Rights Reserved.
+        </div>
+        <div class="text-muted small">
+          <span>1,000 Students</span> &bull; <span>7 Curriculum Subjects</span> &bull; <span>5 Teaching
+            Methodologies</span> &bull; <span>89.5% Test Accuracy</span>
+        </div>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Bootstrap 5.3 Bundle JS -->
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
+  {% block scripts %}{% endblock %}
+</body>
+
+</html>

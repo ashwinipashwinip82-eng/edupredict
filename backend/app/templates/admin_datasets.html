@@ -1,0 +1,53 @@
+{% extends "dashboard_base.html" %}
+
+{% block title %}Dataset Management - Admin Portal{% endblock %}
+{% block header_title %}Dataset Overview &amp; Data Pipeline Management{% endblock %}
+{% block breadcrumb %}Dataset Management{% endblock %}
+
+{% block content %}
+<div class="card shadow-sm border-0 rounded-4 overflow-hidden mb-4" style="border: 1.5px solid #e2e8f0 !important;">
+  <div class="card-header bg-white py-3 px-4 d-flex justify-content-between align-items-center border-bottom">
+    <div>
+      <h5 class="fw-bold mb-0 text-dark"><i class="fa-solid fa-database text-secondary me-2"></i>Cleaned Student Learning Dataset (N=1,000 Students x 46 Features)</h5>
+      <small class="text-muted">Total 7,000 evaluated interactions across 7 curriculum subjects and 5 teaching methodologies.</small>
+    </div>
+    <div class="d-flex gap-2">
+      <a href="{{ url_for('export_dataset_summary') }}" class="btn btn-sm btn-outline-primary rounded-pill px-3 fw-semibold">
+        <i class="fa-solid fa-file-arrow-down me-1"></i> Feature Summary CSV
+      </a>
+      <a href="{{ url_for('export_methodology_matrix') }}" class="btn btn-sm btn-outline-success rounded-pill px-3 fw-semibold">
+        <i class="fa-solid fa-file-csv me-1"></i> Empirical Matrix CSV
+      </a>
+    </div>
+  </div>
+  <div class="card-body p-4 bg-white">
+    <div class="row g-3 text-center mb-4">
+      <div class="col-3">
+        <div class="p-3 bg-light rounded-3 border">
+          <h3 class="fw-bold text-dark mb-0">1,000</h3>
+          <small class="text-muted">Enrolled Students</small>
+        </div>
+      </div>
+      <div class="col-3">
+        <div class="p-3 bg-light rounded-3 border">
+          <h3 class="fw-bold text-primary mb-0">46</h3>
+          <small class="text-muted">Extracted Features</small>
+        </div>
+      </div>
+      <div class="col-3">
+        <div class="p-3 bg-light rounded-3 border">
+          <h3 class="fw-bold text-success mb-0">7,000</h3>
+          <small class="text-muted">Evaluated Interactions</small>
+        </div>
+      </div>
+      <div class="col-3">
+        <div class="p-3 bg-light rounded-3 border">
+          <h3 class="fw-bold text-warning mb-0">0</h3>
+          <small class="text-muted">Missing Null Values</small>
+        </div>
+      </div>
+    </div>
+    <p class="text-muted small">Dataset is stored at <code>data/processed/cleaned_student_learning_dataset.csv</code> and backed by SQLite audit tables.</p>
+  </div>
+</div>
+{% endblock %}

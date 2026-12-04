@@ -1,0 +1,54 @@
+{% extends "dashboard_base.html" %}
+
+{% block title %}Methodology Management - Admin Portal{% endblock %}
+{% block header_title %}20 Teaching Methodologies Management{% endblock %}
+{% block breadcrumb %}Methodology Management{% endblock %}
+
+{% block content %}
+<div class="card shadow-sm border-0 rounded-4 overflow-hidden mb-4" style="border: 1.5px solid #e2e8f0 !important;">
+  <div class="card-header bg-white py-3 px-4 border-bottom">
+    <h5 class="fw-bold mb-0 text-dark"><i class="fa-solid fa-layer-group text-primary me-2"></i>Teaching Methodologies Master Compendium ({{ methodologies|length }})</h5>
+  </div>
+  <div class="card-body p-0">
+    <div class="table-responsive">
+      <table class="table table-hover align-middle mb-0">
+        <thead class="table-light text-secondary small text-uppercase">
+          <tr>
+            <th class="ps-4">ID</th>
+            <th>Methodology Name</th>
+            <th>Type</th>
+            <th>Target Tiers</th>
+            <th>Satisfaction</th>
+            <th>Suitable Subjects</th>
+            <th class="pe-4 text-end">Actions</th>
+          </tr>
+        </thead>
+        <tbody>
+          {% for m in methodologies %}
+          <tr>
+            <td class="ps-4 text-muted small">#{{ m.id }}</td>
+            <td class="fw-bold text-dark">
+              <span class="rounded-circle d-inline-block me-1" style="width: 10px; height: 10px; background-color: {{ m.color }};"></span>
+              {{ m.name }}
+            </td>
+            <td>
+              <span class="badge {% if m.is_empirical_evaluated %}bg-success-subtle text-success{% else %}bg-secondary-subtle text-secondary{% endif %} rounded-pill px-2 py-1">
+                {% if m.is_empirical_evaluated %}Empirical (N=7,000){% else %}Pedagogical Literature{% endif %}
+              </span>
+            </td>
+            <td class="small">{{ m.target_interest_level }}</td>
+            <td><strong class="text-success">{{ m.empirical_rating }} / 5.0</strong></td>
+            <td class="small text-truncate" style="max-width: 260px;" title="{{ m.suitable_subjects }}">{{ m.suitable_subjects }}</td>
+            <td class="pe-4 text-end">
+              <button class="btn btn-sm btn-outline-primary" data-bs-toggle="modal" data-bs-target="#editMethodologyModal{{ m.id }}">
+                <i class="fa-solid fa-pen-to-square"></i>
+              </button>
+            </td>
+          </tr>
+          {% endfor %}
+        </tbody>
+      </table>
+    </div>
+  </div>
+</div>
+{% endblock %}

@@ -1,0 +1,323 @@
+{% extends "dashboard_base.html" %}
+
+{% block title %}Teaching Method Analysis - Five Pedagogical Strategies{% endblock %}
+{% block header_title %}Teaching Method Comparative Analysis{% endblock %}
+{% block breadcrumb %}Method Analysis{% endblock %}
+
+{% block content %}
+<!-- Page Header Welcome Banner -->
+<div class="dashboard-header-card p-4 mb-4">
+  <div class="row align-items-center g-3">
+    <div class="col-lg-8">
+      <div class="d-flex align-items-center gap-2 mb-2">
+        <span class="badge px-2 py-1" style="background-color: rgba(255,255,255,0.18); font-size: 0.72rem; letter-spacing: 0.05em; font-weight: 700;">
+          <i class="fa-solid fa-chalkboard-user me-1"></i> PEDAGOGICAL EFFECTIVENESS
+        </span>
+        <span class="badge px-2 py-1" style="background-color: #ecfdf5; color: #059669; font-size: 0.72rem; font-weight: 700;">
+          <i class="fa-solid fa-scale-balanced me-1"></i> 5 Core Methodologies &bull; 7 Subjects
+        </span>
+      </div>
+      <h3 class="fw-bold mb-1 text-white">
+        Comparative Evaluation of Five Teaching Methodologies
+      </h3>
+      <p class="text-white-50 mb-0 small" style="max-width: 680px; line-height: 1.5;">
+        Systematic data-driven comparison of Chalk &amp; Talk, PowerPoint Lectures, Flipped Classroom, Project-Based Learning, and Interactive Quizzes. Evaluated on 7,000 interactions across postgraduate and undergraduate curricula.
+      </p>
+    </div>
+    <div class="col-lg-4 text-lg-end">
+      <div class="d-flex flex-wrap gap-2 justify-content-lg-end">
+        <a href="{{ url_for('export_methodology_matrix') }}" class="btn btn-light fw-bold text-success shadow-sm px-3 py-2">
+          <i class="fa-solid fa-file-csv me-1 text-success"></i> Export Matrix CSV
+        </a>
+        <a href="{{ url_for('predict') }}" class="btn btn-outline-light fw-semibold px-3 py-2">
+          <i class="fa-solid fa-wand-magic-sparkles me-1"></i> Match My Strategy
+        </a>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- Key Performance Indicators (4 Modern Stat Cards) -->
+<div class="row g-3 mb-4">
+  <div class="col-sm-6 col-xl-3">
+    <div class="card analytics-card h-100 p-3">
+      <div class="d-flex justify-content-between align-items-center">
+        <div>
+          <small class="text-muted text-uppercase fw-bold" style="font-size: 0.72rem; letter-spacing: 0.05em;">Top Overall Method</small>
+          <h4 class="fw-bold mb-0 text-dark mt-1">Chalk &amp; Talk</h4>
+          <span class="badge mt-2" style="background-color: #eff6ff; color: #1e40af; border: 1px solid #bfdbfe; font-size: 0.7rem;">
+            4.01 / 5.0 Rating (25.1%)
+          </span>
+        </div>
+        <div class="stat-icon-wrapper" style="background-color: #eff6ff; color: #1e40af;">
+          <i class="fa-solid fa-chalkboard"></i>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="col-sm-6 col-xl-3">
+    <div class="card analytics-card h-100 p-3">
+      <div class="d-flex justify-content-between align-items-center">
+        <div>
+          <small class="text-muted text-uppercase fw-bold" style="font-size: 0.72rem; letter-spacing: 0.05em;">Practical Coding Rank</small>
+          <h4 class="fw-bold mb-0 text-dark mt-1">Project-Based</h4>
+          <span class="badge mt-2" style="background-color: #ecfdf5; color: #059669; border: 1px solid #a7f3d0; font-size: 0.7rem;">
+            4.00 / 5.0 Rating (21.8%)
+          </span>
+        </div>
+        <div class="stat-icon-wrapper" style="background-color: #ecfdf5; color: #059669;">
+          <i class="fa-solid fa-code"></i>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="col-sm-6 col-xl-3">
+    <div class="card analytics-card h-100 p-3">
+      <div class="d-flex justify-content-between align-items-center">
+        <div>
+          <small class="text-muted text-uppercase fw-bold" style="font-size: 0.72rem; letter-spacing: 0.05em;">Highest Single Rating</small>
+          <h4 class="fw-bold mb-0 text-dark mt-1">4.09 / 5.0</h4>
+          <span class="badge mt-2" style="background-color: #f5f3ff; color: #7c3aed; border: 1px solid #ddd6fe; font-size: 0.7rem;">
+            Flipped Classroom in DBMS
+          </span>
+        </div>
+        <div class="stat-icon-wrapper" style="background-color: #f5f3ff; color: #7c3aed;">
+          <i class="fa-solid fa-star"></i>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="col-sm-6 col-xl-3">
+    <div class="card analytics-card h-100 p-3">
+      <div class="d-flex justify-content-between align-items-center">
+        <div>
+          <small class="text-muted text-uppercase fw-bold" style="font-size: 0.72rem; letter-spacing: 0.05em;">Evaluated Styles</small>
+          <h4 class="fw-bold mb-0 text-dark mt-1">5 Methods</h4>
+          <span class="badge mt-2" style="background-color: #fefce8; color: #d97706; border: 1px solid #fef08a; font-size: 0.7rem;">
+            All Curricula Covered
+          </span>
+        </div>
+        <div class="stat-icon-wrapper" style="background-color: #fffbeb; color: #d97706;">
+          <i class="fa-solid fa-layer-group"></i>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- =========================================================================
+     FIVE METHODOLOGY CARDS (SIDE-BY-SIDE GRID)
+     ========================================================================= -->
+<div class="row g-3 mb-4">
+  {% for m in methodologies %}
+  <div class="col-lg-4 col-md-6">
+    <div class="card methodology-feature-card h-100 p-3">
+      <div class="d-flex justify-content-between align-items-center mb-3">
+        <div class="stat-icon-wrapper" style="background-color: {{ m.color }}22; color: {{ m.color }};">
+          {% if m.name == 'Chalk and Talk' %}<i class="fa-solid fa-chalkboard"></i>
+          {% elif m.name == 'Project-Based Learning' %}<i class="fa-solid fa-code"></i>
+          {% elif m.name == 'PowerPoint / Visuals' or m.name == 'PowerPoint' %}<i class="fa-solid fa-file-powerpoint"></i>
+          {% elif m.name == 'Interactive Quiz' %}<i class="fa-solid fa-circle-question"></i>
+          {% else %}<i class="fa-solid fa-rotate"></i>
+          {% endif %}
+        </div>
+        <span class="badge" style="background-color: {{ m.color }}; color: #ffffff; font-weight: 700; font-size: 0.75rem;">
+          Rank #{{ m.overall_rank }}
+        </span>
+      </div>
+
+      <h5 class="fw-bold text-dark mb-1">{{ m.name }}</h5>
+      <p class="text-muted small mb-3" style="min-height: 48px; line-height: 1.5;">
+        {{ m.role }}
+      </p>
+
+      <div class="p-2 rounded bg-light border small mb-3">
+        <strong>Best For:</strong> {{ m.best_for }}
+      </div>
+
+      <div class="d-flex justify-content-between align-items-center pt-2 border-top mt-auto" style="border-color: #f1f5f9 !important;">
+        <span class="small text-muted fw-bold">Empirical Satisfaction:</span>
+        <strong class="text-success">{{ m.overall_rating }}</strong>
+      </div>
+      <div class="d-flex justify-content-between align-items-center small text-muted mt-1">
+        <span>Cohort Preference Share:</span>
+        <strong>{{ m.overall_share }}</strong>
+      </div>
+    </div>
+  </div>
+  {% endfor %}
+</div>
+
+<!-- Interactive Chart.js Visualizations (2 Columns) -->
+<div class="row g-4 mb-4">
+  <!-- Chart 1: Preference Shares -->
+  <div class="col-lg-6">
+    <div class="card analytics-card h-100 p-0 overflow-hidden">
+      <div class="card-header bg-white py-3 border-bottom d-flex justify-content-between align-items-center">
+        <div>
+          <h6 class="fw-bold mb-0 text-dark">
+            <i class="fa-solid fa-chart-pie text-primary me-2"></i>Student Methodology Preference Shares
+          </h6>
+          <small class="text-muted">Proportion of students citing method as most preferred</small>
+        </div>
+        <span class="badge bg-light text-dark border">Cohort Level</span>
+      </div>
+      <div class="card-body p-4">
+        <div style="position: relative; height: 260px; max-width: 360px; margin: 0 auto;">
+          <canvas id="sharesDonutChart"></canvas>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Chart 2: Mean Ratings Comparison -->
+  <div class="col-lg-6">
+    <div class="card analytics-card h-100 p-0 overflow-hidden">
+      <div class="card-header bg-white py-3 border-bottom d-flex justify-content-between align-items-center">
+        <div>
+          <h6 class="fw-bold mb-0 text-dark">
+            <i class="fa-solid fa-chart-simple text-primary me-2"></i>Empirical Effectiveness Comparison
+          </h6>
+          <small class="text-muted">1.0 to 5.0 Likert satisfaction scale across 7,000 evaluations</small>
+        </div>
+        <span class="badge bg-light text-dark border">Mean Rating</span>
+      </div>
+      <div class="card-body p-4">
+        <div style="position: relative; height: 260px;">
+          <canvas id="ratingsBarChart"></canvas>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- Subject-Wise Ratings Cross-Tabulation Matrix -->
+<div class="card analytics-card p-0 overflow-hidden mb-4">
+  <div class="card-header bg-white py-3 border-bottom d-flex justify-content-between align-items-center">
+    <div>
+      <h6 class="fw-bold mb-0 text-dark">
+        <i class="fa-solid fa-table-cells text-primary me-2"></i>Curriculum Subject-Wise Empirical Matrix
+      </h6>
+      <small class="text-muted">Benchmark satisfaction scores across all 7 computer science subjects.</small>
+    </div>
+    <span class="badge bg-light text-dark border">Empirical Data</span>
+  </div>
+  <div class="card-body p-0">
+    <div class="table-responsive">
+      <table class="table table-bordered table-hover text-center align-middle mb-0" style="font-size: 0.86rem;">
+        <thead class="table-light">
+          <tr>
+            <th class="text-start ps-3" style="min-width: 220px;">Curriculum Subject</th>
+            <th>Chalk &amp; Talk</th>
+            <th>PowerPoint</th>
+            <th>Flipped Classroom</th>
+            <th>Project-Based Learning</th>
+            <th>Interactive Quiz</th>
+          </tr>
+        </thead>
+        <tbody>
+          {% for s in subjects %}
+          <tr>
+            <td class="text-start ps-3 fw-bold text-dark">
+              <i class="fa-solid fa-book-bookmark text-primary me-2"></i>{{ s }}
+            </td>
+            <td>{{ "%.2f"|format(ratings.get(s, {}).get('Chalk and Talk', 0.0)) }}</td>
+            <td>{{ "%.2f"|format(ratings.get(s, {}).get('PowerPoint', 0.0)) }}</td>
+            <td>{{ "%.2f"|format(ratings.get(s, {}).get('Flipped Classroom', 0.0)) }}</td>
+            <td>{{ "%.2f"|format(ratings.get(s, {}).get('Project-Based Learning', 0.0)) }}</td>
+            <td>{{ "%.2f"|format(ratings.get(s, {}).get('Interactive Quiz', 0.0)) }}</td>
+          </tr>
+          {% endfor %}
+        </tbody>
+      </table>
+    </div>
+  </div>
+</div>
+{% endblock %}
+
+{% block extra_scripts %}
+<script>
+document.addEventListener("DOMContentLoaded", function() {
+  // Chart 1: Preference Shares
+  const ctxShares = document.getElementById("sharesDonutChart");
+  if (ctxShares) {
+    new Chart(ctxShares, {
+      type: "doughnut",
+      data: {
+        labels: {{ chart_shares.labels | tojson }},
+        datasets: [{
+          data: {{ chart_shares.data | tojson }},
+          backgroundColor: {{ chart_shares.colors | tojson }},
+          borderWidth: 2,
+          borderColor: "#ffffff"
+        }]
+      },
+      options: {
+        responsive: true,
+        maintainAspectRatio: false,
+        plugins: {
+          legend: {
+            position: "bottom",
+            labels: { boxWidth: 12, font: { size: 11, weight: "bold" }, padding: 10 }
+          },
+          tooltip: {
+            callbacks: {
+              label: function(c) { return ` ${c.label}: ${c.raw}%`; }
+            }
+          }
+        },
+        cutout: "62%"
+      }
+    });
+  }
+
+  // Chart 2: Ratings Bar Chart
+  const ctxRatings = document.getElementById("ratingsBarChart");
+  if (ctxRatings) {
+    new Chart(ctxRatings, {
+      type: "bar",
+      data: {
+        labels: {{ chart_ratings.labels | tojson }},
+        datasets: [{
+          label: "Satisfaction Score",
+          data: {{ chart_ratings.data | tojson }},
+          backgroundColor: {{ chart_ratings.colors | tojson }},
+          borderRadius: 6,
+          barThickness: 28
+        }]
+      },
+      options: {
+        responsive: true,
+        maintainAspectRatio: false,
+        scales: {
+          y: {
+            min: 3.8,
+            max: 4.1,
+            ticks: {
+              stepSize: 0.05,
+              callback: function(v) { return v.toFixed(2); }
+            },
+            grid: { color: "#f1f5f9" }
+          },
+          x: {
+            grid: { display: false },
+            ticks: { font: { size: 11, weight: "600" } }
+          }
+        },
+        plugins: {
+          legend: { display: false },
+          tooltip: {
+            callbacks: {
+              label: function(c) { return ` Mean Satisfaction: ${c.raw.toFixed(2)} / 5.0`; }
+            }
+          }
+        }
+      }
+    });
+  }
+});
+</script>
+{% endblock %}

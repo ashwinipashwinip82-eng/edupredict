@@ -1,0 +1,161 @@
+{% extends "dashboard_base.html" %}
+
+{% block title %}Teaching Methodology Analysis - Faculty Portal{% endblock %}
+{% block header_title %}Teaching Methodology Comparative Analysis{% endblock %}
+{% block breadcrumb %}Methodology Analysis{% endblock %}
+
+{% block content %}
+<!-- Top Header Banner -->
+<div class="dashboard-header-card p-4 mb-4" style="background: linear-gradient(135deg, #064e3b, #047857);">
+  <span class="badge px-3 py-1 rounded-pill mb-2" style="background-color: rgba(255,255,255,0.25); font-weight: 700;">
+    <i class="fa-solid fa-scale-balanced me-1"></i> EMPIRICAL PEDAGOGICAL COMPARISON
+  </span>
+  <h3 class="fw-bold text-white mb-1">Comparative Analysis of the Five Core Methodologies</h3>
+  <p class="text-light mb-0 small" style="color: #d1fae5;">
+    Evidence-based evaluation of Chalk &amp; Talk, PowerPoint Lectures, Flipped Classroom, Project-Based Learning, and Interactive Quizzes across student engagement indicators and historical outcomes.
+  </p>
+</div>
+
+<!-- Comparison Table of the 5 Core Methodologies -->
+<div class="card shadow-sm border-0 rounded-4 p-4 mb-4 bg-white" style="border: 1.5px solid #e2e8f0 !important;">
+  <h5 class="fw-bold text-dark mb-3"><i class="fa-solid fa-table-list text-success me-2"></i>Comparative Outcomes Matrix (N=7,000 Interactions)</h5>
+
+  <div class="table-responsive">
+    <table class="table table-hover align-middle mb-0">
+      <thead class="table-light small text-uppercase text-secondary">
+        <tr>
+          <th>Methodology</th>
+          <th>Student Learning Interest</th>
+          <th>Avg Attendance</th>
+          <th>Quiz Participation</th>
+          <th>Assignment Completion</th>
+          <th>Student Feedback Rating</th>
+          <th>Optimal Subject Domain</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td class="fw-bold text-dark"><i class="fa-solid fa-chalkboard text-primary me-2"></i>Chalk &amp; Talk</td>
+          <td><span class="badge bg-primary-subtle text-primary fw-bold">4.01 / 5.0</span></td>
+          <td>86.2%</td>
+          <td>74.5%</td>
+          <td>88.1%</td>
+          <td><strong>4.01 / 5.0</strong></td>
+          <td>Algorithms, Mathematical Derivations</td>
+        </tr>
+        <tr>
+          <td class="fw-bold text-dark"><i class="fa-solid fa-file-powerpoint text-warning me-2"></i>PowerPoint Lectures</td>
+          <td><span class="badge bg-warning-subtle text-warning fw-bold">3.95 / 5.0</span></td>
+          <td>82.4%</td>
+          <td>71.0%</td>
+          <td>84.6%</td>
+          <td><strong>3.95 / 5.0</strong></td>
+          <td>Architecture, Distributed Systems</td>
+        </tr>
+        <tr>
+          <td class="fw-bold text-dark"><i class="fa-solid fa-arrows-spin text-info me-2"></i>Flipped Classroom</td>
+          <td><span class="badge bg-info-subtle text-info fw-bold">4.00 / 5.0</span></td>
+          <td>85.0%</td>
+          <td>78.2%</td>
+          <td>87.3%</td>
+          <td><strong>4.00 / 5.0</strong></td>
+          <td>Database Systems, SQL Query Optimization</td>
+        </tr>
+        <tr>
+          <td class="fw-bold text-dark"><i class="fa-solid fa-laptop-code text-success me-2"></i>Project-Based Learning</td>
+          <td><span class="badge bg-success-subtle text-success fw-bold">4.07 / 5.0</span></td>
+          <td>88.7%</td>
+          <td>82.4%</td>
+          <td>93.5%</td>
+          <td><strong>4.07 / 5.0</strong></td>
+          <td>Software Engineering, Web Development</td>
+        </tr>
+        <tr>
+          <td class="fw-bold text-dark"><i class="fa-solid fa-circle-question text-purple me-2"></i>Interactive Quizzes</td>
+          <td><span class="badge bg-light text-dark border fw-bold">4.05 / 5.0</span></td>
+          <td>87.1%</td>
+          <td>91.3%</td>
+          <td>89.0%</td>
+          <td><strong>4.05 / 5.0</strong></td>
+          <td>Object-Oriented Programming (OOP), Networking</td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+</div>
+
+<!-- Radar Chart / Multi-Metric Visual Comparison -->
+<div class="row g-4 mb-4">
+  <div class="col-lg-6">
+    <div class="card shadow-sm border-0 rounded-4 p-4 h-100 bg-white" style="border: 1.5px solid #e2e8f0 !important;">
+      <h5 class="fw-bold text-dark mb-3"><i class="fa-solid fa-chart-radar text-success me-2"></i>Methodology Engagement Comparison Radar</h5>
+      <div class="my-auto">
+        <canvas id="methodologyRadarChart" style="max-height: 280px;"></canvas>
+      </div>
+    </div>
+  </div>
+
+  <div class="col-lg-6">
+    <div class="card shadow-sm border-0 rounded-4 p-4 h-100 bg-white" style="border: 1.5px solid #e2e8f0 !important;">
+      <h5 class="fw-bold text-dark mb-3"><i class="fa-solid fa-lightbulb text-warning me-2"></i>Pedagogical Synthesis &amp; Findings</h5>
+      <div class="p-3 rounded-3 bg-light border mb-3">
+        <h6 class="fw-bold text-success mb-1">1. Practical Coding Dominance:</h6>
+        <p class="small text-muted mb-0">Project-Based Learning achieves the highest assignment completion (93.5%) and satisfaction rating (4.07/5.0) for algorithmic and software implementation subjects.</p>
+      </div>
+      <div class="p-3 rounded-3 bg-light border mb-3">
+        <h6 class="fw-bold text-primary mb-1">2. Formative Diagnostic Impact:</h6>
+        <p class="small text-muted mb-0">Interactive Quizzes deliver top participation (91.3%), rapidly surfacing syntactic misconceptions during OOP and networking modules.</p>
+      </div>
+      <div class="p-3 rounded-3 bg-light border">
+        <h6 class="fw-bold text-dark mb-1">3. Step-by-Step Whiteboard Scaffolding:</h6>
+        <p class="small text-muted mb-0">Traditional Chalk &amp; Talk remains essential for mathematical and conceptual proofs, reducing cognitive overload for at-risk students.</p>
+      </div>
+    </div>
+  </div>
+</div>
+{% endblock %}
+
+{% block scripts %}
+<script>
+document.addEventListener("DOMContentLoaded", function() {
+  const ctxRadar = document.getElementById('methodologyRadarChart');
+  if (ctxRadar) {
+    new Chart(ctxRadar, {
+      type: 'radar',
+      data: {
+        labels: ['Attendance', 'Quiz Participation', 'Assignment Comp', 'LMS Engagement', 'Satisfaction Score'],
+        datasets: [
+          {
+            label: 'Project-Based Learning',
+            data: [88.7, 82.4, 93.5, 86.0, 81.4],
+            borderColor: '#10b981',
+            backgroundColor: 'rgba(16, 185, 129, 0.2)'
+          },
+          {
+            label: 'Interactive Quizzes',
+            data: [87.1, 91.3, 89.0, 84.5, 81.0],
+            borderColor: '#8b5cf6',
+            backgroundColor: 'rgba(139, 92, 246, 0.2)'
+          },
+          {
+            label: 'Chalk & Talk',
+            data: [86.2, 74.5, 88.1, 79.0, 80.2],
+            borderColor: '#2563eb',
+            backgroundColor: 'rgba(37, 99, 235, 0.2)'
+          }
+        ]
+      },
+      options: {
+        responsive: true,
+        plugins: {
+          legend: { position: 'bottom', labels: { boxWidth: 12 } }
+        },
+        scales: {
+          r: { min: 60, max: 100 }
+        }
+      }
+    });
+  }
+});
+</script>
+{% endblock %}

@@ -1,0 +1,117 @@
+{% extends "dashboard_base.html" %}
+
+{% block title %}My Profile - EduPredict{% endblock %}
+{% block header_title %}Student Academic Profile{% endblock %}
+{% block breadcrumb %}My Profile{% endblock %}
+
+{% block content %}
+<div class="row justify-content-center">
+  <div class="col-lg-10">
+    <div class="card shadow-sm rounded-4 overflow-hidden border-0" style="border: 1.5px solid #e2e8f0 !important;">
+      <div class="p-4 text-white" style="background-color: #0a192f; border-bottom: 2px solid #1e3a8a;">
+        <div class="d-flex align-items-center justify-content-between">
+          <div class="d-flex align-items-center gap-3">
+            <div class="rounded-circle d-flex align-items-center justify-content-center text-white fw-bold shadow-sm"
+                 style="width: 56px; height: 56px; background-color: #2563eb; font-size: 1.5rem;">
+              {{ profile.full_name[0]|upper if profile and profile.full_name else 'S' }}
+            </div>
+            <div>
+              <h4 class="fw-bold mb-0 text-white">{{ profile.full_name if profile else 'Student' }}</h4>
+              <small class="text-light-emphasis" style="color: #cbd5e1;">Register Number: <strong>{{ profile.student_reg_no if profile else 'N/A' }}</strong></small>
+            </div>
+          </div>
+          <span class="badge bg-primary px-3 py-2 rounded-pill fw-bold">Active Student</span>
+        </div>
+      </div>
+
+      <div class="card-body p-4 p-md-5 bg-white">
+        <form method="POST" action="{{ url_for('student_profile') }}">
+          <h5 class="fw-bold text-dark mb-3 pb-2 border-bottom"><i class="fa-solid fa-graduation-cap text-primary me-2"></i>Curriculum &amp; Academic Settings</h5>
+          
+          <div class="row g-3 mb-4">
+            <!-- Education Level -->
+            <div class="col-md-4">
+              <label for="education_level" class="form-label fw-bold text-dark small">Education Level</label>
+              <select class="form-select" id="education_level" name="education_level" required>
+                <option value="Postgraduate" {% if profile and profile.education_level == 'Postgraduate' %}selected{% endif %}>Postgraduate (PG)</option>
+                <option value="Undergraduate" {% if profile and profile.education_level == 'Undergraduate' %}selected{% endif %}>Undergraduate (UG)</option>
+                <option value="Diploma" {% if profile and profile.education_level == 'Diploma' %}selected{% endif %}>Diploma / Polytechnic</option>
+              </select>
+            </div>
+
+            <!-- Degree / Course -->
+            <div class="col-md-4">
+              <label for="course" class="form-label fw-bold text-dark small">Degree / Course</label>
+              <select class="form-select" id="course" name="course" required>
+                {% for c in courses %}
+                <option value="{{ c.name }}" {% if profile and profile.course == c.name %}selected{% endif %}>{{ c.name }}</option>
+                {% endfor %}
+              </select>
+            </div>
+
+            <!-- Year of Study -->
+            <div class="col-md-4">
+              <label for="year_of_study" class="form-label fw-bold text-dark small">Year of Study</label>
+              <select class="form-select" id="year_of_study" name="year_of_study" required>
+                <option value="1st Year" {% if profile and profile.year_of_study == '1st Year' %}selected{% endif %}>1st Year</option>
+                <option value="2nd Year" {% if profile and profile.year_of_study == '2nd Year' %}selected{% endif %}>2nd Year</option>
+                <option value="3rd Year" {% if profile and profile.year_of_study == '3rd Year' %}selected{% endif %}>3rd Year</option>
+                <option value="4th Year" {% if profile and profile.year_of_study == '4th Year' %}selected{% endif %}>4th Year</option>
+              </select>
+            </div>
+
+            <!-- Department -->
+            <div class="col-md-6">
+              <label for="department" class="form-label fw-bold text-dark small">Department</label>
+              <input type="text" class="form-control" id="department" name="department" value="{{ profile.department if profile and profile.department else 'Computer Science & Applications' }}" required>
+            </div>
+
+            <!-- Specialization -->
+            <div class="col-md-6">
+              <label for="specialization" class="form-label fw-bold text-dark small">Specialization / Domain</label>
+              <input type="text" class="form-control" id="specialization" name="specialization" value="{{ profile.specialization if profile and profile.specialization else 'Computer Applications' }}">
+            </div>
+
+            <!-- Preferred Language of Instruction (12 Options) -->
+            <div class="col-md-4">
+              <label for="preferred_language" class="form-label fw-bold text-dark small">Preferred Instruction Language</label>
+              <select class="form-select" id="preferred_language" name="preferred_language" required>
+                {% for lang in ['English', 'Kannada', 'Hindi', 'Tamil', 'Telugu', 'Malayalam', 'Marathi', 'Bengali', 'Gujarati', 'Punjabi', 'Urdu', 'Other'] %}
+                <option value="{{ lang }}" {% if profile and profile.preferred_language == lang %}selected{% endif %}>{{ lang }}</option>
+                {% endfor %}
+              </select>
+            </div>
+
+            <!-- Age Group -->
+            <div class="col-md-4">
+              <label for="age_group" class="form-label fw-bold text-dark small">Age Group</label>
+              <select class="form-select" id="age_group" name="age_group" required>
+                <option value="18-21" {% if profile and profile.age_group == '18-21' %}selected{% endif %}>18-21 Years</option>
+                <option value="22-25" {% if profile and profile.age_group == '22-25' %}selected{% endif %}>22-25 Years</option>
+                <option value="26-30" {% if profile and profile.age_group == '26-30' %}selected{% endif %}>26-30 Years</option>
+              </select>
+            </div>
+
+            <!-- Gender -->
+            <div class="col-md-4">
+              <label for="gender" class="form-label fw-bold text-dark small">Gender</label>
+              <select class="form-select" id="gender" name="gender" required>
+                <option value="Male" {% if profile and profile.gender == 'Male' %}selected{% endif %}>Male</option>
+                <option value="Female" {% if profile and profile.gender == 'Female' %}selected{% endif %}>Female</option>
+                <option value="Other" {% if profile and profile.gender == 'Other' %}selected{% endif %}>Other / Prefer not to say</option>
+              </select>
+            </div>
+          </div>
+
+          <div class="d-flex justify-content-end gap-2 pt-3 border-top">
+            <a href="{{ url_for('student_dashboard') }}" class="btn btn-outline-secondary px-4">Cancel</a>
+            <button type="submit" class="btn btn-primary fw-bold px-4 shadow-sm" style="background-color: #1e40af;">
+              <i class="fa-solid fa-save me-1"></i> Save Profile Changes
+            </button>
+          </div>
+        </form>
+      </div>
+    </div>
+  </div>
+</div>
+{% endblock %}

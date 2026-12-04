@@ -1,0 +1,403 @@
+{% extends "dashboard_base.html" %}
+
+{% block title %}Dashboard - Student Analytics Platform{% endblock %}
+{% block header_title %}Student Analytics Dashboard{% endblock %}
+{% block breadcrumb %}Dashboard{% endblock %}
+
+{% block content %}
+<!-- Page Header Welcome Banner -->
+<div class="dashboard-header-card p-4 mb-4">
+  <div class="row align-items-center g-3">
+    <div class="col-lg-8">
+      <div class="d-flex align-items-center gap-2 mb-2">
+        <span class="badge px-2 py-1" style="background-color: rgba(255,255,255,0.18); font-size: 0.72rem; letter-spacing: 0.05em; font-weight: 700;">
+          <i class="fa-solid fa-graduation-cap me-1"></i> MCA MAJOR PROJECT DASHBOARD
+        </span>
+        <span class="badge px-2 py-1" style="background-color: #ecfdf5; color: #059669; font-size: 0.72rem; font-weight: 700;">
+          <i class="fa-solid fa-shield-halved me-1"></i> Balanced Random Forest Verified
+        </span>
+      </div>
+      <h3 class="fw-bold mb-1 text-white">
+        Intelligent Student Learning Analytics &amp; Pedagogy Hub
+      </h3>
+      <p class="text-white-50 mb-0 small" style="max-width: 680px; line-height: 1.5;">
+        Real-time statistical evaluation of student learning interest across 7 curriculum subjects and 5 core teaching methodologies. Powered by Machine Learning classification trained on 7,000 interactions.
+      </p>
+    </div>
+    <div class="col-lg-4 text-lg-end">
+      <div class="d-flex flex-wrap gap-2 justify-content-lg-end">
+        <a href="{{ url_for('predict') }}" class="btn btn-light fw-bold text-primary shadow-sm px-3 py-2">
+          <i class="fa-solid fa-wand-magic-sparkles me-1 text-primary"></i> Predict Interest
+        </a>
+        <a href="{{ url_for('dataset_view') }}" class="btn btn-outline-light fw-semibold px-3 py-2">
+          <i class="fa-solid fa-database me-1"></i> Dataset
+        </a>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- Key Performance Indicators (4 Modern Stat Cards) -->
+<div class="row g-3 mb-4">
+  <!-- 1. Enrolled Cohort -->
+  <div class="col-sm-6 col-xl-3">
+    <div class="card analytics-card h-100 p-3">
+      <div class="d-flex justify-content-between align-items-center">
+        <div>
+          <small class="text-muted text-uppercase fw-bold" style="font-size: 0.72rem; letter-spacing: 0.05em;">Student Cohort</small>
+          <h3 class="fw-bold mb-0 text-dark mt-1">{{ "{:,}".format(total_students) }}</h3>
+          <span class="badge mt-2" style="background-color: #eff6ff; color: #1e40af; border: 1px solid #bfdbfe; font-size: 0.7rem;">
+            {{ "{:,}".format(total_interactions) }} Interactions
+          </span>
+        </div>
+        <div class="stat-icon-wrapper" style="background-color: #eff6ff; color: #1e40af;">
+          <i class="fa-solid fa-user-graduate"></i>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- 2. Model Accuracy -->
+  <div class="col-sm-6 col-xl-3">
+    <div class="card analytics-card h-100 p-3">
+      <div class="d-flex justify-content-between align-items-center">
+        <div>
+          <small class="text-muted text-uppercase fw-bold" style="font-size: 0.72rem; letter-spacing: 0.05em;">Classifier Accuracy</small>
+          <h3 class="fw-bold mb-0 text-success mt-1">89.50%</h3>
+          <span class="badge mt-2" style="background-color: #ecfdf5; color: #059669; border: 1px solid #a7f3d0; font-size: 0.7rem;">
+            Macro F1: 0.9012
+          </span>
+        </div>
+        <div class="stat-icon-wrapper" style="background-color: #ecfdf5; color: #059669;">
+          <i class="fa-solid fa-bullseye"></i>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- 3. High Learning Interest -->
+  <div class="col-sm-6 col-xl-3">
+    <div class="card analytics-card h-100 p-3">
+      <div class="d-flex justify-content-between align-items-center">
+        <div>
+          <small class="text-muted text-uppercase fw-bold" style="font-size: 0.72rem; letter-spacing: 0.05em;">High Interest</small>
+          <h3 class="fw-bold mb-0 text-primary mt-1">{{ high_pct }}%</h3>
+          <span class="badge mt-2" style="background-color: #eff6ff; color: #1e40af; border: 1px solid #bfdbfe; font-size: 0.7rem;">
+            {{ "{:,}".format(high_count) }} Records
+          </span>
+        </div>
+        <div class="stat-icon-wrapper" style="background-color: #f0fdf4; color: #166534;">
+          <i class="fa-solid fa-arrow-trend-up"></i>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- 4. Low Interest (At-Risk) -->
+  <div class="col-sm-6 col-xl-3">
+    <div class="card analytics-card h-100 p-3">
+      <div class="d-flex justify-content-between align-items-center">
+        <div>
+          <small class="text-muted text-uppercase fw-bold" style="font-size: 0.72rem; letter-spacing: 0.05em;">At-Risk (Low)</small>
+          <h3 class="fw-bold mb-0 text-danger mt-1">{{ low_pct }}%</h3>
+          <span class="badge mt-2" style="background-color: #fef2f2; color: #dc2626; border: 1px solid #fecaca; font-size: 0.7rem;">
+            100% Model Precision
+          </span>
+        </div>
+        <div class="stat-icon-wrapper" style="background-color: #fef2f2; color: #dc2626;">
+          <i class="fa-solid fa-triangle-exclamation"></i>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- Interactive Chart.js Visualizations (2 Columns) -->
+<div class="row g-4 mb-4">
+  <!-- Chart 1: Learning Interest Level Distribution -->
+  <div class="col-lg-6">
+    <div class="card analytics-card h-100 p-0 overflow-hidden">
+      <div class="card-header bg-white py-3 border-bottom d-flex justify-content-between align-items-center">
+        <div>
+          <h6 class="fw-bold mb-0 text-dark">
+            <i class="fa-solid fa-chart-pie text-primary me-2"></i>Student Learning Interest Distribution
+          </h6>
+          <small class="text-muted">Classification breakdown across 7,000 interactions</small>
+        </div>
+        <span class="badge bg-light text-dark border">3 Tiers</span>
+      </div>
+      <div class="card-body p-4">
+        <div style="position: relative; height: 260px; max-width: 360px; margin: 0 auto;">
+          <canvas id="dashInterestChart"></canvas>
+        </div>
+        <div class="row g-2 mt-3 pt-3 border-top text-center" style="border-color: #e2e8f0 !important;">
+          <div class="col-4">
+            <div class="p-2 rounded-2" style="background-color: #ecfdf5; border: 1px solid #a7f3d0;">
+              <span class="small fw-bold text-success d-block">High</span>
+              <strong class="text-dark">{{ high_pct }}%</strong>
+              <small class="text-muted d-block" style="font-size: 0.7rem;">{{ high_count }} pairs</small>
+            </div>
+          </div>
+          <div class="col-4">
+            <div class="p-2 rounded-2" style="background-color: #fffbeb; border: 1px solid #fde68a;">
+              <span class="small fw-bold text-warning d-block">Medium</span>
+              <strong class="text-dark">{{ med_pct }}%</strong>
+              <small class="text-muted d-block" style="font-size: 0.7rem;">{{ med_count }} pairs</small>
+            </div>
+          </div>
+          <div class="col-4">
+            <div class="p-2 rounded-2" style="background-color: #fef2f2; border: 1px solid #fecaca;">
+              <span class="small fw-bold text-danger d-block">Low (At-Risk)</span>
+              <strong class="text-dark">{{ low_pct }}%</strong>
+              <small class="text-muted d-block" style="font-size: 0.7rem;">{{ low_count }} pairs</small>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Chart 2: Five Teaching Methodologies Effectiveness -->
+  <div class="col-lg-6">
+    <div class="card analytics-card h-100 p-0 overflow-hidden">
+      <div class="card-header bg-white py-3 border-bottom d-flex justify-content-between align-items-center">
+        <div>
+          <h6 class="fw-bold mb-0 text-dark">
+            <i class="fa-solid fa-chart-column text-primary me-2"></i>Five Teaching Methodologies Effectiveness
+          </h6>
+          <small class="text-muted">Mean empirical satisfaction rating (1.0 to 5.0 scale)</small>
+        </div>
+        <span class="badge bg-light text-dark border">5 Methodologies</span>
+      </div>
+      <div class="card-body p-4">
+        <div style="position: relative; height: 260px;">
+          <canvas id="dashMethodsChart"></canvas>
+        </div>
+        <div class="d-flex justify-content-between align-items-center small text-muted mt-3 pt-3 border-top" style="border-color: #e2e8f0 !important;">
+          <span><strong>Top Rank:</strong> Chalk &amp; Talk (4.01/5.0) &bull; Project-Based Learning (4.00/5.0)</span>
+          <a href="{{ url_for('teaching_methods') }}" class="fw-bold text-primary text-decoration-none">View Method Analysis &rarr;</a>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- Diagnostic Tabs & Analytical Views -->
+<div class="card analytics-card p-0 overflow-hidden mb-4">
+  <div class="card-header bg-white py-3 border-bottom">
+    <ul class="nav nav-pills" id="dashboardTabs" role="tablist">
+      <li class="nav-item" role="presentation">
+        <button class="nav-link active fw-bold small px-3 py-2" id="tab-cohort" data-bs-toggle="pill" data-bs-target="#content-cohort" type="button" role="tab">
+          <i class="fa-solid fa-chalkboard-user me-1"></i> 1. Methodology Summary
+        </button>
+      </li>
+      <li class="nav-item" role="presentation">
+        <button class="nav-link fw-bold small px-3 py-2" id="tab-subjects" data-bs-toggle="pill" data-bs-target="#content-subjects" type="button" role="tab">
+          <i class="fa-solid fa-book-open me-1"></i> 2. Curriculum Subjects (7)
+        </button>
+      </li>
+      <li class="nav-item" role="presentation">
+        <button class="nav-link fw-bold small px-3 py-2" id="tab-diagnostics" data-bs-toggle="pill" data-bs-target="#content-diagnostics" type="button" role="tab">
+          <i class="fa-solid fa-microchip me-1"></i> 3. Random Forest Diagnostics
+        </button>
+      </li>
+    </ul>
+  </div>
+
+  <div class="card-body p-4">
+    <div class="tab-content" id="dashboardTabsContent">
+      <!-- TAB 1: Methodology Comparison Table -->
+      <div class="tab-pane fade show active" id="content-cohort" role="tabpanel">
+        <div class="table-responsive">
+          <table class="table table-hover align-middle mb-0">
+            <thead class="table-light">
+              <tr>
+                <th class="ps-3">Rank</th>
+                <th>Teaching Methodology</th>
+                <th>Pedagogical Role</th>
+                <th>Overall Rating</th>
+                <th>Cohort Preference Share</th>
+                <th>Target Subjects</th>
+              </tr>
+            </thead>
+            <tbody>
+              {% for m in methodology_stats %}
+              <tr>
+                <td class="ps-3 fw-bold text-muted">#{{ m.rank }}</td>
+                <td class="fw-bold text-dark">
+                  <span class="badge p-2 me-2" style="background-color: {{ m.color }};">&nbsp;</span>
+                  {{ m.name }}
+                </td>
+                <td class="small text-muted">
+                  {% if m.name == 'Chalk and Talk' %}Step-by-step whiteboard derivations, proofs, algorithmic dry-runs.
+                  {% elif m.name == 'Project-Based Learning' %}Hands-on terminal scripting, practical software development labs.
+                  {% elif m.name == 'Flipped Classroom' %}Asynchronous pre-recorded multimedia tutorials &amp; self-paced study.
+                  {% elif m.name == 'Interactive Quiz' %}Formative concept checkpoint quizzes &amp; gamified rapid diagnostics.
+                  {% else %}Structured visual slide models, relational database schemas, network topologies.
+                  {% endif %}
+                </td>
+                <td class="fw-bold text-success">{{ "%.2f"|format(m.mean_rating) }} / 5.0</td>
+                <td>
+                  <div class="d-flex align-items-center gap-2">
+                    <div class="progress flex-grow-1" style="height: 6px;">
+                      <div class="progress-bar" style="width: {{ m.share }}%; background-color: {{ m.color }};"></div>
+                    </div>
+                    <span class="small text-muted fw-bold">{{ m.share }}%</span>
+                  </div>
+                </td>
+                <td class="small fw-semibold text-dark">
+                  {% if m.name == 'Chalk and Talk' %}DSA, Mathematics
+                  {% elif m.name == 'Project-Based Learning' %}Operating Systems, DSA
+                  {% elif m.name == 'Flipped Classroom' %}DBMS (Top: 4.09), Software Eng.
+                  {% elif m.name == 'Interactive Quiz' %}Software Eng., OOP
+                  {% else %}DBMS, Computer Networks
+                  {% endif %}
+                </td>
+              </tr>
+              {% endfor %}
+            </tbody>
+          </table>
+        </div>
+      </div>
+
+      <!-- TAB 2: Curriculum Subjects -->
+      <div class="tab-pane fade" id="content-subjects" role="tabpanel">
+        <div class="row g-3">
+          {% for subj in subjects %}
+          <div class="col-md-6 col-lg-4">
+            <div class="p-3 rounded-3 border bg-light h-100">
+              <h6 class="fw-bold text-dark mb-1">
+                <i class="fa-solid fa-book-bookmark text-primary me-2"></i>{{ subj }}
+              </h6>
+              <small class="text-muted d-block mb-2">Evaluated on 1,000 students</small>
+              <div class="d-flex justify-content-between align-items-center">
+                <span class="badge bg-white text-dark border">Curriculum Core</span>
+                <a href="{{ url_for('predict') }}" class="btn btn-outline-primary btn-sm py-0 px-2 fw-semibold" style="font-size: 0.75rem;">
+                  Predict &rarr;
+                </a>
+              </div>
+            </div>
+          </div>
+          {% endfor %}
+        </div>
+      </div>
+
+      <!-- TAB 3: Random Forest Diagnostics -->
+      <div class="tab-pane fade" id="content-diagnostics" role="tabpanel">
+        <div class="row g-4 align-items-center">
+          <div class="col-lg-6 text-center">
+            {% if viz.confusion_matrix and viz.confusion_matrix.exists %}
+            <img src="{{ url_for('serve_visualization', filename=viz.confusion_matrix.filename) }}" class="img-fluid rounded border shadow-sm" alt="Confusion Matrix" style="max-height: 300px;">
+            <small class="text-muted d-block mt-2">Figure: Normalized Confusion Matrix across 3 Target Classes</small>
+            {% else %}
+            <div class="p-4 bg-light rounded text-muted">Confusion Matrix Model Artifact Available in Reports</div>
+            {% endif %}
+          </div>
+          <div class="col-lg-6">
+            <h6 class="fw-bold text-dark mb-2">Model Specifications &amp; Performance</h6>
+            <ul class="list-unstyled small text-muted mb-3" style="line-height: 2;">
+              <li><i class="fa-solid fa-check text-success me-2"></i><strong>Classifier:</strong> Balanced Random Forest (100 Estimators)</li>
+              <li><i class="fa-solid fa-check text-success me-2"></i><strong>Test Accuracy:</strong> 89.50%</li>
+              <li><i class="fa-solid fa-check text-success me-2"></i><strong>Class Weighting:</strong> Balanced Subsample to prevent majority bias</li>
+              <li><i class="fa-solid fa-check text-success me-2"></i><strong>At-Risk Recall &amp; Precision:</strong> 100% precision for Low interest students</li>
+              <li><i class="fa-solid fa-check text-success me-2"></i><strong>Key Predictive Features:</strong> Prior Academic Score, Weekly Study Hours, Attendance</li>
+            </ul>
+            <a href="{{ url_for('reports_view') }}" class="btn btn-saas-primary btn-sm">
+              <i class="fa-solid fa-file-invoice me-1"></i> View Full Analytics Report
+            </a>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+{% endblock %}
+
+{% block extra_scripts %}
+<script>
+document.addEventListener("DOMContentLoaded", function() {
+  // Chart 1: Student Learning Interest Distribution (Doughnut)
+  const ctxInterest = document.getElementById("dashInterestChart");
+  if (ctxInterest) {
+    new Chart(ctxInterest, {
+      type: "doughnut",
+      data: {
+        labels: {{ chart_interest.labels | tojson }},
+        datasets: [{
+          data: {{ chart_interest.counts | tojson }},
+          backgroundColor: {{ chart_interest.colors | tojson }},
+          borderWidth: 2,
+          borderColor: "#ffffff",
+          hoverOffset: 6
+        }]
+      },
+      options: {
+        responsive: true,
+        maintainAspectRatio: false,
+        plugins: {
+          legend: {
+            position: "bottom",
+            labels: { boxWidth: 12, font: { size: 11, weight: "bold" }, padding: 12 }
+          },
+          tooltip: {
+            callbacks: {
+              label: function(context) {
+                let count = context.raw || 0;
+                let pct = ((count / 7000) * 100).toFixed(1);
+                return ` ${context.label}: ${count.toLocaleString()} (${pct}%)`;
+              }
+            }
+          }
+        },
+        cutout: "64%"
+      }
+    });
+  }
+
+  // Chart 2: Five Teaching Methodologies (Bar)
+  const ctxMethods = document.getElementById("dashMethodsChart");
+  if (ctxMethods) {
+    new Chart(ctxMethods, {
+      type: "bar",
+      data: {
+        labels: {{ chart_methods.labels | tojson }},
+        datasets: [{
+          label: "Satisfaction Rating",
+          data: {{ chart_methods.ratings | tojson }},
+          backgroundColor: {{ chart_methods.colors | tojson }},
+          borderRadius: 6,
+          barThickness: 28
+        }]
+      },
+      options: {
+        responsive: true,
+        maintainAspectRatio: false,
+        scales: {
+          y: {
+            min: 3.8,
+            max: 4.1,
+            ticks: {
+              stepSize: 0.05,
+              callback: function(v) { return v.toFixed(2); }
+            },
+            grid: { color: "#f1f5f9" }
+          },
+          x: {
+            grid: { display: false },
+            ticks: { font: { size: 11, weight: "600" } }
+          }
+        },
+        plugins: {
+          legend: { display: false },
+          tooltip: {
+            callbacks: {
+              label: function(c) { return ` Mean Score: ${c.raw.toFixed(2)} / 5.0`; }
+            }
+          }
+        }
+      }
+    });
+  }
+});
+</script>
+{% endblock %}

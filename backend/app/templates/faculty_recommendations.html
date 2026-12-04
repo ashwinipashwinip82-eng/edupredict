@@ -1,0 +1,115 @@
+{% extends "dashboard_base.html" %}
+
+{% block title %}Smart Recommendations - Faculty Portal{% endblock %}
+{% block header_title %}Evidence-Based Smart Recommendations{% endblock %}
+{% block breadcrumb %}Smart Recommendations{% endblock %}
+
+{% block content %}
+<!-- Top Header Banner -->
+<div class="dashboard-header-card p-4 mb-4" style="background: linear-gradient(135deg, #064e3b, #047857);">
+  <span class="badge px-3 py-1 rounded-pill mb-2" style="background-color: rgba(255,255,255,0.25); font-weight: 700;">
+    <i class="fa-solid fa-wand-magic-sparkles me-1"></i> PEDAGOGICAL DECISION ENGINE
+  </span>
+  <h3 class="fw-bold text-white mb-1">Tailored Teaching Methodology Recommendations</h3>
+  <p class="text-light mb-0 small" style="color: #d1fae5;">
+    Generates actionable teaching strategy interventions based on empirical subject ratings, classroom engagement indicators, and individual learning-interest outcomes.
+  </p>
+</div>
+
+<!-- 5 Methodology Strategies Matrix -->
+<div class="row g-3 mb-4">
+  <div class="col-md-4">
+    <div class="card shadow-sm border-0 rounded-4 p-4 h-100 bg-white" style="border: 1.5px solid #e2e8f0 !important;">
+      <div class="d-flex align-items-center gap-2 mb-2">
+        <i class="fa-solid fa-laptop-code fa-2x text-success"></i>
+        <div>
+          <h6 class="fw-bold text-dark mb-0">Project-Based Learning</h6>
+          <small class="text-success fw-semibold">Top for Software &amp; Algorithms</small>
+        </div>
+      </div>
+      <p class="small text-muted mb-3">
+        <strong>Reason for Recommendation:</strong> Historical student learning data indicates comparatively better learning-interest outcomes with practical activities.
+      </p>
+      <div class="p-2 rounded bg-light small">
+        <strong class="d-block text-dark mb-1">Suggested Faculty Activities:</strong>
+        <ul class="mb-0 ps-3 text-secondary">
+          <li>Conduct practical terminal coding sessions</li>
+          <li>Organise collaborative mini-projects</li>
+          <li>Include real-world architectural design examples</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+
+  <div class="col-md-4">
+    <div class="card shadow-sm border-0 rounded-4 p-4 h-100 bg-white" style="border: 1.5px solid #e2e8f0 !important;">
+      <div class="d-flex align-items-center gap-2 mb-2">
+        <i class="fa-solid fa-circle-question fa-2x text-purple" style="color: #8b5cf6;"></i>
+        <div>
+          <h6 class="fw-bold text-dark mb-0">Interactive Quizzes</h6>
+          <small class="fw-semibold" style="color: #8b5cf6;">Top for Conceptual Checkpoints</small>
+        </div>
+      </div>
+      <p class="small text-muted mb-3">
+        <strong>Reason for Recommendation:</strong> Frequent low-stakes formative polling reinforces vocabulary, detects syntax bugs early, and prevents classroom disengagement.
+      </p>
+      <div class="p-2 rounded bg-light small">
+        <strong class="d-block text-dark mb-1">Suggested Faculty Activities:</strong>
+        <ul class="mb-0 ps-3 text-secondary">
+          <li>Conduct 5-minute mid-lecture MCQ diagnostic polls</li>
+          <li>Implement gamified Kahoot / Mentimeter reviews</li>
+          <li>Monitor individual quiz participation trends</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+
+  <div class="col-md-4">
+    <div class="card shadow-sm border-0 rounded-4 p-4 h-100 bg-white" style="border: 1.5px solid #e2e8f0 !important;">
+      <div class="d-flex align-items-center gap-2 mb-2">
+        <i class="fa-solid fa-chalkboard fa-2x text-primary"></i>
+        <div>
+          <h6 class="fw-bold text-dark mb-0">Chalk &amp; Talk (Whiteboard)</h6>
+          <small class="text-primary fw-semibold">Essential for Low-Interest Scaffolding</small>
+        </div>
+      </div>
+      <p class="small text-muted mb-3">
+        <strong>Reason for Recommendation:</strong> Step-by-step whiteboard derivations reduce cognitive overload and reconstruct core foundational concepts for at-risk students.
+      </p>
+      <div class="p-2 rounded bg-light small">
+        <strong class="d-block text-dark mb-1">Suggested Faculty Activities:</strong>
+        <ul class="mb-0 ps-3 text-secondary">
+          <li>Maintain paced whiteboard mathematical derivations</li>
+          <li>Provide dedicated 1-on-1 tutoring office hours</li>
+          <li>Break complex topics into modular trace tables</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- Low-Interest Intervention Protocol Box -->
+<div class="card shadow-sm border-0 rounded-4 p-4 bg-white" style="border: 1.5px solid #e2e8f0 !important;">
+  <h5 class="fw-bold text-dark mb-3"><i class="fa-solid fa-shield-heart text-danger me-2"></i>Actionable Interventions for Low-Interest Students</h5>
+  <div class="row g-3">
+    <div class="col-md-4">
+      <div class="p-3 rounded-3 bg-light border h-100">
+        <h6 class="fw-bold text-dark mb-1"><i class="fa-solid fa-user-check text-success me-2"></i>1. Cognitive Diagnostic</h6>
+        <p class="small text-muted mb-0">Audit whether the student struggles due to attendance gaps (< 75%) or prior prerequisite deficiencies.</p>
+      </div>
+    </div>
+    <div class="col-md-4">
+      <div class="p-3 rounded-3 bg-light border h-100">
+        <h6 class="fw-bold text-dark mb-1"><i class="fa-solid fa-arrows-split-up-and-left text-primary me-2"></i>2. Hybrid Methodology Switch</h6>
+        <p class="small text-muted mb-0">Switch from passive slides to interactive polling or paired programming to activate engagement.</p>
+      </div>
+    </div>
+    <div class="col-md-4">
+      <div class="p-3 rounded-3 bg-light border h-100">
+        <h6 class="fw-bold text-dark mb-1"><i class="fa-solid fa-comments text-info me-2"></i>3. Collect Direct Feedback</h6>
+        <p class="small text-muted mb-0">Gather anonymous 1-minute exit tickets at the end of lectures to address unclarified questions immediately.</p>
+      </div>
+    </div>
+  </div>
+</div>
+{% endblock %}

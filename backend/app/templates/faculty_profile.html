@@ -1,0 +1,105 @@
+{% extends "dashboard_base.html" %}
+
+{% block title %}Faculty Profile &amp; Settings - EduPredict{% endblock %}
+{% block header_title %}Faculty Profile &amp; System Settings{% endblock %}
+{% block breadcrumb %}Profile &amp; Settings{% endblock %}
+
+{% block content %}
+<div class="row justify-content-center">
+  <div class="col-lg-10">
+    <div class="dashboard-header-card p-4 mb-4" style="background: linear-gradient(135deg, #064e3b, #047857);">
+      <span class="badge px-3 py-1 rounded-pill mb-2" style="background-color: rgba(255,255,255,0.25); font-weight: 700;">
+        <i class="fa-solid fa-id-badge me-1"></i> FACULTY CREDENTIALS &amp; SETTINGS
+      </span>
+      <h3 class="fw-bold text-white mb-1">Faculty Account &amp; Authorized Curriculum Profile</h3>
+      <p class="text-light mb-0 small" style="color: #d1fae5;">
+        Review your institutional ID, update academic specializations, and manage password security.
+      </p>
+    </div>
+
+    <!-- Profile Information Card -->
+    <div class="card shadow-sm border-0 rounded-4 p-4 p-md-5 mb-4 bg-white" style="border: 1.5px solid #e2e8f0 !important;">
+      <h5 class="fw-bold text-dark mb-4"><i class="fa-solid fa-user-tie text-success me-2"></i>Institutional Profile Details</h5>
+
+      <form method="POST" action="{{ url_for('faculty_profile') }}">
+        <div class="row g-3 mb-4">
+          <div class="col-md-6">
+            <label class="form-label fw-bold small">Faculty Institutional ID</label>
+            <input type="text" class="form-control bg-light" value="{{ profile.faculty_id if profile else 'FAC-2026-001' }}" readonly>
+          </div>
+          <div class="col-md-6">
+            <label class="form-label fw-bold small">Faculty Full Name</label>
+            <input type="text" class="form-control bg-light" value="{{ profile.full_name if profile else session.get('user_name', '') }}" readonly>
+          </div>
+
+          <div class="col-md-6">
+            <label class="form-label fw-bold small">Email Address</label>
+            <input type="email" class="form-control bg-light" value="{{ profile.email if profile else session.get('user_email', '') }}" readonly>
+          </div>
+          <div class="col-md-6">
+            <label class="form-label fw-bold small">Designation</label>
+            <input type="text" name="designation" class="form-control" value="{{ profile.designation if profile else 'Associate Professor' }}" required>
+          </div>
+
+          <div class="col-md-6">
+            <label class="form-label fw-bold small">Department</label>
+            <input type="text" name="department" class="form-control" value="{{ profile.department if profile else 'Computer Science & Applications' }}" required>
+          </div>
+          <div class="col-md-6">
+            <label class="form-label fw-bold small">Academic Specialization</label>
+            <input type="text" name="specialization" class="form-control" value="{{ profile.specialization if profile else 'Data Science & Machine Learning' }}" required>
+          </div>
+
+          <div class="col-md-12">
+            <label class="form-label fw-bold small">Assigned Curriculum Courses</label>
+            <input type="text" name="assigned_courses" class="form-control" value="{{ profile.assigned_courses if profile else 'MCA, BCA, B.Tech CSE' }}">
+          </div>
+
+          <div class="col-md-12">
+            <label class="form-label fw-bold small">Authorised Teaching Subjects</label>
+            <input type="text" name="assigned_subjects" class="form-control" value="{{ profile.assigned_subjects if profile else 'Data Structures, Database Systems, Python Programming' }}">
+            <small class="text-muted">Separate multiple subjects with commas.</small>
+          </div>
+        </div>
+
+        <div class="text-end">
+          <button type="submit" class="btn btn-success fw-bold px-4">
+            <i class="fa-solid fa-floppy-disk me-1"></i> Update Profile Details
+          </button>
+        </div>
+      </form>
+    </div>
+
+    <!-- Password Change Card -->
+    <div class="card shadow-sm border-0 rounded-4 p-4 p-md-5 bg-white" style="border: 1.5px solid #e2e8f0 !important;">
+      <h5 class="fw-bold text-dark mb-4"><i class="fa-solid fa-lock text-warning me-2"></i>Change Password Securely</h5>
+
+      <form method="POST" action="{{ url_for('faculty_change_password') }}">
+        <div class="row g-3 mb-4">
+          <div class="col-md-4">
+            <label class="form-label fw-bold small">Current Password <span class="text-danger">*</span></label>
+            <input type="password" name="current_password" class="form-control" required placeholder="Enter current password">
+          </div>
+          <div class="col-md-4">
+            <label class="form-label fw-bold small">New Password <span class="text-danger">*</span></label>
+            <input type="password" name="new_password" class="form-control" required placeholder="At least 8 characters">
+          </div>
+          <div class="col-md-4">
+            <label class="form-label fw-bold small">Confirm New Password <span class="text-danger">*</span></label>
+            <input type="password" name="confirm_password" class="form-control" required placeholder="Repeat new password">
+          </div>
+        </div>
+
+        <div class="d-flex justify-content-between align-items-center">
+          <a href="{{ url_for('logout') }}" class="btn btn-outline-danger fw-bold">
+            <i class="fa-solid fa-arrow-right-from-bracket me-1"></i> Logout of Faculty Account
+          </a>
+          <button type="submit" class="btn btn-warning fw-bold text-dark px-4">
+            <i class="fa-solid fa-key me-1"></i> Update Password
+          </button>
+        </div>
+      </form>
+    </div>
+  </div>
+</div>
+{% endblock %}

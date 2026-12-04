@@ -1,0 +1,87 @@
+{% extends "dashboard_base.html" %}
+
+{% block title %}Student Assessment - Faculty Portal{% endblock %}
+{% block header_title %}Faculty-Led Student Assessment{% endblock %}
+{% block breadcrumb %}Student Assessment{% endblock %}
+
+{% block content %}
+<div class="row justify-content-center">
+  <div class="col-lg-10">
+    <div class="dashboard-header-card p-4 mb-4" style="background: linear-gradient(135deg, #064e3b, #047857);">
+      <div class="row align-items-center">
+        <div class="col-md-8">
+          <span class="badge px-3 py-1 rounded-pill mb-2" style="background-color: rgba(255,255,255,0.25); font-weight: 700;">
+            <i class="fa-solid fa-clipboard-list me-1"></i> FACULTY ASSESSMENT PORTAL
+          </span>
+          <h3 class="fw-bold text-white mb-1">Evaluate Student Learning Interest &amp; Pedagogical Fit</h3>
+          <p class="text-light mb-0 small" style="color: #d1fae5;">
+            Input student academic scores and behavioral engagement indicators to predict interest levels and generate optimal teaching strategy recommendations.
+          </p>
+        </div>
+      </div>
+    </div>
+
+    <div class="card shadow-sm rounded-4 border-0 p-4 p-md-5 bg-white" style="border: 1.5px solid #e2e8f0 !important;">
+      <form method="POST" action="{{ url_for('faculty_predict') }}">
+        <div class="row g-3 mb-4">
+          <div class="col-md-6">
+            <label for="student_name" class="form-label fw-bold text-dark small">Student Name / Identifier <span class="text-danger">*</span></label>
+            <input type="text" class="form-control" id="student_name" name="student_name" placeholder="e.g. Student #2026-104" required>
+          </div>
+          <div class="col-md-6">
+            <label for="subject" class="form-label fw-bold text-dark small">Target Curriculum Subject <span class="text-danger">*</span></label>
+            <select class="form-select form-select-lg fw-semibold" id="subject" name="subject" required style="border: 1.5px solid #10b981;">
+              {% for s in subjects %}
+              <option value="{{ s }}">{{ s }}</option>
+              {% endfor %}
+            </select>
+          </div>
+
+          <div class="col-md-4">
+            <label for="prior_marks" class="form-label fw-bold text-dark small">Prior Academic Score (%)</label>
+            <input type="number" class="form-control" id="prior_marks" name="prior_marks" min="0" max="100" value="80" required>
+          </div>
+          <div class="col-md-4">
+            <label for="study_hours" class="form-label fw-bold text-dark small">Weekly Study Hours</label>
+            <input type="number" class="form-control" id="study_hours" name="study_hours" min="0" max="40" step="0.5" value="8.5" required>
+          </div>
+          <div class="col-md-4">
+            <label for="attendance" class="form-label fw-bold text-dark small">Lecture Attendance (%)</label>
+            <input type="number" class="form-control" id="attendance" name="attendance" min="0" max="100" value="85" required>
+          </div>
+
+          <div class="col-md-4">
+            <label for="course" class="form-label fw-bold text-dark small">Course / Degree</label>
+            <select class="form-select" id="course" name="course">
+              <option value="Masters" selected>Postgraduate (MCA/M.Sc)</option>
+              <option value="UG">Undergraduate (BCA/B.Tech)</option>
+            </select>
+          </div>
+          <div class="col-md-4">
+            <label for="year_of_study" class="form-label fw-bold text-dark small">Year of Study</label>
+            <select class="form-select" id="year_of_study" name="year_of_study">
+              <option value="1st Year">1st Year</option>
+              <option value="2nd Year" selected>2nd Year</option>
+              <option value="3rd Year">3rd Year</option>
+            </select>
+          </div>
+          <div class="col-md-4">
+            <label for="preferred_language" class="form-label fw-bold text-dark small">Instruction Language</label>
+            <select class="form-select" id="preferred_language" name="preferred_language">
+              {% for lang in ['English', 'Kannada', 'Hindi', 'Tamil', 'Telugu', 'Malayalam', 'Marathi', 'Bengali', 'Gujarati', 'Punjabi', 'Urdu', 'Other'] %}
+              <option value="{{ lang }}">{{ lang }}</option>
+              {% endfor %}
+            </select>
+          </div>
+        </div>
+
+        <div class="pt-3 border-top text-center">
+          <button type="submit" class="btn btn-success btn-lg fw-bold px-5 py-3 shadow-sm rounded-3" style="background-color: #059669;">
+            <i class="fa-solid fa-brain me-2"></i> Run Random Forest Prediction
+          </button>
+        </div>
+      </form>
+    </div>
+  </div>
+</div>
+{% endblock %}

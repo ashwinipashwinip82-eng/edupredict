@@ -1,0 +1,130 @@
+{% extends "dashboard_base.html" %}
+
+{% block title %}Faculty Management - Admin Portal{% endblock %}
+{% block header_title %}Faculty Account Management &amp; Approvals{% endblock %}
+{% block breadcrumb %}Faculty Management{% endblock %}
+
+{% block content %}
+<!-- Section A: Pending Faculty Approvals Queue -->
+<div class="card shadow-sm border-0 rounded-4 overflow-hidden mb-4" style="border: 1.5px solid {% if pending_faculty %}#fde68a{% else %}#e2e8f0{% endif %} !important;">
+  <div class="card-header py-3 px-4 d-flex justify-content-between align-items-center border-bottom" style="background: {% if pending_faculty %}#fffbeb{% else %}#ffffff{% endif %};">
+    <div>
+      <h5 class="fw-bold mb-0 text-dark">
+        <i class="fa-solid fa-user-clock text-warning me-2"></i>Pending Faculty Approvals ({{ pending_faculty|length }})
+      </h5>
+      <small class="text-muted">Review self-registered faculty accounts and approve or reject access.</small>
+    </div>
+  </div>
+
+  <div class="card-body p-0">
+    {% if pending_faculty %}
+    <div class="table-responsive">
+      <table class="table table-hover align-middle mb-0">
+        <thead class="table-light text-secondary small text-uppercase">
+          <tr>
+            <th class="ps-4">Faculty Name</th>
+            <th>Faculty ID</th>
+            <th>Email</th>
+            <th>Department</th>
+            <th>Designation</th>
+            <th>Specialization</th>
+            <th class="pe-4 text-end">Decision Actions</th>
+          </tr>
+        </thead>
+        <tbody>
+          {% for f in pending_faculty %}
+          <tr>
+            <td class="ps-4 fw-bold text-dark">{{ f.full_name }}</td>
+            <td><code>{{ f.faculty_id }}</code></td>
+            <td class="small text-muted">{{ f.email }}</td>
+            <td class="small">{{ f.department }}</td>
+            <td class="small">{{ f.designation }}</td>
+            <td class="small text-muted">{{ f.specialization }}</td>
+            <td class="pe-4 text-end">
+              <div class="d-inline-flex gap-2">
+                <form method="POST" action="{{ url_for('admin_approve_faculty', user_id=f.id) }}" class="d-inline">
+                  <button type="submit" class="btn btn-sm btn-success fw-bold px-3 shadow-sm">
+                    <i class="fa-solid fa-check me-1"></i> Approve
+                  </button>
+                </form>
+                <form method="POST" action="{{ url_for('admin_reject_faculty', user_id=f.id) }}" class="d-inline" onsubmit="return confirm('Reject this faculty registration?');">
+                  <button type="submit" class="btn btn-sm btn-outline-danger fw-semibold px-3">
+                    <i class="fa-solid fa-xmark me-1"></i> Reject
+                  </button>
+                </form>
+              </div>
+            </td>
+          </tr>
+          {% endfor %}
+        </tbody>
+      </table>
+    </div>
+    {% else %}
+    <div class="p-4 text-center text-muted">
+      <i class="fa-solid fa-circle-check text-success fa-2x mb-2"></i>
+      <h6 class="fw-bold text-dark mb-0">All Faculty Registrations Are Reviewed</h6>
+      <small>There are currently no faculty registrations pending administrator review.</small>
+    </div>
+    {% endif %}
+  </div>
+</div>
+
+<!-- Section B: Active Faculty Accounts Table -->
+<div class="card shadow-sm border-0 rounded-4 overflow-hidden mb-4" style="border: 1.5px solid #e2e8f0 !important;">
+  <div class="card-header bg-white py-3 px-4 d-flex justify-content-between align-items-center border-bottom">
+    <div>
+      <h5 class="fw-bold mb-0 text-dark"><i class="fa-solid fa-chalkboard-user text-success me-2"></i>Active Faculty Portfolio ({{ active_faculty|length }})</h5>
+      <small class="text-muted">Currently active academic faculty members with system access.</small>
+    </div>
+  </div>
+
+  <div class="card-body p-0">
+    <div class="table-responsive">
+      <table class="table table-hover align-middle mb-0">
+        <thead class="table-light text-secondary small text-uppercase">
+          <tr>
+            <th class="ps-4">Name</th>
+            <th>ID</th>
+            <th>Department</th>
+            <th>Designation</th>
+            <th>Assigned Subjects</th>
+            <th>Status</th>
+            <th class="pe-4 text-end">Actions</th>
+          </tr>
+        </thead>
+        <tbody>
+          {% for f in active_faculty %}
+          <tr>
+            <td class="ps-4 fw-bold text-dark">{{ f.full_name }}</td>
+            <td><code>{{ f.faculty_id }}</code></td>
+            <td class="small">{{ f.department }}</td>
+            <td class="small">{{ f.designation }}</td>
+            <td class="small text-truncate" style="max-width: 250px;" title="{{ f.assigned_subjects }}">{{ f.assigned_subjects }}</td>
+            <td>
+              <span class="badge {% if f.status == 'ACTIVE' %}bg-success-subtle text-success{% else %}bg-danger-subtle text-danger{% endif %} rounded-pill px-2 py-1 fw-bold">
+                {{ f.status }}
+              </span>
+            </td>
+            <td class="pe-4 text-end">
+              <div class="d-inline-flex gap-1">
+                <form method="POST" action="{{ url_for('admin_faculty_status', user_id=f.id) }}" class="d-inline">
+                  <input type="hidden" name="status" value="{% if f.status == 'ACTIVE' %}DEACTIVATED{% else %}ACTIVE{% endif %}">
+                  <button type="submit" class="btn btn-sm btn-outline-secondary" title="Toggle Status">
+                    <i class="fa-solid fa-power-off"></i>
+                  </button>
+                </form>
+                <form method="POST" action="{{ url_for('admin_delete_faculty', user_id=f.id) }}" class="d-inline" onsubmit="return confirm('Delete this faculty account?');">
+                  <button type="submit" class="btn btn-sm btn-outline-danger" title="Delete Faculty">
+                    <i class="fa-solid fa-trash"></i>
+                  </button>
+                </form>
+              </div>
+            </td>
+          </tr>
+          {% endfor %}
+        </tbody>
+      </table>
+    </div>
+  </div>
+</div>
+{% endblock %}

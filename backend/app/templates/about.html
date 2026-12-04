@@ -1,0 +1,492 @@
+{% extends "dashboard_base.html" if session.get('user_id') else "base.html" %}
+
+{% block title %}About EduPredict - Educational Analytics & Pedagogical Recommendation Platform{% endblock %}
+
+{% block header_title %}About Project Documentation{% endblock %}
+
+{% block content %}
+<!-- =========================================================================
+     1. HERO HEADER: ABOUT EDUPREDICT
+     ========================================================================= -->
+<section class="py-5 bg-white border-bottom" style="border-color: #cbd5e1 !important;">
+  <div class="container py-3">
+    <div class="row align-items-center g-4">
+      <div class="col-lg-8">
+        <div class="d-inline-flex align-items-center px-3 py-1 rounded-pill mb-3"
+             style="background-color: #eff6ff; border: 1.5px solid #bfdbfe; color: #1e40af; font-weight: 700; font-size: 0.85rem;">
+          <i class="fa-solid fa-graduation-cap me-2"></i> MCA Major Project Documentation
+        </div>
+        <h1 class="display-5 fw-bold mb-3" style="color: #0a192f;">
+          About <span style="color: #1e40af;">EduPredict</span>
+        </h1>
+        <p class="lead fw-semibold mb-2" style="color: #1e293b;">
+          "Understand Learning. Improve Teaching."
+        </p>
+        <p class="text-muted mb-4" style="font-size: 1.05rem; line-height: 1.65; max-width: 720px;">
+          An intelligent educational analytics platform combining Machine Learning and Bloom's Revised Taxonomy to predict student learning interests and prescribe optimal instructional methodologies across core computer science curricula.
+        </p>
+        <div class="d-flex flex-wrap gap-2">
+          <a href="{{ url_for('predict') }}" class="btn btn-saas-primary fw-bold">
+            <i class="fa-solid fa-wand-magic-sparkles me-2"></i> Try Interest Prediction
+          </a>
+          <a href="{{ url_for('methodologies') }}" class="btn btn-saas-secondary fw-bold">
+            <i class="fa-solid fa-chalkboard-user me-2"></i> Explore Teaching Methods
+          </a>
+        </div>
+      </div>
+      
+      <!-- Key Architecture Stats Card -->
+      <div class="col-lg-4">
+        <div class="card p-4 shadow-sm" style="border: 1.5px solid #cbd5e1; border-radius: 12px; background-color: #f8fafc;">
+          <h6 class="fw-bold mb-3 text-dark text-uppercase small" style="letter-spacing: 0.05em;">Project Identity Overview</h6>
+          <ul class="list-unstyled small mb-0">
+            <li class="d-flex justify-content-between py-2 border-bottom">
+              <span class="text-muted">Platform Name:</span>
+              <strong class="text-dark">EduPredict</strong>
+            </li>
+            <li class="d-flex justify-content-between py-2 border-bottom">
+              <span class="text-muted">Degree Level:</span>
+              <strong class="text-dark">MCA Major Project</strong>
+            </li>
+            <li class="d-flex justify-content-between py-2 border-bottom">
+              <span class="text-muted">Analyzed Students:</span>
+              <strong class="text-dark">1,000 Unique Students</strong>
+            </li>
+            <li class="d-flex justify-content-between py-2 border-bottom">
+              <span class="text-muted">Total Interactions:</span>
+              <strong class="text-dark">7,000 Evaluated Samples</strong>
+            </li>
+            <li class="d-flex justify-content-between py-2 border-bottom">
+              <span class="text-muted">Evaluated Subjects:</span>
+              <strong class="text-dark">7 Core CS Courses</strong>
+            </li>
+            <li class="d-flex justify-content-between py-2">
+              <span class="text-muted">Champion Model:</span>
+              <span class="badge" style="background-color: #ecfdf5; color: #059669; border: 1px solid #a7f3d0;">
+                Random Forest (89.5%)
+              </span>
+            </li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- =========================================================================
+     2. PROBLEM STATEMENT & OBJECTIVES
+     ========================================================================= -->
+<section class="section-space" style="background-color: #f8fafc;">
+  <div class="container">
+    <div class="row g-4">
+      <div class="col-lg-6">
+        <div class="card h-100 p-4 shadow-sm" style="border: 1.5px solid #cbd5e1; border-radius: 12px; background-color: #ffffff;">
+          <div class="d-flex align-items-center mb-3">
+            <div class="rounded-3 p-3 me-3 d-flex align-items-center justify-content-center"
+                 style="width: 48px; height: 48px; background-color: #fee2e2; color: #dc2626; border: 1px solid #fecaca;">
+              <i class="fa-solid fa-triangle-exclamation fa-lg"></i>
+            </div>
+            <h4 class="fw-bold mb-0 text-dark">Problem Statement</h4>
+          </div>
+          <p class="text-muted small mb-3" style="line-height: 1.65;">
+            Higher education in computer science traditionally relies on a uniform, lecture-heavy instructional delivery regardless of subject nature. While conceptual subjects like <em>Data Structures & Algorithms</em> demand mathematical proofs and whiteboard dry runs, applied subjects like <em>Operating Systems</em> require terminal labs and project-based programming.
+          </p>
+          <p class="text-muted small mb-0" style="line-height: 1.65;">
+            When pedagogical delivery does not align with student learning interests and cognitive demands, students experience disengagement and learning fatigue. <strong>EduPredict</strong> bridges this gap by creating an empirical, machine-learning-driven bridge between student cognitive indicators and proven teaching methodologies.
+          </p>
+        </div>
+      </div>
+
+      <div class="col-lg-6">
+        <div class="card h-100 p-4 shadow-sm" style="border: 1.5px solid #cbd5e1; border-radius: 12px; background-color: #ffffff;">
+          <div class="d-flex align-items-center mb-3">
+            <div class="rounded-3 p-3 me-3 d-flex align-items-center justify-content-center"
+                 style="width: 48px; height: 48px; background-color: #eff6ff; color: #1e40af; border: 1px solid #bfdbfe;">
+              <i class="fa-solid fa-bullseye fa-lg"></i>
+            </div>
+            <h4 class="fw-bold mb-0 text-dark">Core Project Objectives</h4>
+          </div>
+          <ul class="list-unstyled small mb-0">
+            <li class="d-flex align-items-start mb-2">
+              <i class="fa-solid fa-circle-check text-success me-2 mt-1"></i>
+              <span><strong>Quantify Student Learning Interest:</strong> Capture and analyze student engagement across 7 core computer science subjects through multi-tier interest classes.</span>
+            </li>
+            <li class="d-flex align-items-start mb-2">
+              <i class="fa-solid fa-circle-check text-success me-2 mt-1"></i>
+              <span><strong>Evaluate Pedagogical Effectiveness:</strong> Statistically compare 5 dominant teaching styles using 7,000 real-world interaction samples.</span>
+            </li>
+            <li class="d-flex align-items-start mb-2">
+              <i class="fa-solid fa-circle-check text-success me-2 mt-1"></i>
+              <span><strong>Machine Learning Inference:</strong> Train a class-balanced Random Forest classifier to predict interest tiers with high precision for at-risk learners.</span>
+            </li>
+            <li class="d-flex align-items-start mb-0">
+              <i class="fa-solid fa-circle-check text-success me-2 mt-1"></i>
+              <span><strong>Prescribe Tailored Teaching Strategies:</strong> Provide transparent primary and blended companion teaching roadmaps based on empirical satisfaction and Bloom's Taxonomy.</span>
+            </li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- =========================================================================
+     3. THE FIVE TEACHING METHODOLOGIES
+     ========================================================================= -->
+<section class="section-space bg-white" id="methodologies">
+  <div class="container">
+    <div class="text-center mb-5">
+      <span class="section-heading-tag">Pedagogy Framework</span>
+      <h2 class="section-title">The Five Evaluated Teaching Methodologies</h2>
+      <p class="section-desc">
+        Our empirical study evaluates five distinct instructional delivery models across 7 core curriculum subjects.
+      </p>
+    </div>
+
+    <div class="row g-4">
+      <!-- 1. Chalk & Talk -->
+      <div class="col-lg-4 col-md-6">
+        <div class="card h-100 p-4 shadow-sm" style="border: 1.5px solid #cbd5e1; border-radius: 12px;">
+          <div class="d-flex align-items-center justify-content-between mb-3">
+            <div class="rounded-3 p-3 d-flex align-items-center justify-content-center"
+                 style="width: 48px; height: 48px; background-color: #eff6ff; color: #1e40af; border: 1px solid #bfdbfe;">
+              <i class="fa-solid fa-chalkboard fa-lg"></i>
+            </div>
+            <span class="badge" style="background-color: #ecfdf5; color: #059669; border: 1px solid #a7f3d0;">
+              Rank #1 Overall (4.01 / 5.0)
+            </span>
+          </div>
+          <h5 class="fw-bold text-dark mb-2">1. Chalk & Talk</h5>
+          <p class="text-muted small mb-3">
+            Traditional blackboard derivations, mathematical proofs, and step-by-step algorithmic execution dry-runs.
+          </p>
+          <div class="p-2 rounded bg-light border small">
+            <strong>Optimal For:</strong> Data Structures & Algorithms, Mathematics for Computing.
+          </div>
+        </div>
+      </div>
+
+      <!-- 2. PowerPoint Lectures -->
+      <div class="col-lg-4 col-md-6">
+        <div class="card h-100 p-4 shadow-sm" style="border: 1.5px solid #cbd5e1; border-radius: 12px;">
+          <div class="d-flex align-items-center justify-content-between mb-3">
+            <div class="rounded-3 p-3 d-flex align-items-center justify-content-center"
+                 style="width: 48px; height: 48px; background-color: #fefce8; color: #d97706; border: 1px solid #fef08a;">
+              <i class="fa-solid fa-file-powerpoint fa-lg"></i>
+            </div>
+            <span class="badge" style="background-color: #eff6ff; color: #1e40af; border: 1px solid #bfdbfe;">
+              Rank #3 Overall (3.95 / 5.0)
+            </span>
+          </div>
+          <h5 class="fw-bold text-dark mb-2">2. PowerPoint Lectures</h5>
+          <p class="text-muted small mb-3">
+            Structured visual slides, architectural diagrams, relational schemas, and layered network protocol topologies.
+          </p>
+          <div class="p-2 rounded bg-light border small">
+            <strong>Optimal For:</strong> DBMS (ER modeling), Computer Networks (OSI layers).
+          </div>
+        </div>
+      </div>
+
+      <!-- 3. Flipped Classroom -->
+      <div class="col-lg-4 col-md-6">
+        <div class="card h-100 p-4 shadow-sm" style="border: 1.5px solid #cbd5e1; border-radius: 12px;">
+          <div class="d-flex align-items-center justify-content-between mb-3">
+            <div class="rounded-3 p-3 d-flex align-items-center justify-content-center"
+                 style="width: 48px; height: 48px; background-color: #f0fdf4; color: #166534; border: 1px solid #bbf7d0;">
+              <i class="fa-solid fa-rotate fa-lg"></i>
+            </div>
+            <span class="badge" style="background-color: #fefce8; color: #d97706; border: 1px solid #fef08a;">
+              Top Score in DBMS (4.09 / 5.0)
+            </span>
+          </div>
+          <h5 class="fw-bold text-dark mb-2">3. Flipped Classroom</h5>
+          <p class="text-muted small mb-3">
+            Asynchronous pre-recorded multimedia tutorials and concept walkthrough videos, reserving classroom time for discussion.
+          </p>
+          <div class="p-2 rounded bg-light border small">
+            <strong>Optimal For:</strong> DBMS, self-paced review for struggling learners.
+          </div>
+        </div>
+      </div>
+
+      <!-- 4. Project-Based Learning -->
+      <div class="col-lg-6 col-md-6">
+        <div class="card h-100 p-4 shadow-sm" style="border: 1.5px solid #cbd5e1; border-radius: 12px;">
+          <div class="d-flex align-items-center justify-content-between mb-3">
+            <div class="rounded-3 p-3 d-flex align-items-center justify-content-center"
+                 style="width: 48px; height: 48px; background-color: #eff6ff; color: #1e40af; border: 1px solid #bfdbfe;">
+              <i class="fa-solid fa-code fa-lg"></i>
+            </div>
+            <span class="badge" style="background-color: #ecfdf5; color: #059669; border: 1px solid #a7f3d0;">
+              Rank #2 Overall (4.00 / 5.0)
+            </span>
+          </div>
+          <h5 class="fw-bold text-dark mb-2">4. Project-Based Learning</h5>
+          <p class="text-muted small mb-3">
+            Hands-on coding, live debugging, practical lab tasks, competitive programming assignments, and real-world system implementations.
+          </p>
+          <div class="p-2 rounded bg-light border small">
+            <strong>Optimal For:</strong> Operating Systems (kernel & shell scripting), Data Structures & Algorithms.
+          </div>
+        </div>
+      </div>
+
+      <!-- 5. Interactive Quizzes -->
+      <div class="col-lg-6 col-md-6">
+        <div class="card h-100 p-4 shadow-sm" style="border: 1.5px solid #cbd5e1; border-radius: 12px;">
+          <div class="d-flex align-items-center justify-content-between mb-3">
+            <div class="rounded-3 p-3 d-flex align-items-center justify-content-center"
+                 style="width: 48px; height: 48px; background-color: #fdf2f8; color: #9d174d; border: 1px solid #fbcfe8;">
+              <i class="fa-solid fa-circle-question fa-lg"></i>
+            </div>
+            <span class="badge" style="background-color: #eff6ff; color: #1e40af; border: 1px solid #bfdbfe;">
+              Rank #4 Overall (3.97 / 5.0)
+            </span>
+          </div>
+          <h5 class="fw-bold text-dark mb-2">5. Interactive Quizzes</h5>
+          <p class="text-muted small mb-3">
+            Formative concept check-ins, gamified multiple-choice challenges, architectural design case studies, and rapid feedback polls.
+          </p>
+          <div class="p-2 rounded bg-light border small">
+            <strong>Optimal For:</strong> Software Engineering (process models), Object-Oriented Programming (design patterns).
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- =========================================================================
+     4. DATASET, PREPROCESSING & EDA OVERVIEW
+     ========================================================================= -->
+<section class="section-space" style="background-color: #f8fafc;">
+  <div class="container">
+    <div class="row g-4 align-items-center">
+      <div class="col-lg-6">
+        <span class="section-heading-tag">Data Architecture</span>
+        <h2 class="section-title">Empirical Dataset & Preprocessing Pipeline</h2>
+        <p class="text-muted mb-4" style="line-height: 1.65;">
+          The study operates on a rigorous dataset collected from 1,000 enrolled undergraduate and postgraduate computer applications students. The raw survey recorded preferences across 28 fields, expanded to 46 clean features following feature engineering.
+        </p>
+
+        <div class="card p-3 shadow-sm mb-3" style="border: 1.5px solid #cbd5e1; border-radius: 10px;">
+          <h6 class="fw-bold mb-2 text-dark"><i class="fa-solid fa-filter me-2 text-primary"></i>Preprocessing Highlights:</h6>
+          <ul class="list-unstyled small mb-0 text-muted">
+            <li class="py-1">&bull; <strong>Label & Target Encoding:</strong> Mapped Likert scale levels to 3 distinct tiers: High, Medium, Low.</li>
+            <li class="py-1">&bull; <strong>Zero Missing Values:</strong> Standardized survey responses ensured complete data without synthetic imputation.</li>
+            <li class="py-1">&bull; <strong>Behavioral Feature Synthesis:</strong> Integrated past academic scores, weekly study investment, and attendance rate.</li>
+          </ul>
+        </div>
+
+        <a href="{{ url_for('dataset_view') }}" class="btn btn-outline-primary btn-sm fw-bold">
+          <i class="fa-solid fa-table me-1"></i> View Dataset Explorer
+        </a>
+      </div>
+
+      <div class="col-lg-6">
+        <div class="card p-4 shadow-sm" style="border: 1.5px solid #cbd5e1; border-radius: 12px; background-color: #ffffff;">
+          <h5 class="fw-bold mb-3 text-dark"><i class="fa-solid fa-chart-pie me-2 text-primary"></i>Key EDA Findings:</h5>
+          <div class="mb-3">
+            <div class="d-flex justify-content-between small fw-bold mb-1">
+              <span>Overall High Interest Students</span>
+              <span class="text-success">75.0%</span>
+            </div>
+            <div class="progress" style="height: 8px;">
+              <div class="progress-bar bg-success" style="width: 75%;"></div>
+            </div>
+          </div>
+          <div class="mb-3">
+            <div class="d-flex justify-content-between small fw-bold mb-1">
+              <span>Medium Interest Students</span>
+              <span class="text-warning">15.0%</span>
+            </div>
+            <div class="progress" style="height: 8px;">
+              <div class="progress-bar bg-warning" style="width: 15%;"></div>
+            </div>
+          </div>
+          <div class="mb-4">
+            <div class="d-flex justify-content-between small fw-bold mb-1">
+              <span>At-Risk (Low Interest) Students</span>
+              <span class="text-danger">10.0%</span>
+            </div>
+            <div class="progress" style="height: 8px;">
+              <div class="progress-bar bg-danger" style="width: 10%;"></div>
+            </div>
+          </div>
+          <p class="small text-muted mb-0" style="line-height: 1.5;">
+            *Note on Class Imbalance:* Because the natural distribution exhibits a majority of High-interest learners, standard unweighted classifiers suffer from confirmation bias. Our solution utilizes class-weighted balancing to ensure at-risk students are never misclassified.
+          </p>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- =========================================================================
+     5. RANDOM FOREST & RECOMMENDATION ENGINE
+     ========================================================================= -->
+<section class="section-space bg-white">
+  <div class="container">
+    <div class="text-center mb-5">
+      <span class="section-heading-tag">Machine Learning Architecture</span>
+      <h2 class="section-title">Random Forest Classifier & Smart Recommendation Engine</h2>
+      <p class="section-desc">
+        Separating predictive machine learning inference from evidence-based pedagogical prescription.
+      </p>
+    </div>
+
+    <div class="row g-4">
+      <div class="col-lg-6">
+        <div class="card h-100 p-4 shadow-sm" style="border: 1.5px solid #cbd5e1; border-radius: 12px;">
+          <h4 class="fw-bold mb-3 text-dark">
+            <i class="fa-solid fa-brain me-2 text-primary"></i>Random Forest Classifier
+          </h4>
+          <p class="text-muted small mb-3">
+            We employ an ensemble `RandomForestClassifier` from Scikit-Learn utilizing bootstrap aggregation and random feature subsets to maximize generalization:
+          </p>
+          <ul class="list-unstyled small mb-4">
+            <li class="py-1 border-bottom"><strong>Algorithm:</strong> Scikit-learn `RandomForestClassifier`</li>
+            <li class="py-1 border-bottom"><strong>Class Weighting:</strong> `class_weight='balanced'` to prevent bias toward High interest</li>
+            <li class="py-1 border-bottom"><strong>Test Set Accuracy:</strong> <strong class="text-success">89.50%</strong> (Stratified 80:20 split)</li>
+            <li class="py-1 border-bottom"><strong>Weighted F1-Score:</strong> <strong class="text-success">0.9012</strong></li>
+            <li class="py-1"><strong>At-Risk Precision:</strong> <strong class="text-success">100.0%</strong> (Zero false negatives on struggling students)</li>
+          </ul>
+          <div class="p-3 rounded bg-light border small text-muted">
+            <i class="fa-solid fa-circle-check text-success me-1"></i> Models are pre-trained and saved using Joblib (`random_forest_balanced.pkl`), ensuring sub-second inference latency on the live website.
+          </div>
+        </div>
+      </div>
+
+      <div class="col-lg-6">
+        <div class="card h-100 p-4 shadow-sm" style="border: 1.5px solid #cbd5e1; border-radius: 12px;">
+          <h4 class="fw-bold mb-3 text-dark">
+            <i class="fa-solid fa-wand-magic-sparkles me-2 text-warning"></i>Smart Recommendation Engine
+          </h4>
+          <p class="text-muted small mb-3">
+            Operating independently from the Random Forest classifier, the recommendation engine compares historical empirical satisfaction across all 5 teaching styles:
+          </p>
+          <ul class="list-unstyled small mb-4">
+            <li class="py-1 border-bottom"><strong>Empirical Grounding:</strong> Evaluates actual student ratings ($N=7,000$ records) across the 7 subjects.</li>
+            <li class="py-1 border-bottom"><strong>Bloom's Taxonomy:</strong> Aligns conceptual vs applied cognitive levels with primary strategies.</li>
+            <li class="py-1 border-bottom"><strong>Blended Strategies:</strong> Pairs a primary pedagogy (e.g. Project-Based) with a companion (e.g. Chalk & Talk).</li>
+            <li class="py-1"><strong>Transparency:</strong> Never fabricates random strategies or mislabels rule-based prescriptions as neural predictions.</li>
+          </ul>
+          <div class="p-3 rounded bg-light border small text-muted">
+            <i class="fa-solid fa-triangle-exclamation text-warning me-1"></i> Neutral Interpretation Notice: Pedagogical correlations demonstrate associative efficacy in this cohort; they do not claim absolute causal determinism.
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- =========================================================================
+     6. SUSTAINABLE DEVELOPMENT GOALS (SDG 4 & SDG 16)
+     ========================================================================= -->
+<section class="section-space" style="background-color: #f8fafc;">
+  <div class="container">
+    <div class="text-center mb-5">
+      <span class="section-heading-tag">Social Impact</span>
+      <h2 class="section-title">United Nations Sustainable Development Goals Alignment</h2>
+      <p class="section-desc">
+        How EduPredict contributes directly to global educational quality and institutional accountability.
+      </p>
+    </div>
+
+    <div class="row g-4">
+      <div class="col-md-6">
+        <div class="card h-100 p-4 shadow-sm" style="border: 1.5px solid #cbd5e1; border-radius: 12px; background-color: #ffffff;">
+          <div class="d-flex align-items-center mb-3">
+            <div class="rounded-3 p-3 me-3 d-flex align-items-center justify-content-center"
+                 style="width: 48px; height: 48px; background-color: #c5192d; color: #ffffff;">
+              <strong class="h5 mb-0">4</strong>
+            </div>
+            <div>
+              <h5 class="fw-bold mb-0 text-dark">SDG 4: Quality Education</h5>
+              <small class="text-muted">Ensure inclusive and equitable quality education</small>
+            </div>
+          </div>
+          <p class="text-muted small mb-0" style="line-height: 1.65;">
+            By pinpointing at-risk students with 100% precision and prescribing optimal teaching methodologies tailored to specific technical subjects, <strong>EduPredict</strong> minimizes course failure rates and promotes inclusive, personalized pedagogical delivery in higher computer science education.
+          </p>
+        </div>
+      </div>
+
+      <div class="col-md-6">
+        <div class="card h-100 p-4 shadow-sm" style="border: 1.5px solid #cbd5e1; border-radius: 12px; background-color: #ffffff;">
+          <div class="d-flex align-items-center mb-3">
+            <div class="rounded-3 p-3 me-3 d-flex align-items-center justify-content-center"
+                 style="width: 48px; height: 48px; background-color: #00689d; color: #ffffff;">
+              <strong class="h5 mb-0">16</strong>
+            </div>
+            <div>
+              <h5 class="fw-bold mb-0 text-dark">SDG 16: Peace, Justice & Strong Institutions</h5>
+              <small class="text-muted">Accountable, transparent and inclusive institutions</small>
+            </div>
+          </div>
+          <p class="text-muted small mb-0" style="line-height: 1.65;">
+            Replaces opaque, intuitive curriculum planning with transparent, verifiable educational data analytics. Auditable prediction trails, role-based access, and verifiable model metrics ensure university departments make equitable, defensible pedagogical decisions free from arbitrary bias.
+          </p>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- =========================================================================
+     7. TECHNOLOGY STACK & SYSTEM LIMITATIONS
+     ========================================================================= -->
+<section class="section-space bg-white border-top" style="border-color: #cbd5e1 !important;">
+  <div class="container">
+    <div class="row g-4">
+      <div class="col-lg-6">
+        <h5 class="fw-bold text-dark mb-3"><i class="fa-solid fa-layer-group text-primary me-2"></i>Technology Stack</h5>
+        <div class="table-responsive">
+          <table class="table table-sm table-bordered align-middle small mb-0" style="border-color: #cbd5e1;">
+            <thead class="table-light">
+              <tr>
+                <th>Tier</th>
+                <th>Technologies Employed</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td class="fw-bold">Frontend</td>
+                <td>HTML5, CSS3, Bootstrap 5.3, Chart.js, Font Awesome 6, JavaScript</td>
+              </tr>
+              <tr>
+                <td class="fw-bold">Backend</td>
+                <td>Python 3.13, Flask 3.1, Jinja2 Templating Engine</td>
+              </tr>
+              <tr>
+                <td class="fw-bold">Machine Learning</td>
+                <td>Scikit-learn (RandomForestClassifier, SVC), Joblib, NumPy, Pandas</td>
+              </tr>
+              <tr>
+                <td class="fw-bold">Database</td>
+                <td>SQLite3 with Foreign Keys, PBKDF2:SHA256 Password Hashing</td>
+              </tr>
+              <tr>
+                <td class="fw-bold">Visualization</td>
+                <td>Matplotlib, Seaborn, Chart.js Interactive Dashboards</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+
+      <div class="col-lg-6">
+        <h5 class="fw-bold text-dark mb-3"><i class="fa-solid fa-shield-halved text-warning me-2"></i>System Limitations & Academic Disclaimers</h5>
+        <div class="card p-3 shadow-sm" style="border: 1.5px solid #cbd5e1; border-radius: 10px; background-color: #f8fafc;">
+          <ul class="list-unstyled small mb-0 text-muted" style="line-height: 1.65;">
+            <li class="mb-2">&bull; <strong>Survey Nature:</strong> Dataset inputs reflect self-reported student perceptions and study habits across 1,000 surveyed participants.</li>
+            <li class="mb-2">&bull; <strong>Correlation vs. Causation:</strong> While high satisfaction is strongly associated with project-based labs in practical subjects, instructor pedagogy must be blended adaptively.</li>
+            <li class="mb-0">&bull; <strong>Model Role:</strong> Machine learning inferences are decision-support estimates intended to empower educators and academic advisors, not to replace professional pedagogical judgment.</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+{% endblock %}

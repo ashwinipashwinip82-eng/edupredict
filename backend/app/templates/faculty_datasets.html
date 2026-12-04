@@ -1,0 +1,158 @@
+{% extends "dashboard_base.html" %}
+
+{% block title %}Dataset Management - Faculty Portal{% endblock %}
+{% block header_title %}Classroom Dataset Management &amp; Bulk Import{% endblock %}
+{% block breadcrumb %}Dataset Management{% endblock %}
+
+{% block content %}
+<!-- Top Header Banner -->
+<div class="dashboard-header-card p-4 mb-4" style="background: linear-gradient(135deg, #064e3b, #047857);">
+  <div class="row align-items-center g-3">
+    <div class="col-lg-8">
+      <span class="badge px-3 py-1 rounded-pill mb-2" style="background-color: rgba(255,255,255,0.25); font-weight: 700;">
+        <i class="fa-solid fa-file-csv me-1"></i> DATASET PREPROCESSING &amp; BULK INGESTION
+      </span>
+      <h3 class="fw-bold text-white mb-1">Upload &amp; Validate Student Cohort Datasets</h3>
+      <p class="text-light mb-0 small" style="color: #d1fae5;">
+        Import student engagement records in CSV, XLS, or XLSX formats. Validates missing values, ranges, and duplicate IDs before database storage.
+      </p>
+    </div>
+    <div class="col-lg-4 text-lg-end">
+      <a href="{{ url_for('faculty_download_sample_template') }}" class="btn btn-light fw-bold text-success shadow-sm">
+        <i class="fa-solid fa-download me-1"></i> Download Sample CSV
+      </a>
+    </div>
+  </div>
+</div>
+
+<div class="row g-4 mb-4">
+  <!-- Upload Form Card -->
+  <div class="col-lg-5">
+    <div class="card shadow-sm border-0 rounded-4 p-4 bg-white h-100" style="border: 1.5px solid #e2e8f0 !important;">
+      <h5 class="fw-bold text-dark mb-3"><i class="fa-solid fa-cloud-arrow-up text-success me-2"></i>Upload Dataset File</h5>
+      
+      <form method="POST" action="{{ url_for('faculty_upload_dataset') }}" enctype="multipart/form-data">
+        <div class="mb-3">
+          <label class="form-label fw-bold small">Assign to Class Offering <span class="text-danger">*</span></label>
+          <select name="class_id" class="form-select" required>
+            {% for cls in classes %}
+            <option value="{{ cls.id }}">{{ cls.subject_name }} &bull; {{ cls.course }} (Sem {{ cls.semester }} - {{ cls.section }})</option>
+            {% endfor %}
+          </select>
+          {% if not classes %}
+          <small class="text-danger d-block mt-1">Please create a class offering first in Student Management.</small>
+          {% endif %}
+        </div>
+
+        <div class="mb-3">
+          <label class="form-label fw-bold small">Select Dataset File (CSV, XLS, XLSX) <span class="text-danger">*</span></label>
+          <input type="file" name="dataset_file" class="form-control" accept=".csv, .xls, .xlsx" required>
+          <small class="text-muted" style="font-size: 0.75rem;">Supported formats: CSV, Microsoft Excel (.xls, .xlsx). Max size: 10MB.</small>
+        </div>
+
+        <div class="p-3 rounded-3 bg-light border mb-4 small text-secondary">
+          <h6 class="fw-bold text-dark small mb-1"><i class="fa-solid fa-table-columns text-primary me-1"></i>Expected Columns:</h6>
+          <code>Student_ID, Student_Name, Teaching_Methodology, Attendance, Quiz_Participation, Assignment_Completion, LMS_Hours, Feedback_Score</code>
+        </div>
+
+        <button type="submit" class="btn btn-success btn-lg fw-bold w-100 shadow-sm" {% if not classes %}disabled{% endif %}>
+          <i class="fa-solid fa-file-import me-2"></i> Validate &amp; Import Dataset
+        </button>
+      </form>
+    </div>
+  </div>
+
+  <!-- Live Validation Summary Box (if upload performed) -->
+  <div class="col-lg-7">
+    <div class="card shadow-sm border-0 rounded-4 p-4 bg-white h-100" style="border: 1.5px solid #e2e8f0 !important;">
+      <h5 class="fw-bold text-dark mb-3"><i class="fa-solid fa-list-check text-primary me-2"></i>Validation Engine &amp; Preprocessing</h5>
+      
+      {% if latest_validation %}
+      <div class="alert {% if latest_validation.status == 'SUCCESS' %}alert-success{% else %}alert-warning{% endif %} mb-3">
+        <h6 class="fw-bold mb-1"><i class="fa-solid fa-circle-check me-1"></i> Import Result: {{ latest_validation.status }}</h6>
+        <p class="small mb-0">{{ latest_validation.summary }}</p>
+      </div>
+
+      <div class="row g-2 text-center mb-3">
+        <div class="col-3">
+          <div class="p-2 rounded border bg-light">
+            <span class="text-muted small d-block">Total Rows</span>
+            <strong class="fs-5">{{ latest_validation.total_records }}</strong>
+          </div>
+        </div>
+        <div class="col-3">
+          <div class="p-2 rounded border bg-success-subtle text-success">
+            <span class="small d-block">Valid Imported</span>
+            <strong class="fs-5">{{ latest_validation.valid_records }}</strong>
+          </div>
+        </div>
+        <div class="col-3">
+          <div class="p-2 rounded border bg-warning-subtle text-warning">
+            <span class="small d-block">Duplicates</span>
+            <strong class="fs-5">{{ latest_validation.duplicate_records }}</strong>
+          </div>
+        </div>
+        <div class="col-3">
+          <div class="p-2 rounded border bg-danger-subtle text-danger">
+            <span class="small d-block">Invalid/Missing</span>
+            <strong class="fs-5">{{ latest_validation.invalid_records }}</strong>
+          </div>
+        </div>
+      </div>
+      {% else %}
+      <div class="p-4 rounded-4 bg-light border text-center text-muted my-auto">
+        <i class="fa-solid fa-microchip fa-3x text-secondary mb-3 opacity-50"></i>
+        <h6 class="fw-bold">Preprocessing Pipeline Ready</h6>
+        <p class="small text-muted mb-0">Upload a CSV or Excel file to audit data quality, verify non-negative LMS hours, detect duplicate IDs, and review summary statistics.</p>
+      </div>
+      {% endif %}
+    </div>
+  </div>
+</div>
+
+<!-- Upload History Audit Trail -->
+<div class="card shadow-sm border-0 rounded-4 p-4 bg-white" style="border: 1.5px solid #e2e8f0 !important;">
+  <h5 class="fw-bold text-dark mb-3"><i class="fa-solid fa-clock-rotate-left text-success me-2"></i>Faculty Upload History &amp; Audit Logs</h5>
+
+  {% if uploads %}
+  <div class="table-responsive">
+    <table class="table table-hover align-middle mb-0">
+      <thead class="table-light small text-uppercase text-secondary">
+        <tr>
+          <th>Upload Date</th>
+          <th>Filename</th>
+          <th>Format</th>
+          <th>Class Assigned</th>
+          <th>Total Rows</th>
+          <th>Valid</th>
+          <th>Invalid</th>
+          <th>Duplicates</th>
+          <th>Status</th>
+        </tr>
+      </thead>
+      <tbody>
+        {% for u in uploads %}
+        <tr>
+          <td class="small text-muted">{{ u.created_at }}</td>
+          <td class="fw-bold text-dark">{{ u.filename }}</td>
+          <td><span class="badge bg-light text-dark border">{{ u.file_format|upper }}</span></td>
+          <td>{{ u.subject_name or 'General' }} <small class="text-muted">({{ u.section or '-' }})</small></td>
+          <td class="fw-semibold">{{ u.total_records }}</td>
+          <td class="text-success fw-bold">{{ u.valid_records }}</td>
+          <td class="text-danger fw-bold">{{ u.invalid_records }}</td>
+          <td class="text-warning fw-bold">{{ u.duplicate_records }}</td>
+          <td>
+            <span class="badge bg-success-subtle text-success px-2 py-1 rounded-pill fw-semibold">{{ u.status }}</span>
+          </td>
+        </tr>
+        {% endfor %}
+      </tbody>
+    </table>
+  </div>
+  {% else %}
+  <div class="text-center py-4 text-muted">
+    <p class="mb-0 small">No dataset uploads recorded yet.</p>
+  </div>
+  {% endif %}
+</div>
+{% endblock %}

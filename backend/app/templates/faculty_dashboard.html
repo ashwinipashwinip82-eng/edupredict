@@ -1,0 +1,375 @@
+{% extends "dashboard_base.html" %}
+
+{% block title %}Faculty Dashboard Overview - EduPredict{% endblock %}
+{% block header_title %}Faculty Dashboard Overview{% endblock %}
+{% block breadcrumb %}Faculty Overview{% endblock %}
+
+{% block content %}
+<!-- Welcome Header Banner -->
+<div class="dashboard-header-card p-4 mb-4" style="background: linear-gradient(135deg, #064e3b, #047857);">
+  <div class="row align-items-center g-3">
+    <div class="col-lg-8">
+      <div class="d-flex align-items-center gap-2 mb-2">
+        <span class="badge px-3 py-1 rounded-pill" style="background-color: rgba(255,255,255,0.25); font-weight: 700;">
+          <i class="fa-solid fa-chalkboard-user me-1"></i> FACULTY ANALYTICS OVERVIEW
+        </span>
+        <span class="badge bg-light text-dark px-2 py-1 rounded-pill small">
+          {{ profile.department if profile else 'Computer Applications' }} &bull; {{ profile.designation if profile else 'Faculty' }}
+        </span>
+      </div>
+      <h2 class="fw-bold mb-2 text-white">Welcome, {{ profile.full_name if profile else session.get('user_name', 'Faculty Member') }}!</h2>
+      <p class="text-light mb-0" style="font-size: 0.95rem; max-width: 680px; color: #d1fae5;">
+        Monitor real classroom student counts, learning interest levels, teaching methodology adoption, and recent prediction activities across your assigned classes.
+      </p>
+    </div>
+    <div class="col-lg-4 text-lg-end">
+      <a href="{{ url_for('faculty_students') }}" class="btn btn-warning btn-lg fw-bold px-4 py-2 shadow-sm rounded-3 text-dark">
+        <i class="fa-solid fa-users-gear me-2"></i> Manage Students &amp; Classes
+      </a>
+    </div>
+  </div>
+</div>
+
+<!-- 5 Master Statistic Cards -->
+<div class="row g-3 mb-4">
+  <div class="col-sm-6 col-xl-2">
+    <div class="stat-card h-100 p-3 bg-white shadow-sm rounded-4 border">
+      <div class="d-flex align-items-center justify-content-between mb-2">
+        <span class="stat-card-title small text-muted text-uppercase fw-bold">Total Students</span>
+        <div class="stat-card-icon icon-blue text-primary">
+          <i class="fa-solid fa-user-graduate"></i>
+        </div>
+      </div>
+      <div class="stat-card-value text-dark fw-bold fs-3">{{ metrics.total_students }}</div>
+      <small class="text-muted"><i class="fa-solid fa-chalkboard text-muted me-1"></i> In {{ metrics.total_classes }} classes</small>
+    </div>
+  </div>
+
+  <div class="col-sm-6 col-xl-2">
+    <div class="stat-card h-100 p-3 bg-white shadow-sm rounded-4 border">
+      <div class="d-flex align-items-center justify-content-between mb-2">
+        <span class="stat-card-title small text-muted text-uppercase fw-bold">Subjects</span>
+        <div class="stat-card-icon icon-emerald text-success">
+          <i class="fa-solid fa-book-open"></i>
+        </div>
+      </div>
+      <div class="stat-card-value text-dark fw-bold fs-3">{{ metrics.total_subjects }}</div>
+      <small class="text-muted"><i class="fa-solid fa-layer-group text-muted me-1"></i> Active curriculum</small>
+    </div>
+  </div>
+
+  <div class="col-sm-6 col-xl-3">
+    <div class="stat-card h-100 p-3 bg-white shadow-sm rounded-4 border">
+      <div class="d-flex align-items-center justify-content-between mb-2">
+        <span class="stat-card-title small text-muted text-uppercase fw-bold">High Interest</span>
+        <div class="stat-card-icon icon-emerald text-success">
+          <i class="fa-solid fa-circle-arrow-up"></i>
+        </div>
+      </div>
+      <div class="stat-card-value text-success fw-bold fs-3">{{ metrics.high_interest }} <span class="fs-6 text-muted">({{ metrics.high_pct }}%)</span></div>
+      <small class="text-success"><i class="fa-solid fa-check-double me-1"></i> Highly engaged tier</small>
+    </div>
+  </div>
+
+  <div class="col-sm-6 col-xl-3">
+    <div class="stat-card h-100 p-3 bg-white shadow-sm rounded-4 border">
+      <div class="d-flex align-items-center justify-content-between mb-2">
+        <span class="stat-card-title small text-muted text-uppercase fw-bold">Medium Interest</span>
+        <div class="stat-card-icon icon-amber text-warning">
+          <i class="fa-solid fa-circle-minus"></i>
+        </div>
+      </div>
+      <div class="stat-card-value text-warning fw-bold fs-3">{{ metrics.medium_interest }} <span class="fs-6 text-muted">({{ metrics.medium_pct }}%)</span></div>
+      <small class="text-warning"><i class="fa-solid fa-gauge-simple me-1"></i> Moderate engagement</small>
+    </div>
+  </div>
+
+  <div class="col-sm-6 col-xl-2">
+    <div class="stat-card h-100 p-3 bg-white shadow-sm rounded-4 border">
+      <div class="d-flex align-items-center justify-content-between mb-2">
+        <span class="stat-card-title small text-muted text-uppercase fw-bold">Low Interest</span>
+        <div class="stat-card-icon text-danger">
+          <i class="fa-solid fa-triangle-exclamation"></i>
+        </div>
+      </div>
+      <div class="stat-card-value text-danger fw-bold fs-3">{{ metrics.low_interest }} <span class="fs-6 text-muted">({{ metrics.low_pct }}%)</span></div>
+      <small class="text-danger"><i class="fa-solid fa-flag me-1"></i> Needs intervention</small>
+    </div>
+  </div>
+</div>
+
+<!-- Charts Section: Interest Distribution, Subject Learning Interest, Methodology Adoption -->
+<div class="row g-4 mb-4">
+  <!-- Chart 1: Student Interest Distribution -->
+  <div class="col-lg-4">
+    <div class="card shadow-sm border-0 rounded-4 p-4 h-100 bg-white" style="border: 1.5px solid #e2e8f0 !important;">
+      <h5 class="fw-bold text-dark mb-3"><i class="fa-solid fa-chart-pie text-success me-2"></i>Learning Interest Distribution</h5>
+      {% if metrics.total_students > 0 %}
+      <div style="position: relative; height: 220px; width: 100%;" class="my-auto">
+        <canvas id="interestDistChart"></canvas>
+      </div>
+      <div class="mt-3">
+        <div class="d-flex justify-content-between py-1 border-bottom small">
+          <span><i class="fa-solid fa-circle text-success me-1"></i> High Interest</span>
+          <strong>{{ metrics.high_interest }} ({{ metrics.high_pct }}%)</strong>
+        </div>
+        <div class="d-flex justify-content-between py-1 border-bottom small">
+          <span><i class="fa-solid fa-circle text-warning me-1"></i> Medium Interest</span>
+          <strong>{{ metrics.medium_interest }} ({{ metrics.medium_pct }}%)</strong>
+        </div>
+        <div class="d-flex justify-content-between py-1 small">
+          <span><i class="fa-solid fa-circle text-danger me-1"></i> Low Interest</span>
+          <strong>{{ metrics.low_interest }} ({{ metrics.low_pct }}%)</strong>
+        </div>
+      </div>
+      {% else %}
+      <div class="text-center py-5 my-auto text-muted">
+        <i class="fa-solid fa-chart-pie fa-3x text-secondary mb-3 opacity-50"></i>
+        <h6 class="fw-bold">No Student Records Added Yet</h6>
+        <p class="small text-muted mb-3">Add students manually or import via CSV to generate interest distributions.</p>
+        <a href="{{ url_for('faculty_students') }}" class="btn btn-sm btn-outline-success">Add Students</a>
+      </div>
+      {% endif %}
+    </div>
+  </div>
+
+  <!-- Chart 2: Subject-Wise Learning Interest -->
+  <div class="col-lg-4">
+    <div class="card shadow-sm border-0 rounded-4 p-4 h-100 bg-white" style="border: 1.5px solid #e2e8f0 !important;">
+      <h5 class="fw-bold text-dark mb-3"><i class="fa-solid fa-chart-column text-primary me-2"></i>Subject-Wise Interest</h5>
+      {% if metrics.subject_interest and metrics.subject_interest|length > 0 %}
+      <div style="position: relative; height: 240px; width: 100%;" class="my-auto">
+        <canvas id="subjectInterestChart"></canvas>
+      </div>
+      {% else %}
+      <div class="text-center py-5 my-auto text-muted">
+        <i class="fa-solid fa-chart-column fa-3x text-secondary mb-3 opacity-50"></i>
+        <h6 class="fw-bold">No Subject Data Available</h6>
+        <p class="small text-muted mb-0">Create classes and enroll students to see subject comparison charts.</p>
+      </div>
+      {% endif %}
+    </div>
+  </div>
+
+  <!-- Chart 3: Teaching Methodology Adoption -->
+  <div class="col-lg-4">
+    <div class="card shadow-sm border-0 rounded-4 p-4 h-100 bg-white" style="border: 1.5px solid #e2e8f0 !important;">
+      <h5 class="fw-bold text-dark mb-3"><i class="fa-solid fa-chalkboard-user text-info me-2"></i>Teaching Methodologies Used</h5>
+      {% if metrics.total_students > 0 %}
+      <div style="position: relative; height: 240px; width: 100%;" class="my-auto">
+        <canvas id="methodologyDistChart"></canvas>
+      </div>
+      {% else %}
+      <div class="text-center py-5 my-auto text-muted">
+        <i class="fa-solid fa-chalkboard-user fa-3x text-secondary mb-3 opacity-50"></i>
+        <h6 class="fw-bold">No Methodology Data</h6>
+        <p class="small text-muted mb-0">Methodology adoption will render here once classroom records are added.</p>
+      </div>
+      {% endif %}
+    </div>
+  </div>
+</div>
+
+<!-- Recent Activities / Predictions Section -->
+<div class="card shadow-sm border-0 rounded-4 p-4 bg-white" style="border: 1.5px solid #e2e8f0 !important;">
+  <div class="d-flex justify-content-between align-items-center mb-3">
+    <h5 class="fw-bold text-dark mb-0"><i class="fa-solid fa-clock-rotate-left text-success me-2"></i>Recent Classroom Activities &amp; Predictions</h5>
+    <a href="{{ url_for('faculty_students') }}" class="btn btn-sm btn-outline-success">View All Students &rarr;</a>
+  </div>
+
+  {% if metrics.recent_activities %}
+  <div class="table-responsive">
+    <table class="table table-hover align-middle mb-0">
+      <thead class="table-light small text-uppercase text-secondary">
+        <tr>
+          <th>Student ID</th>
+          <th>Student Name</th>
+          <th>Subject</th>
+          <th>Predicted Interest</th>
+          <th>Confidence</th>
+          <th>Prediction Date</th>
+        </tr>
+      </thead>
+      <tbody>
+        {% for act in metrics.recent_activities %}
+        <tr>
+          <td class="fw-bold text-dark">{{ act.student_id }}</td>
+          <td>{{ act.student_name }}</td>
+          <td><span class="badge bg-light text-dark border">{{ act.subject_name }}</span></td>
+          <td>
+            {% if act.predicted_interest == 'High' %}
+            <span class="badge bg-success-subtle text-success px-3 py-1 rounded-pill fw-bold">High Interest</span>
+            {% elif act.predicted_interest == 'Medium' %}
+            <span class="badge bg-warning-subtle text-warning px-3 py-1 rounded-pill fw-bold">Medium Interest</span>
+            {% else %}
+            <span class="badge bg-danger-subtle text-danger px-3 py-1 rounded-pill fw-bold">Low Interest</span>
+            {% endif %}
+          </td>
+          <td class="fw-semibold">{{ (act.confidence * 100)|round(1) }}%</td>
+          <td class="small text-muted">{{ act.prediction_date }}</td>
+        </tr>
+        {% endfor %}
+      </tbody>
+    </table>
+  </div>
+  {% else %}
+  <div class="text-center py-4 text-muted">
+    <i class="fa-solid fa-list-check fa-2x text-secondary mb-2 opacity-50"></i>
+    <p class="mb-0 small">No recent predictions recorded yet. Run predictions from the <a href="{{ url_for('faculty_predict') }}" class="text-success fw-bold">Learning Prediction</a> module.</p>
+  </div>
+  {% endif %}
+</div>
+{% endblock %}
+
+{% block extra_scripts %}
+<script>
+document.addEventListener("DOMContentLoaded", function() {
+  {% if metrics.total_students > 0 %}
+  // 1. Learning Interest Distribution (Doughnut Chart)
+  const ctxInterest = document.getElementById('interestDistChart');
+  if (ctxInterest) {
+    new Chart(ctxInterest, {
+      type: 'doughnut',
+      data: {
+        labels: ['High Interest', 'Medium Interest', 'Low Interest'],
+        datasets: [{
+          data: [{{ metrics.high_interest }}, {{ metrics.medium_interest }}, {{ metrics.low_interest }}],
+          backgroundColor: ['#10b981', '#f59e0b', '#ef4444'],
+          hoverBackgroundColor: ['#059669', '#d97706', '#dc2626'],
+          borderWidth: 2,
+          hoverOffset: 6
+        }]
+      },
+      options: {
+        responsive: true,
+        maintainAspectRatio: false,
+        plugins: {
+          legend: {
+            position: 'bottom',
+            labels: {
+              boxWidth: 12,
+              padding: 12,
+              font: { size: 12, weight: '600' }
+            }
+          },
+          tooltip: {
+            callbacks: {
+              label: function(ctx) {
+                const total = {{ metrics.total_students }};
+                const val = ctx.parsed;
+                const pct = total > 0 ? Math.round((val / total) * 100) : 0;
+                return ` ${ctx.label}: ${val} students (${pct}%)`;
+              }
+            }
+          }
+        },
+        cutout: '62%'
+      }
+    });
+  }
+  {% endif %}
+
+  {% if metrics.subject_interest and metrics.subject_interest|length > 0 %}
+  // 2. Subject-Wise Learning Interest (Grouped/Stacked Bar Chart)
+  const ctxSubject = document.getElementById('subjectInterestChart');
+  if (ctxSubject) {
+    const subLabels = [{% for item in metrics.subject_interest %}{{ (item.subject_name|truncate(20))|tojson }},{% endfor %}];
+    const highData = [{% for item in metrics.subject_interest %}{{ item.high_count or 0 }},{% endfor %}];
+    const medData = [{% for item in metrics.subject_interest %}{{ item.medium_count or 0 }},{% endfor %}];
+    const lowData = [{% for item in metrics.subject_interest %}{{ item.low_count or 0 }},{% endfor %}];
+
+    new Chart(ctxSubject, {
+      type: 'bar',
+      data: {
+        labels: subLabels,
+        datasets: [
+          { label: 'High Interest', data: highData, backgroundColor: '#10b981', borderRadius: 4 },
+          { label: 'Medium Interest', data: medData, backgroundColor: '#f59e0b', borderRadius: 4 },
+          { label: 'Low Interest', data: lowData, backgroundColor: '#ef4444', borderRadius: 4 }
+        ]
+      },
+      options: {
+        responsive: true,
+        maintainAspectRatio: false,
+        scales: {
+          x: {
+            stacked: true,
+            grid: { display: false },
+            ticks: { font: { size: 11, weight: '600' } }
+          },
+          y: {
+            stacked: true,
+            beginAtZero: true,
+            ticks: { stepSize: 1, precision: 0 }
+          }
+        },
+        plugins: {
+          legend: {
+            position: 'bottom',
+            labels: { boxWidth: 10, padding: 8 }
+          },
+          tooltip: {
+            callbacks: {
+              label: function(ctx) {
+                return ` ${ctx.dataset.label}: ${ctx.parsed.y} students`;
+              }
+            }
+          }
+        }
+      }
+    });
+  }
+  {% endif %}
+
+  {% if metrics.total_students > 0 and metrics.methodology_distribution %}
+  // 3. Teaching Methodologies Used (Horizontal Bar Chart)
+  const ctxMethod = document.getElementById('methodologyDistChart');
+  if (ctxMethod) {
+    new Chart(ctxMethod, {
+      type: 'bar',
+      data: {
+        labels: [{% for m in metrics.methodology_distribution %}{{ m.current_methodology|tojson }},{% endfor %}],
+        datasets: [{
+          label: 'Students Enrolled',
+          data: [{% for m in metrics.methodology_distribution %}{{ m.count }},{% endfor %}],
+          backgroundColor: [
+            '#1e40af', // Chalk & Talk
+            '#f59e0b', // PowerPoint Lectures
+            '#06b6d4', // Flipped Classroom
+            '#10b981', // Project-Based Learning
+            '#8b5cf6'  // Interactive Quizzes
+          ],
+          borderRadius: 6
+        }]
+      },
+      options: {
+        responsive: true,
+        maintainAspectRatio: false,
+        indexAxis: 'y',
+        plugins: {
+          legend: { display: false },
+          tooltip: {
+            callbacks: {
+              label: function(ctx) {
+                return ` Usage: ${ctx.parsed.x} students`;
+              }
+            }
+          }
+        },
+        scales: {
+          x: {
+            beginAtZero: true,
+            ticks: { stepSize: 1, precision: 0 }
+          },
+          y: {
+            grid: { display: false },
+            ticks: { font: { size: 11, weight: '600' } }
+          }
+        }
+      }
+    });
+  }
+  {% endif %}
+});
+</script>
+{% endblock %}

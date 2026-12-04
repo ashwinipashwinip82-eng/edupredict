@@ -1,0 +1,55 @@
+{% extends "dashboard_base.html" %}
+
+{% block title %}System Settings - Admin Portal{% endblock %}
+{% block header_title %}System Configuration &amp; Settings{% endblock %}
+{% block breadcrumb %}System Settings{% endblock %}
+
+{% block content %}
+<div class="row justify-content-center">
+  <div class="col-lg-8">
+    <div class="card shadow-sm border-0 rounded-4 p-4 bg-white" style="border: 1.5px solid #e2e8f0 !important;">
+      <h5 class="fw-bold text-dark mb-3"><i class="fa-solid fa-gear text-secondary me-2"></i>Global Application Settings</h5>
+      <form method="POST" action="{{ url_for('admin_settings') }}">
+        <div class="mb-3">
+          <label for="system_name" class="form-label fw-bold text-dark small">Application Title</label>
+          <input type="text" class="form-control" id="system_name" name="system_name" value="{{ settings.get('system_name', 'EduPredict – Understand Learning. Improve Teaching.') }}" required>
+        </div>
+
+        <div class="mb-3">
+          <label for="allow_faculty_registration" class="form-label fw-bold text-dark small">Faculty Self-Registration</label>
+          <select class="form-select" id="allow_faculty_registration" name="allow_faculty_registration">
+            <option value="true" {% if settings.get('allow_faculty_registration') == 'true' %}selected{% endif %}>Enabled (Allow faculty to submit registration)</option>
+            <option value="false" {% if settings.get('allow_faculty_registration') == 'false' %}selected{% endif %}>Disabled (Admin creates faculty accounts only)</option>
+          </select>
+        </div>
+
+        <div class="mb-3">
+          <label for="require_faculty_approval" class="form-label fw-bold text-dark small">Require Admin Approval for Faculty</label>
+          <select class="form-select" id="require_faculty_approval" name="require_faculty_approval">
+            <option value="true" {% if settings.get('require_faculty_approval') == 'true' %}selected{% endif %}>Yes (Pending Approval workflow active)</option>
+            <option value="false" {% if settings.get('require_faculty_approval') == 'false' %}selected{% endif %}>No (Auto-activate on registration)</option>
+          </select>
+        </div>
+
+        <div class="mb-3">
+          <label for="default_language" class="form-label fw-bold text-dark small">Default Instruction Language</label>
+          <select class="form-select" id="default_language" name="default_language">
+            {% for lang in ['English', 'Kannada', 'Hindi', 'Tamil', 'Telugu', 'Malayalam', 'Marathi', 'Bengali', 'Gujarati', 'Punjabi', 'Urdu', 'Other'] %}
+            <option value="{{ lang }}" {% if settings.get('default_language') == lang %}selected{% endif %}>{{ lang }}</option>
+            {% endfor %}
+          </select>
+        </div>
+
+        <div class="mb-4">
+          <label for="session_timeout_hours" class="form-label fw-bold text-dark small">Session Timeout (Hours)</label>
+          <input type="number" class="form-control" id="session_timeout_hours" name="session_timeout_hours" value="{{ settings.get('session_timeout_hours', '4') }}" min="1" max="24" required>
+        </div>
+
+        <button type="submit" class="btn btn-primary fw-bold px-4 py-2 shadow-sm" style="background-color: #1e40af;">
+          <i class="fa-solid fa-save me-1"></i> Save Configuration Settings
+        </button>
+      </form>
+    </div>
+  </div>
+</div>
+{% endblock %}

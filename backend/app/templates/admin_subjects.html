@@ -1,0 +1,97 @@
+{% extends "dashboard_base.html" %}
+
+{% block title %}Subject Management - Admin Portal{% endblock %}
+{% block header_title %}Curriculum Subject Catalogue Management{% endblock %}
+{% block breadcrumb %}Subject Management{% endblock %}
+
+{% block content %}
+<div class="row g-4">
+  <!-- Left Column: Add Subject Form -->
+  <div class="col-lg-4">
+    <div class="card shadow-sm border-0 rounded-4 p-4 bg-white" style="border: 1.5px solid #e2e8f0 !important;">
+      <h5 class="fw-bold text-dark mb-3"><i class="fa-solid fa-plus-circle text-success me-2"></i>Add Curriculum Subject</h5>
+      <form method="POST" action="{{ url_for('admin_subjects') }}">
+        <div class="mb-3">
+          <label for="name" class="form-label fw-bold text-dark small">Subject Name <span class="text-danger">*</span></label>
+          <input type="text" class="form-control" id="name" name="name" placeholder="e.g. Artificial Intelligence (AI)" required>
+        </div>
+
+        <div class="mb-3">
+          <label for="code" class="form-label fw-bold text-dark small">Subject Code <span class="text-danger">*</span></label>
+          <input type="text" class="form-control text-uppercase" id="code" name="code" placeholder="e.g. CS-401" required>
+        </div>
+
+        <div class="mb-3">
+          <label for="department" class="form-label fw-bold text-dark small">Department <span class="text-danger">*</span></label>
+          <input type="text" class="form-control" id="department" name="department" placeholder="e.g. Computer Science" value="Computer Science" required>
+        </div>
+
+        <div class="mb-3">
+          <label for="category" class="form-label fw-bold text-dark small">Domain Category</label>
+          <input type="text" class="form-control" id="category" name="category" placeholder="e.g. AI & ML" value="Computer Science">
+        </div>
+
+        <div class="mb-4">
+          <label for="semester" class="form-label fw-bold text-dark small">Semester</label>
+          <select class="form-select" id="semester" name="semester">
+            {% for sem in ['Semester 1', 'Semester 2', 'Semester 3', 'Semester 4', 'Semester 5', 'Semester 6', 'Semester 7', 'Semester 8'] %}
+            <option value="{{ sem }}">{{ sem }}</option>
+            {% endfor %}
+          </select>
+        </div>
+
+        <button type="submit" class="btn btn-success fw-bold w-100 py-2 shadow-sm" style="background-color: #059669;">
+          <i class="fa-solid fa-plus me-1"></i> Add Subject to Curriculum
+        </button>
+      </form>
+    </div>
+  </div>
+
+  <!-- Right Column: Subjects Table -->
+  <div class="col-lg-8">
+    <div class="card shadow-sm border-0 rounded-4 overflow-hidden" style="border: 1.5px solid #e2e8f0 !important;">
+      <div class="card-header bg-white py-3 px-4 border-bottom d-flex justify-content-between align-items-center">
+        <div>
+          <h5 class="fw-bold mb-0 text-dark"><i class="fa-solid fa-book-open text-warning me-2"></i>Curriculum Subjects Catalogue ({{ subjects|length }})</h5>
+          <small class="text-muted">Master catalogue of all evaluated undergraduate &amp; postgraduate subjects.</small>
+        </div>
+      </div>
+
+      <div class="card-body p-0">
+        <div class="table-responsive" style="max-height: 600px; overflow-y: auto;">
+          <table class="table table-hover align-middle mb-0">
+            <thead class="table-light text-secondary small text-uppercase sticky-top">
+              <tr>
+                <th class="ps-4">Code</th>
+                <th>Subject Name</th>
+                <th>Department</th>
+                <th>Domain Category</th>
+                <th>Semester</th>
+                <th class="pe-4 text-end">Action</th>
+              </tr>
+            </thead>
+            <tbody>
+              {% for s in subjects %}
+              <tr>
+                <td class="ps-4 fw-bold text-primary"><code>{{ s.code }}</code></td>
+                <td class="fw-bold text-dark">{{ s.name }}</td>
+                <td class="small text-muted">{{ s.department }}</td>
+                <td><span class="badge bg-light text-dark border">{{ s.category }}</span></td>
+                <td class="small text-muted">{{ s.semester }}</td>
+                <td class="pe-4 text-end">
+                  <form method="POST" action="{{ url_for('admin_delete_subject', subject_id=s.id) }}" class="d-inline" onsubmit="return confirm('Delete subject {{ s.code }}?');">
+                    <button type="submit" class="btn btn-sm btn-outline-danger" title="Delete Subject">
+                      <i class="fa-solid fa-trash"></i>
+                    </button>
+                  </form>
+                </td>
+              </tr>
+              {% endfor %}
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+{% endblock %}

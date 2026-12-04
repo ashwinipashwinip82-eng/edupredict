@@ -1,0 +1,106 @@
+{% extends "base.html" %}
+
+{% block title %}Administrator Login - PedagogyAI Educational Analytics Platform{% endblock %}
+
+{% block content %}
+<div class="row justify-content-center align-items-center py-5">
+  <div class="col-md-8 col-lg-5">
+    <div class="card shadow-lg rounded-4 overflow-hidden" style="border: 1.5px solid #cbd5e1;">
+      <!-- Formal Oxford Academic Header -->
+      <div class="p-4 text-center text-white" style="background-color: #0a192f; border-bottom: 2px solid #1e3a8a;">
+        <div class="rounded-circle p-3 d-inline-flex align-items-center justify-content-center mb-2" style="width: 64px; height: 64px; background-color: rgba(255, 255, 255, 0.1); border: 1.5px solid rgba(255, 255, 255, 0.2);">
+          <i class="fa-solid fa-shield-halved fa-2x text-warning"></i>
+        </div>
+        <h4 class="fw-bold mb-1">Institutional Admin Portal</h4>
+        <p class="small text-light mb-0" style="color: #cbd5e1 !important;">Faculty, Department Heads & System Administrators</p>
+      </div>
+
+      <div class="card-body p-4 p-md-5 bg-white">
+        <!-- Security Audit Notice -->
+        <div class="p-2 px-3 mb-4 rounded-3 border d-flex align-items-center justify-content-between" style="background-color: #fefce8; border-color: #fef08a !important;">
+          <div class="d-flex align-items-center gap-2">
+            <i class="fa-solid fa-lock text-warning small"></i>
+            <small class="fw-bold text-dark" style="font-size: 0.78rem;">Administrative Clearance Required</small>
+          </div>
+          <button type="button" class="btn btn-sm btn-outline-dark py-0 px-2 fw-semibold" style="font-size: 0.72rem;" onclick="fillAdminCredentials()">
+            Auto-fill Admin
+          </button>
+        </div>
+
+        <form method="POST" action="{{ url_for('admin_login') }}">
+          <!-- Admin Email Field -->
+          <div class="mb-3">
+            <label for="email" class="form-label fw-bold text-dark" style="font-size: 0.9rem;">Administrator Email</label>
+            <div class="input-group">
+              <span class="input-group-text bg-light text-muted border-end-0" style="border: 1.5px solid #cbd5e1; border-right: none;">
+                <i class="fa-solid fa-user-shield"></i>
+              </span>
+              <input type="email" class="form-control border-start-0 ps-0" id="email" name="email" 
+                     placeholder="admin@pedagogy.edu" required value="{{ email or '' }}" autofocus
+                     style="border: 1.5px solid #cbd5e1; border-left: none;">
+            </div>
+          </div>
+
+          <!-- Admin Password Field with Show/Hide -->
+          <div class="mb-3">
+            <div class="d-flex justify-content-between align-items-center mb-1">
+              <label for="password" class="form-label fw-bold text-dark mb-0" style="font-size: 0.9rem;">Security Key / Password</label>
+              <a href="{{ url_for('forgot_password') }}" class="small text-primary text-decoration-none">Forgot password?</a>
+            </div>
+            <div class="input-group">
+              <span class="input-group-text bg-light text-muted border-end-0" style="border: 1.5px solid #cbd5e1; border-right: none;">
+                <i class="fa-solid fa-key"></i>
+              </span>
+              <input type="password" class="form-control border-start-0 border-end-0 ps-0" id="password" name="password" 
+                     placeholder="Enter administrator password" required
+                     style="border: 1.5px solid #cbd5e1; border-left: none; border-right: none;">
+              <button class="btn btn-outline-secondary border-start-0 bg-white" type="button" id="togglePasswordBtn" onclick="toggleAdminPassword()"
+                      style="border: 1.5px solid #cbd5e1; border-left: none;">
+                <i class="fa-solid fa-eye" id="passwordToggleIcon"></i>
+              </button>
+            </div>
+          </div>
+
+          <!-- Submit Button -->
+          <div class="d-grid gap-2 mt-4">
+            <button type="submit" class="btn btn-saas-primary btn-lg fw-bold shadow-sm py-2">
+              <i class="fa-solid fa-shield-halved me-2 text-warning"></i> Access Administrator Dashboard
+            </button>
+          </div>
+        </form>
+
+        <!-- Redirect to Portal Selection -->
+        <div class="text-center mt-4 pt-3 border-top">
+          <p class="text-muted small mb-1">Not an administrator?</p>
+          <a href="{{ url_for('login') }}" class="fw-bold text-primary text-decoration-none small">
+            <i class="fa-solid fa-arrows-split-up-and-left me-1"></i> Switch Portal (Student or Faculty) &rarr;
+          </a>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+{% endblock %}
+
+{% block scripts %}
+<script>
+function toggleAdminPassword() {
+  const pwdInput = document.getElementById('password');
+  const icon = document.getElementById('passwordToggleIcon');
+  if (pwdInput.type === 'password') {
+    pwdInput.type = 'text';
+    icon.classList.remove('fa-eye');
+    icon.classList.add('fa-eye-slash');
+  } else {
+    pwdInput.type = 'password';
+    icon.classList.remove('fa-eye-slash');
+    icon.classList.add('fa-eye');
+  }
+}
+
+function fillAdminCredentials() {
+  document.getElementById('email').value = 'admin@pedagogy.edu';
+  document.getElementById('password').value = 'Admin@Pedagogy2026';
+}
+</script>
+{% endblock %}

@@ -1,0 +1,225 @@
+{% extends "dashboard_base.html" %}
+
+{% block title %}Smart Recommendations - Pedagogical Decision Framework{% endblock %}
+{% block header_title %}Smart Teaching Recommendations{% endblock %}
+{% block breadcrumb %}Smart Recommendations{% endblock %}
+
+{% block content %}
+<!-- Page Header Welcome Banner -->
+<div class="dashboard-header-card p-4 mb-4">
+  <div class="row align-items-center g-3">
+    <div class="col-lg-8">
+      <div class="d-flex align-items-center gap-2 mb-2">
+        <span class="badge px-2 py-1"
+          style="background-color: rgba(255,255,255,0.18); font-size: 0.72rem; letter-spacing: 0.05em; font-weight: 700;">
+          <i class="fa-solid fa-wand-magic-sparkles me-1 text-warning"></i> PEDAGOGICAL DECISION FRAMEWORK
+        </span>
+        <span class="badge px-2 py-1"
+          style="background-color: #ecfdf5; color: #059669; font-size: 0.72rem; font-weight: 700;">
+          <i class="fa-solid fa-graduation-cap me-1"></i> Bloom's Revised Taxonomy Aligned
+        </span>
+      </div>
+      <h3 class="fw-bold mb-1 text-white">
+        Evidence-Based Teaching Methodology Recommendations
+      </h3>
+      <p class="text-white-50 mb-0 small" style="max-width: 680px; line-height: 1.5;">
+        Intelligent pedagogical recommendation framework synthesizing predicted student interest levels with empirical
+        satisfaction matrices and cognitive demand levels to prescribe optimal classroom interventions.
+      </p>
+    </div>
+    <div class="col-lg-4 text-lg-end">
+      <div class="d-flex flex-wrap gap-2 justify-content-lg-end">
+        <a href="{{ url_for('predict') }}" class="btn btn-light fw-bold text-primary shadow-sm px-3 py-2">
+          <i class="fa-solid fa-wand-magic-sparkles me-1 text-primary"></i> Run Assessment
+        </a>
+        <a href="{{ url_for('teaching_methods') }}" class="btn btn-outline-light fw-semibold px-3 py-2">
+          <i class="fa-solid fa-chalkboard-user me-1"></i> Method Analysis
+        </a>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- Architecture Distinction: Two-Stage Intelligence Pipeline -->
+<div class="card analytics-card p-4 mb-4">
+  <h6 class="fw-bold text-dark mb-3">
+    <i class="fa-solid fa-arrows-split-up-and-left text-primary me-2"></i>Two-Stage Pedagogical Intelligence
+    Architecture
+  </h6>
+  <div class="row g-4 align-items-center">
+    <!-- Stage 1 -->
+    <div class="col-md-5">
+      <div class="p-3 rounded-3 h-100" style="background-color: #f8fafc; border: 1.5px solid #cbd5e1;">
+        <div class="d-flex align-items-center mb-2">
+          <div class="stat-icon-wrapper me-2"
+            style="width: 36px; height: 36px; background-color: var(--blue-700); color: #fff; font-size: 1rem;">
+            <i class="fa-solid fa-brain"></i>
+          </div>
+          <div>
+            <strong class="text-dark d-block">Stage 1: Interest Prediction (ML)</strong>
+            <small class="text-muted">Balanced Random Forest (89.5% Acc)</small>
+          </div>
+        </div>
+        <p class="small text-muted mb-2" style="line-height: 1.5;">
+          Analyzes prerequisite marks, self-study hours, and attendance habits to classify student learning interest as
+          <strong>Low</strong>, <strong>Medium</strong>, or <strong>High</strong>.
+        </p>
+        <span class="badge bg-light text-dark border">Output: Predicted Interest Tier</span>
+      </div>
+    </div>
+
+    <!-- Directional Arrow -->
+    <div class="col-md-2 text-center text-primary">
+      <i class="fa-solid fa-arrow-right fa-2x d-none d-md-inline-block"></i>
+      <i class="fa-solid fa-arrow-down fa-2x d-md-none my-2"></i>
+    </div>
+
+    <!-- Stage 2 -->
+    <div class="col-md-5">
+      <div class="p-3 rounded-3 h-100" style="background-color: #eff6ff; border: 1.5px solid #bfdbfe;">
+        <div class="d-flex align-items-center mb-2">
+          <div class="stat-icon-wrapper me-2"
+            style="width: 36px; height: 36px; background-color: #059669; color: #fff; font-size: 1rem;">
+            <i class="fa-solid fa-wand-magic-sparkles"></i>
+          </div>
+          <div>
+            <strong class="text-dark d-block">Stage 2: Strategy Recommendation</strong>
+            <small class="text-muted">Bloom's Taxonomy &amp; Empirical Matrix</small>
+          </div>
+        </div>
+        <p class="small text-muted mb-2" style="line-height: 1.5;">
+          Cross-tabulates historical satisfaction across the 5 teaching styles to select primary and companion
+          strategies best suited for that subject-student combination.
+        </p>
+        <span class="badge bg-success text-white">Output: Actionable Strategy Plan</span>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- Bloom's Revised Taxonomy Pedagogical Alignment Table -->
+<div class="card analytics-card p-0 overflow-hidden mb-4">
+  <div class="card-header bg-white py-3 border-bottom d-flex justify-content-between align-items-center">
+    <div>
+      <h6 class="fw-bold mb-0 text-dark">
+        <i class="fa-solid fa-graduation-cap text-primary me-2"></i>Bloom's Revised Taxonomy Pedagogical Strategy Matrix
+      </h6>
+      <small class="text-muted">Mapping cognitive demand levels to recommended instructional strategies with empirical
+        ratings.</small>
+    </div>
+    <span class="badge bg-light text-primary border">Bloom's Framework</span>
+  </div>
+  <div class="card-body p-0">
+    <div class="table-responsive">
+      <table class="table table-bordered table-hover align-middle mb-0" style="font-size: 0.86rem;">
+        <thead class="table-light">
+          <tr>
+            <th class="ps-3">Cognitive Demand Level</th>
+            <th>Pedagogical Demand</th>
+            <th>Optimal Methodology</th>
+            <th>Instructional Rationale</th>
+            <th>Suitable Student Tiers</th>
+            <th class="text-center">Benchmark Rating</th>
+          </tr>
+        </thead>
+        <tbody>
+          {% for b in blooms %}
+          <tr>
+            <td class="ps-3 fw-bold text-dark">{{ b.level }}</td>
+            <td class="small text-muted">{{ b.demand }}</td>
+            <td>
+              <span class="badge py-1 px-2 text-white"
+                style="background-color: {{ methodology_colors.get(b.methodology, '#2b5c8f') }}; font-size: 0.78rem;">
+                {{ b.methodology }}
+              </span>
+            </td>
+            <td class="small text-muted" style="max-width: 280px; line-height: 1.5;">{{ b.rationale }}</td>
+            <td>
+              {% for tier in b.suitable_tiers %}
+              <span class="badge bg-light text-dark border small me-1">{{ tier }}</span>
+              {% endfor %}
+            </td>
+            <td class="fw-bold text-success text-center">{{ b.rating }}</td>
+          </tr>
+          {% endfor %}
+        </tbody>
+      </table>
+    </div>
+  </div>
+</div>
+
+<!-- Three Actionable Rationale Cards for High, Medium, Low Tiers -->
+<div class="row g-4 mb-4">
+  <!-- High Interest Strategy -->
+  <div class="col-md-4">
+    <div class="card analytics-card h-100 p-4">
+      <div class="d-flex align-items-center mb-3">
+        <div class="stat-icon-wrapper me-2"
+          style="width: 36px; height: 36px; background-color: #059669; color: #fff; font-size: 1rem;">
+          <i class="fa-solid fa-rocket"></i>
+        </div>
+        <div>
+          <h6 class="fw-bold mb-0 text-success">High Interest (Mastery)</h6>
+          <small class="text-muted">Evaluating &amp; Creating</small>
+        </div>
+      </div>
+      <p class="text-muted small mb-3" style="line-height: 1.6;">
+        Students in this tier exhibit strong intrinsic motivation. Recommended approach: <strong>Project-Based
+          Learning</strong> (OS, DSA) with complex terminal labs, open-ended system design, and competitive coding with
+        minimal direct instructor scaffolding.
+      </p>
+      <div class="mt-auto pt-2 border-top">
+        <span class="badge bg-success text-white">Recommended: PBL &amp; Interactive Quizzes</span>
+      </div>
+    </div>
+  </div>
+
+  <!-- Medium Interest Strategy -->
+  <div class="col-md-4">
+    <div class="card analytics-card h-100 p-4">
+      <div class="d-flex align-items-center mb-3">
+        <div class="stat-icon-wrapper me-2"
+          style="width: 36px; height: 36px; background-color: #d97706; color: #fff; font-size: 1rem;">
+          <i class="fa-solid fa-sliders"></i>
+        </div>
+        <div>
+          <h6 class="fw-bold mb-0 text-warning">Medium Interest (Support)</h6>
+          <small class="text-muted">Understanding &amp; Applying</small>
+        </div>
+      </div>
+      <p class="text-muted small mb-3" style="line-height: 1.6;">
+        Steady learners requiring visual structuring and architecture models. Recommended approach: <strong>PowerPoint /
+          Visuals</strong> in schema-heavy courses (DBMS, CN) paired with step-by-step <strong>Chalk &amp; Talk</strong>
+        derivations.
+      </p>
+      <div class="mt-auto pt-2 border-top">
+        <span class="badge bg-warning text-dark">Recommended: PowerPoint &amp; Chalk-Talk</span>
+      </div>
+    </div>
+  </div>
+
+  <!-- Low Interest Strategy -->
+  <div class="col-md-4">
+    <div class="card analytics-card h-100 p-4">
+      <div class="d-flex align-items-center mb-3">
+        <div class="stat-icon-wrapper me-2"
+          style="width: 36px; height: 36px; background-color: #dc2626; color: #fff; font-size: 1rem;">
+          <i class="fa-solid fa-life-ring"></i>
+        </div>
+        <div>
+          <h6 class="fw-bold mb-0 text-danger">Low Interest (At-Risk)</h6>
+          <small class="text-muted">Remembering &amp; Scaffolding</small>
+        </div>
+      </div>
+      <p class="text-muted small mb-3" style="line-height: 1.6;">
+        Struggling students prone to lecture anxiety. Recommended approach: Low-stakes gamified <strong>Interactive
+          Quizzes</strong> with immediate corrective feedback and self-paced <strong>Flipped Classroom</strong> video
+        tutorials.
+      </p>
+      <div class="mt-auto pt-2 border-top">
+        <span class="badge bg-danger text-white">Recommended: Quizzes &amp; Flipped Classroom</span>
+      </div>
+    </div>
+  </div>
+</div>
+{% endblock %}

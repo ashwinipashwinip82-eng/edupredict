@@ -1,0 +1,179 @@
+{% extends "base.html" %}
+
+{% block title %}Welcome to EduPredict - Choose Your Portal{% endblock %}
+
+{% block content %}
+<div class="py-5">
+  <!-- Portal Selection Header -->
+  <div class="text-center mb-5">
+    <div class="d-inline-flex align-items-center gap-2 px-3 py-1 rounded-pill mb-3 shadow-sm"
+      style="background: #e0e7ff; color: #3730a3; font-size: 0.85rem; font-weight: 700; border: 1px solid #c7d2fe;">
+      <i class="fa-solid fa-layer-group"></i> Secure Role-Based Authentication
+    </div>
+    <h1 class="display-5 fw-bold text-dark mb-2">Welcome to EduPredict</h1>
+    <p class="lead text-muted mx-auto" style="max-width: 650px; font-size: 1.15rem;">
+      Choose your portal to continue. Access personalized learning analytics, curriculum insights, or institutional
+      controls.
+    </p>
+  </div>
+
+  <!-- Three Role Cards Grid -->
+  <div class="row g-4 justify-content-center max-w-6xl mx-auto mb-5">
+
+    <!-- 1. STUDENT PORTAL CARD -->
+    <div class="col-md-6 col-lg-4 d-flex">
+      <div class="card h-100 w-100 shadow-sm rounded-4 border-0 hover-lift overflow-hidden d-flex flex-column"
+        style="background: #ffffff; border: 1.5px solid #e2e8f0 !important; transition: transform 0.25s ease, box-shadow 0.25s ease;">
+        <!-- Top Visual Accent Strip -->
+        <div style="height: 6px; background: linear-gradient(90deg, #3b82f6, #60a5fa);"></div>
+        <div class="card-body p-4 p-xl-5 d-flex flex-column text-center">
+          <div class="rounded-circle mx-auto p-3 d-flex align-items-center justify-content-center mb-3 shadow-sm"
+            style="width: 72px; height: 72px; background: #eff6ff; border: 1.5px solid #bfdbfe;">
+            <i class="fa-solid fa-user-graduate fa-2x" style="color: #2563eb;"></i>
+          </div>
+          <span class="badge bg-primary-subtle text-primary fw-bold text-uppercase px-3 py-1 rounded-pill mx-auto mb-2"
+            style="font-size: 0.72rem; letter-spacing: 0.05em;">
+            Student Role
+          </span>
+          <h3 class="fw-bold text-dark mb-2">Student Portal</h3>
+          <p class="text-muted small mb-4 flex-grow-1" style="line-height: 1.6;">
+            Take guided interactive learning assessments, explore your predicted interest level across Computer Science
+            subjects, and receive personalized teaching strategy recommendations.
+          </p>
+
+          <div class="p-3 rounded-3 mb-4 text-start"
+            style="background: #f8fafc; border: 1px dashed #cbd5e1; font-size: 0.8rem;">
+            <div class="d-flex align-items-center gap-2 mb-1 text-secondary">
+              <i class="fa-solid fa-circle-check text-success"></i> <span>Assessment & predictions</span>
+            </div>
+            <div class="d-flex align-items-center gap-2 mb-1 text-secondary">
+              <i class="fa-solid fa-circle-check text-success"></i> <span>Personalized methodology advice</span>
+            </div>
+            <div class="d-flex align-items-center gap-2 text-secondary">
+              <i class="fa-solid fa-circle-check text-success"></i> <span>Personal prediction audit history</span>
+            </div>
+          </div>
+
+          <div class="d-grid gap-2">
+            <a href="{{ url_for('student_login') }}" class="btn btn-primary btn-lg fw-bold rounded-3 shadow-sm py-2">
+              <i class="fa-solid fa-arrow-right-to-bracket me-2"></i> Student Sign In
+            </a>
+            <a href="{{ url_for('register') }}"
+              class="btn btn-outline-secondary btn-sm fw-semibold rounded-3 py-2 mt-1">
+              <i class="fa-solid fa-user-plus me-1"></i> Register as Student
+            </a>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- 2. FACULTY PORTAL CARD -->
+    <div class="col-md-6 col-lg-4 d-flex">
+      <div class="card h-100 w-100 shadow-sm rounded-4 border-0 hover-lift overflow-hidden d-flex flex-column"
+        style="background: #ffffff; border: 1.5px solid #e2e8f0 !important; transition: transform 0.25s ease, box-shadow 0.25s ease;">
+        <!-- Top Visual Accent Strip -->
+        <div style="height: 6px; background: linear-gradient(90deg, #10b981, #34d399);"></div>
+        <div class="card-body p-4 p-xl-5 d-flex flex-column text-center">
+          <div class="rounded-circle mx-auto p-3 d-flex align-items-center justify-content-center mb-3 shadow-sm"
+            style="width: 72px; height: 72px; background: #ecfdf5; border: 1.5px solid #a7f3d0;">
+            <i class="fa-solid fa-chalkboard-user fa-2x" style="color: #059669;"></i>
+          </div>
+          <span class="badge bg-success-subtle text-success fw-bold text-uppercase px-3 py-1 rounded-pill mx-auto mb-2"
+            style="font-size: 0.72rem; letter-spacing: 0.05em;">
+            Faculty Role
+          </span>
+          <h3 class="fw-bold text-dark mb-2">Faculty Portal</h3>
+          <p class="text-muted small mb-4 flex-grow-1" style="line-height: 1.6;">
+            Analyze subject-wise student interest distributions, compare empirical effectiveness of all 5 teaching
+            methodologies, evaluate cohort engagement trends, and optimize curriculum delivery.
+          </p>
+
+          <div class="p-3 rounded-3 mb-4 text-start"
+            style="background: #f8fafc; border: 1px dashed #cbd5e1; font-size: 0.8rem;">
+            <div class="d-flex align-items-center gap-2 mb-1 text-secondary">
+              <i class="fa-solid fa-circle-check text-success"></i> <span>Subject-wise interest breakdown</span>
+            </div>
+            <div class="d-flex align-items-center gap-2 mb-1 text-secondary">
+              <i class="fa-solid fa-circle-check text-success"></i> <span>5 Teaching methodology ranking</span>
+            </div>
+            <div class="d-flex align-items-center gap-2 text-secondary">
+              <i class="fa-solid fa-circle-check text-success"></i> <span>Aggregated data (Privacy safe)</span>
+            </div>
+          </div>
+
+          <div class="d-grid gap-2">
+            <a href="{{ url_for('faculty_login') }}" class="btn btn-success btn-lg fw-bold rounded-3 shadow-sm py-2"
+              style="background-color: #059669; border-color: #059669;">
+              <i class="fa-solid fa-chalkboard-user me-2"></i> Faculty Sign In
+            </a>
+            <span class="small text-muted py-2">
+              <i class="fa-solid fa-circle-info text-primary me-1"></i> Requires institutional faculty clearance
+            </span>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- 3. ADMIN PORTAL CARD -->
+    <div class="col-md-6 col-lg-4 d-flex">
+      <div class="card h-100 w-100 shadow-sm rounded-4 border-0 hover-lift overflow-hidden d-flex flex-column"
+        style="background: #ffffff; border: 1.5px solid #e2e8f0 !important; transition: transform 0.25s ease, box-shadow 0.25s ease;">
+        <!-- Top Visual Accent Strip -->
+        <div style="height: 6px; background: linear-gradient(90deg, #f59e0b, #fbbf24);"></div>
+        <div class="card-body p-4 p-xl-5 d-flex flex-column text-center">
+          <div class="rounded-circle mx-auto p-3 d-flex align-items-center justify-content-center mb-3 shadow-sm"
+            style="width: 72px; height: 72px; background: #fffbeb; border: 1.5px solid #fde68a;">
+            <i class="fa-solid fa-shield-halved fa-2x" style="color: #d97706;"></i>
+          </div>
+          <span
+            class="badge bg-warning-subtle text-warning-emphasis fw-bold text-uppercase px-3 py-1 rounded-pill mx-auto mb-2"
+            style="font-size: 0.72rem; letter-spacing: 0.05em;">
+            Administrator Role
+          </span>
+          <h3 class="fw-bold text-dark mb-2">Admin Portal</h3>
+          <p class="text-muted small mb-4 flex-grow-1" style="line-height: 1.6;">
+            Manage student registrations, create and approve faculty accounts, monitor Random Forest model health (89.5%
+            accuracy), inspect dataset integrity, and review audit logs.
+          </p>
+
+          <div class="p-3 rounded-3 mb-4 text-start"
+            style="background: #f8fafc; border: 1px dashed #cbd5e1; font-size: 0.8rem;">
+            <div class="d-flex align-items-center gap-2 mb-1 text-secondary">
+              <i class="fa-solid fa-circle-check text-success"></i> <span>Student & Faculty management</span>
+            </div>
+            <div class="d-flex align-items-center gap-2 mb-1 text-secondary">
+              <i class="fa-solid fa-circle-check text-success"></i> <span>Approval workflows & status</span>
+            </div>
+            <div class="d-flex align-items-center gap-2 text-secondary">
+              <i class="fa-solid fa-circle-check text-success"></i> <span>Model diagnostics & system metrics</span>
+            </div>
+          </div>
+
+          <div class="d-grid gap-2">
+            <a href="{{ url_for('admin_login') }}"
+              class="btn btn-warning btn-lg fw-bold rounded-3 shadow-sm py-2 text-dark"
+              style="background-color: #f59e0b; border-color: #f59e0b;">
+              <i class="fa-solid fa-shield-halved me-2"></i> Admin Sign In
+            </a>
+            <span class="small text-muted py-2">
+              <i class="fa-solid fa-lock text-warning me-1"></i> Strictly restricted to system admins
+            </span>
+          </div>
+        </div>
+      </div>
+    </div>
+
+  </div>
+
+  <!-- Security & Compliance Banner -->
+  <div class="p-4 rounded-4 bg-light text-center border mx-auto"
+    style="max-width: 850px; border-color: #e2e8f0 !important;">
+    <div class="d-flex flex-wrap align-items-center justify-content-center gap-4 text-muted small">
+      <span><i class="fa-solid fa-shield-check text-success me-1"></i> PBKDF2:SHA256 Encrypted</span>
+      <span><i class="fa-solid fa-user-lock text-primary me-1"></i> Role-Based Access Control (RBAC)</span>
+      <span><i class="fa-solid fa-chart-line text-info me-1"></i> 89.5% Balanced Random Forest</span>
+      <span><i class="fa-solid fa-database text-dark me-1"></i> SQLite Transactional Integrity</span>
+    </div>
+  </div>
+</div>
+{% endblock %}

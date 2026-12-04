@@ -1,0 +1,409 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>{% block title %}EduPredict - Student Analytics Dashboard{% endblock %}</title>
+
+  <!-- Google Fonts: Plus Jakarta Sans -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+
+  <!-- Bootstrap 5.3 CSS -->
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+
+  <!-- Font Awesome 6 Icons -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
+
+  <!-- Custom Master Style System -->
+  <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+
+  <!-- Chart.js 4.4 CDN -->
+  <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.0/dist/chart.umd.min.js"></script>
+
+  {% block extra_head %}{% endblock %}
+</head>
+
+<body class="sidebar-layout">
+  <!-- =========================================================================
+       1. VERTICAL LEFT-SIDE NAVIGATION BAR (Role-Specific Navy Sidebar)
+       ========================================================================= -->
+  <aside class="sidebar-panel" id="appSidebar">
+    <!-- Brand Header -->
+    <div class="sidebar-brand">
+      <div class="brand-logo-icon">
+        <i class="fa-solid fa-graduation-cap"></i>
+      </div>
+      <div class="brand-text">
+        <h5 class="mb-0">EduPredict</h5>
+        <small class="text-secondary" style="font-size: 0.72rem;">Educational Analytics</small>
+      </div>
+    </div>
+
+    <!-- Navigation Menu Items Container -->
+    <div class="sidebar-nav-container">
+
+      <!-- ===================================================================
+           A. STUDENT ROLE SIDEBAR MENU (7 Items)
+           =================================================================== -->
+      {% if session.get('user_role') == 'STUDENT' %}
+        <span class="sidebar-nav-heading">Student Portal</span>
+
+        <!-- 1. Dashboard -->
+        <a href="{{ url_for('student_dashboard') }}" class="sidebar-nav-link {% if request.endpoint == 'student_dashboard' and not active_tab %}active{% endif %}">
+          <i class="fa-solid fa-gauge-high text-primary"></i>
+          <span>1. Dashboard</span>
+        </a>
+
+        <!-- 2. My Profile -->
+        <a href="{{ url_for('student_profile') }}" class="sidebar-nav-link {% if request.endpoint == 'student_profile' %}active{% endif %}">
+          <i class="fa-solid fa-user-pen"></i>
+          <span>2. My Profile</span>
+        </a>
+
+        <!-- 3. Learning Assessment -->
+        <a href="{{ url_for('student_assessment') }}" class="sidebar-nav-link {% if request.endpoint == 'student_assessment' %}active{% endif %}">
+          <i class="fa-solid fa-clipboard-check text-info"></i>
+          <span>3. Learning Assessment</span>
+        </a>
+
+        <!-- 4. Interest Prediction -->
+        <a href="{{ url_for('student_predict') }}" class="sidebar-nav-link {% if request.endpoint == 'student_predict' %}active{% endif %}">
+          <i class="fa-solid fa-brain text-warning"></i>
+          <span>4. Interest Prediction</span>
+        </a>
+
+        <!-- 5. Teaching Recommendations -->
+        <a href="{{ url_for('student_recommendations') }}" class="sidebar-nav-link {% if request.endpoint == 'student_recommendations' %}active{% endif %}">
+          <i class="fa-solid fa-wand-magic-sparkles text-success"></i>
+          <span>5. Recommendations</span>
+        </a>
+
+        <!-- 6. My Prediction History -->
+        <a href="{{ url_for('student_history') }}" class="sidebar-nav-link {% if request.endpoint == 'student_history' or active_tab == 'history' %}active{% endif %}">
+          <i class="fa-solid fa-clock-rotate-left"></i>
+          <span>6. Prediction History</span>
+        </a>
+
+        <!-- 7. Logout -->
+        <div class="sidebar-nav-divider my-2"></div>
+        <a href="{{ url_for('logout') }}" class="sidebar-nav-link text-danger">
+          <i class="fa-solid fa-arrow-right-from-bracket"></i>
+          <span>7. Logout</span>
+        </a>
+
+      <!-- ===================================================================
+           B. FACULTY ROLE SIDEBAR MENU (8 Modules + Logout)
+           =================================================================== -->
+      {% elif session.get('user_role') == 'FACULTY' %}
+        <span class="sidebar-nav-heading">Faculty Portal</span>
+
+        <!-- 1. Dashboard Overview -->
+        <a href="{{ url_for('faculty_dashboard') }}" class="sidebar-nav-link {% if request.endpoint == 'faculty_dashboard' %}active{% endif %}">
+          <i class="fa-solid fa-gauge-high text-success"></i>
+          <span>1. Dashboard Overview</span>
+        </a>
+
+        <!-- 2. Student Management -->
+        <a href="{{ url_for('faculty_students') }}" class="sidebar-nav-link {% if request.endpoint == 'faculty_students' %}active{% endif %}">
+          <i class="fa-solid fa-user-graduate text-primary"></i>
+          <span>2. Student Management</span>
+        </a>
+
+        <!-- 3. Dataset Management -->
+        <a href="{{ url_for('faculty_datasets') }}" class="sidebar-nav-link {% if request.endpoint == 'faculty_datasets' %}active{% endif %}">
+          <i class="fa-solid fa-file-csv text-info"></i>
+          <span>3. Dataset Management</span>
+        </a>
+
+        <!-- 4. Learning Interest Prediction -->
+        <a href="{{ url_for('faculty_predict') }}" class="sidebar-nav-link {% if request.endpoint in ['faculty_predict', 'faculty_assessment'] %}active{% endif %}">
+          <i class="fa-solid fa-brain text-warning"></i>
+          <span>4. Learning Prediction</span>
+        </a>
+
+        <!-- 5. Teaching Methodology Analysis -->
+        <a href="{{ url_for('faculty_methodologies') }}" class="sidebar-nav-link {% if request.endpoint == 'faculty_methodologies' %}active{% endif %}">
+          <i class="fa-solid fa-chalkboard-user text-primary"></i>
+          <span>5. Methodology Analysis</span>
+        </a>
+
+        <!-- 6. Smart Recommendations -->
+        <a href="{{ url_for('faculty_recommendations') }}" class="sidebar-nav-link {% if request.endpoint == 'faculty_recommendations' %}active{% endif %}">
+          <i class="fa-solid fa-lightbulb text-warning"></i>
+          <span>6. Smart Recommendations</span>
+        </a>
+
+        <!-- 7. Analytics and Reports -->
+        <a href="{{ url_for('faculty_reports') }}" class="sidebar-nav-link {% if request.endpoint in ['faculty_reports', 'faculty_subject_analysis', 'faculty_engagement'] %}active{% endif %}">
+          <i class="fa-solid fa-chart-line text-success"></i>
+          <span>7. Analytics &amp; Reports</span>
+        </a>
+
+        <!-- 8. Faculty Profile and Settings -->
+        <a href="{{ url_for('faculty_profile') }}" class="sidebar-nav-link {% if request.endpoint == 'faculty_profile' %}active{% endif %}">
+          <i class="fa-solid fa-id-badge text-info"></i>
+          <span>8. Profile &amp; Settings</span>
+        </a>
+
+        <!-- Logout -->
+        <div class="sidebar-nav-divider my-2"></div>
+        <a href="{{ url_for('logout') }}" class="sidebar-nav-link text-danger">
+          <i class="fa-solid fa-arrow-right-from-bracket"></i>
+          <span>Logout</span>
+        </a>
+
+      <!-- ===================================================================
+           C. ADMIN ROLE SIDEBAR MENU (10 Items)
+           =================================================================== -->
+      {% elif session.get('user_role') == 'ADMIN' %}
+        <span class="sidebar-nav-heading">Administrator Control</span>
+
+        <!-- 1. Admin Dashboard -->
+        <a href="{{ url_for('admin_dashboard') }}" class="sidebar-nav-link {% if request.endpoint == 'admin_dashboard' %}active{% endif %}">
+          <i class="fa-solid fa-shield-halved text-warning"></i>
+          <span>1. Admin Dashboard</span>
+        </a>
+
+        <!-- 2. Student Management -->
+        <a href="{{ url_for('admin_students') }}" class="sidebar-nav-link {% if request.endpoint == 'admin_students' %}active{% endif %}">
+          <i class="fa-solid fa-user-graduate text-primary"></i>
+          <span>2. Student Management</span>
+        </a>
+
+        <!-- 3. Faculty Management -->
+        <a href="{{ url_for('admin_faculty') }}" class="sidebar-nav-link {% if request.endpoint == 'admin_faculty' %}active{% endif %}">
+          <i class="fa-solid fa-chalkboard-user text-success"></i>
+          <span>3. Faculty Management</span>
+        </a>
+
+        <!-- 4. Course Management -->
+        <a href="{{ url_for('admin_courses') }}" class="sidebar-nav-link {% if request.endpoint == 'admin_courses' %}active{% endif %}">
+          <i class="fa-solid fa-graduation-cap text-info"></i>
+          <span>4. Course Management</span>
+        </a>
+
+        <!-- 5. Subject Management -->
+        <a href="{{ url_for('admin_subjects') }}" class="sidebar-nav-link {% if request.endpoint == 'admin_subjects' %}active{% endif %}">
+          <i class="fa-solid fa-book-open text-warning"></i>
+          <span>5. Subject Management</span>
+        </a>
+
+        <!-- 6. Methodology Management -->
+        <a href="{{ url_for('admin_methodologies') }}" class="sidebar-nav-link {% if request.endpoint == 'admin_methodologies' %}active{% endif %}">
+          <i class="fa-solid fa-layer-group text-primary"></i>
+          <span>6. Methodology Mgmt</span>
+        </a>
+
+        <!-- 7. Dataset Management -->
+        <a href="{{ url_for('admin_datasets') }}" class="sidebar-nav-link {% if request.endpoint == 'admin_datasets' %}active{% endif %}">
+          <i class="fa-solid fa-database text-secondary"></i>
+          <span>7. Dataset Management</span>
+        </a>
+
+        <!-- 8. ML Model Overview -->
+        <a href="{{ url_for('admin_model') }}" class="sidebar-nav-link {% if request.endpoint == 'admin_model' %}active{% endif %}">
+          <i class="fa-solid fa-robot text-danger"></i>
+          <span>8. ML Model Overview</span>
+        </a>
+
+        <!-- 9. System Settings -->
+        <a href="{{ url_for('admin_settings') }}" class="sidebar-nav-link {% if request.endpoint == 'admin_settings' %}active{% endif %}">
+          <i class="fa-solid fa-gear text-light"></i>
+          <span>9. System Settings</span>
+        </a>
+
+        <!-- 10. Logout -->
+        <div class="sidebar-nav-divider my-2"></div>
+        <a href="{{ url_for('logout') }}" class="sidebar-nav-link text-danger">
+          <i class="fa-solid fa-arrow-right-from-bracket"></i>
+          <span>10. Logout</span>
+        </a>
+
+      <!-- ===================================================================
+           D. PUBLIC / GUEST MENU (Fallback)
+           =================================================================== -->
+      {% else %}
+        <span class="sidebar-nav-heading">Platform Access</span>
+        <a href="{{ url_for('index') }}" class="sidebar-nav-link {% if request.endpoint == 'index' %}active{% endif %}">
+          <i class="fa-solid fa-house"></i>
+          <span>Home / Portals</span>
+        </a>
+        <a href="{{ url_for('student_login') }}" class="sidebar-nav-link">
+          <i class="fa-solid fa-user-graduate text-primary"></i>
+          <span>Student Sign In</span>
+        </a>
+        <a href="{{ url_for('faculty_login') }}" class="sidebar-nav-link">
+          <i class="fa-solid fa-chalkboard-user text-success"></i>
+          <span>Faculty Sign In</span>
+        </a>
+        <a href="{{ url_for('about') }}" class="sidebar-nav-link {% if request.endpoint == 'about' %}active{% endif %}">
+          <i class="fa-solid fa-circle-info"></i>
+          <span>About Project</span>
+        </a>
+      {% endif %}
+
+    </div>
+
+    <!-- Sidebar User / Profile Footer -->
+    <div class="sidebar-user-footer">
+      {% if session.get('user_id') %}
+      <div class="sidebar-user-card">
+        <div class="d-flex align-items-center gap-2 overflow-hidden">
+          <div class="sidebar-user-avatar" style="background-color: {% if session.get('user_role') == 'ADMIN' %}#d97706{% elif session.get('user_role') == 'FACULTY' %}#059669{% else %}#1e40af{% endif %};">
+            {{ session.get('user_name', 'U')[0]|upper }}
+          </div>
+          <div class="overflow-hidden">
+            <div class="text-white fw-bold small text-truncate" style="max-width: 120px;">
+              {{ session.get('user_name', 'User') }}
+            </div>
+            <span class="badge" style="background-color: {% if session.get('user_role') == 'ADMIN' %}#f59e0b; color: #000{% elif session.get('user_role') == 'FACULTY' %}#10b981; color: #fff{% else %}#3b82f6; color: #fff{% endif %}; font-size: 0.65rem;">
+              {{ session.get('user_role', 'STUDENT') }}
+            </span>
+          </div>
+        </div>
+        <a href="{{ url_for('logout') }}" class="btn btn-sm btn-outline-danger p-1 px-2" title="Sign Out">
+          <i class="fa-solid fa-arrow-right-from-bracket"></i>
+        </a>
+      </div>
+      {% else %}
+      <div class="p-1">
+        <a href="{{ url_for('index') }}" class="btn btn-primary btn-sm w-100 fw-bold py-2 shadow-sm" style="background-color: var(--blue-700); border-color: var(--blue-700);">
+          <i class="fa-solid fa-right-to-bracket me-1"></i> Choose Portal
+        </a>
+      </div>
+      {% endif %}
+    </div>
+  </aside>
+
+  <!-- Mobile Backdrop Overlay -->
+  <div class="sidebar-backdrop" id="sidebarBackdrop"></div>
+
+  <!-- =========================================================================
+       2. RIGHT MAIN CONTENT AREA
+       ========================================================================= -->
+  <div class="sidebar-main-content" id="appMainContent">
+    <!-- Top Header Bar -->
+    <header class="sidebar-top-header">
+      <div class="d-flex align-items-center">
+        <!-- Mobile Sidebar Toggle Button -->
+        <button type="button" class="btn btn-outline-secondary btn-sm d-lg-none me-3" id="sidebarToggle" aria-label="Toggle navigation">
+          <i class="fa-solid fa-bars"></i>
+        </button>
+
+        <!-- Dynamic Header Title / Breadcrumbs -->
+        <div>
+          <div class="d-flex align-items-center gap-2">
+            <span class="text-muted small fw-semibold">EduPredict</span>
+            <span class="text-muted small">&bull;</span>
+            <span class="text-primary small fw-bold">{% block breadcrumb %}Dashboard{% endblock %}</span>
+          </div>
+          <h5 class="fw-bold mb-0 text-dark">{% block header_title %}Analytics Platform{% endblock %}</h5>
+        </div>
+      </div>
+
+      <!-- Right Header Status & Action Controls -->
+      <div class="d-flex align-items-center gap-2">
+        <span class="badge d-none d-md-inline-flex align-items-center gap-1 py-2 px-3" style="background-color: #ecfdf5; color: #059669; border: 1px solid #a7f3d0; font-size: 0.75rem;">
+          <i class="fa-solid fa-circle-check"></i>
+          <span>Random Forest: <strong>89.5% Accuracy</strong></span>
+        </span>
+
+        {% if session.get('user_id') %}
+        <div class="dropdown">
+          <button class="btn btn-light btn-sm fw-semibold border px-3 py-2 dropdown-toggle d-flex align-items-center gap-2" type="button" data-bs-toggle="dropdown" aria-expanded="false">
+            <span class="rounded-circle d-inline-flex align-items-center justify-content-center text-white fw-bold" style="width: 24px; height: 24px; background-color: var(--blue-700); font-size: 0.75rem;">
+              {{ session.get('user_name', 'U')[0]|upper }}
+            </span>
+            <span class="d-none d-sm-inline">{{ session.get('user_name', 'Account') }}</span>
+          </button>
+          <ul class="dropdown-menu dropdown-menu-end shadow-sm border-0" style="border-radius: 10px;">
+            <li class="px-3 py-2 border-bottom">
+              <strong class="d-block text-dark small">{{ session.get('user_name') }}</strong>
+              <small class="text-muted">{{ session.get('user_email') }}</small>
+            </li>
+            {% if session.get('user_role') == 'ADMIN' %}
+            <li><a class="dropdown-item py-2 small" href="{{ url_for('admin_dashboard') }}"><i class="fa-solid fa-shield-halved text-warning me-2"></i>Admin Dashboard</a></li>
+            {% elif session.get('user_role') == 'FACULTY' %}
+            <li><a class="dropdown-item py-2 small" href="{{ url_for('faculty_dashboard') }}"><i class="fa-solid fa-chalkboard-user text-success me-2"></i>Faculty Dashboard</a></li>
+            {% else %}
+            <li><a class="dropdown-item py-2 small" href="{{ url_for('student_dashboard') }}"><i class="fa-solid fa-user-graduate text-primary me-2"></i>Student Dashboard</a></li>
+            <li><a class="dropdown-item py-2 small" href="{{ url_for('student_profile') }}"><i class="fa-solid fa-user-pen text-info me-2"></i>My Profile</a></li>
+            <li><a class="dropdown-item py-2 small" href="{{ url_for('student_history') }}"><i class="fa-solid fa-clock-rotate-left text-secondary me-2"></i>Prediction History</a></li>
+            {% endif %}
+            <li><hr class="dropdown-divider my-1"></li>
+            <li><a class="dropdown-item py-2 small text-danger" href="{{ url_for('logout') }}"><i class="fa-solid fa-arrow-right-from-bracket me-2"></i>Sign Out</a></li>
+          </ul>
+        </div>
+        {% else %}
+        <a href="{{ url_for('index') }}" class="btn btn-outline-primary btn-sm fw-semibold px-3 py-2 rounded-2">
+          <i class="fa-solid fa-right-to-bracket me-1"></i> Sign In
+        </a>
+        {% endif %}
+      </div>
+    </header>
+
+    <!-- Flash Notifications Container -->
+    <div class="px-3 px-lg-4 pt-3">
+      {% with messages = get_flashed_messages(with_categories=true) %}
+        {% if messages %}
+          {% for category, message in messages %}
+            <div class="alert alert-{{ category if category != 'error' else 'danger' }} alert-dismissible fade show shadow-sm border-0 rounded-3 mb-3 d-flex align-items-center" role="alert">
+              <i class="fa-solid fa-circle-info me-2 fa-lg"></i>
+              <div>{{ message }}</div>
+              <button type="button" class="btn-close" data-bs-dismiss="alert" aria-label="Close"></button>
+            </div>
+          {% endfor %}
+        {% endif %}
+      {% endwith %}
+    </div>
+
+    <!-- Main Page Content Block -->
+    <main class="flex-grow-1 p-3 p-lg-4">
+      {% block content %}{% endblock %}
+    </main>
+
+    <!-- Professional Academic Dashboard Footer -->
+    <footer class="py-3 px-4 bg-white border-top d-flex flex-column flex-md-row justify-content-between align-items-center text-muted small">
+      <div>
+        &copy; 2026 EduPredict &bull; Master of Computer Applications (MCA) Major Project
+      </div>
+      <div class="mt-2 mt-md-0">
+        <span>1,000 Enrolled Students</span> &bull;
+        <span>25 Degrees</span> &bull;
+        <span>35 Subjects</span> &bull;
+        <span>20 Methodologies</span> &bull;
+        <span class="text-success fw-bold">89.5% Random Forest Accuracy</span>
+      </div>
+    </footer>
+  </div>
+
+  <!-- Bootstrap 5 Bundle JS -->
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+
+  <!-- Sidebar Toggle Script -->
+  <script>
+    document.addEventListener("DOMContentLoaded", function() {
+      const toggleBtn = document.getElementById("sidebarToggle");
+      const backdrop = document.getElementById("sidebarBackdrop");
+      const layout = document.querySelector(".sidebar-layout");
+
+      if (toggleBtn && layout) {
+        toggleBtn.addEventListener("click", function() {
+          layout.classList.toggle("sidebar-open");
+        });
+      }
+
+      if (backdrop && layout) {
+        backdrop.addEventListener("click", function() {
+          layout.classList.remove("sidebar-open");
+        });
+      }
+    });
+  </script>
+
+  {% block extra_scripts %}{% endblock %}
+  {% block scripts %}{% endblock %}
+</body>
+</html>

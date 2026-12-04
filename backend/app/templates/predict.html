@@ -1,0 +1,285 @@
+{% extends "dashboard_base.html" %}
+
+{% block title %}Interest Prediction - Machine Learning Assessment{% endblock %}
+{% block header_title %}Student Learning Interest Prediction{% endblock %}
+{% block breadcrumb %}Interest Prediction{% endblock %}
+
+{% block content %}
+<!-- Page Header Welcome Banner -->
+<div class="dashboard-header-card p-4 mb-4">
+  <div class="row align-items-center g-3">
+    <div class="col-lg-8">
+      <div class="d-flex align-items-center gap-2 mb-2">
+        <span class="badge px-2 py-1"
+          style="background-color: rgba(255,255,255,0.18); font-size: 0.72rem; letter-spacing: 0.05em; font-weight: 700;">
+          <i class="fa-solid fa-brain me-1"></i> MACHINE LEARNING INFERENCE
+        </span>
+        <span class="badge px-2 py-1"
+          style="background-color: #ecfdf5; color: #059669; font-size: 0.72rem; font-weight: 700;">
+          <i class="fa-solid fa-circle-check me-1"></i> Balanced Random Forest &bull; 89.5% Accuracy
+        </span>
+      </div>
+      <h3 class="fw-bold mb-1 text-white">
+        Predict Student Learning Interest (Low, Medium, High)
+      </h3>
+      <p class="text-white-50 mb-0 small" style="max-width: 680px; line-height: 1.5;">
+        Input student academic indicators and behavioral metrics. Our trained classifier will predict the learning
+        interest tier and prescribe the most effective empirical teaching methodology.
+      </p>
+    </div>
+    <div class="col-lg-4 text-lg-end">
+      <div class="d-flex flex-wrap gap-2 justify-content-lg-end">
+        <a href="{{ url_for('recommendations_view') }}" class="btn btn-light fw-bold text-primary shadow-sm px-3 py-2">
+          <i class="fa-solid fa-wand-magic-sparkles me-1 text-primary"></i> Recommendation Rules
+        </a>
+        <a href="{{ url_for('dataset_view') }}" class="btn btn-outline-light fw-semibold px-3 py-2">
+          <i class="fa-solid fa-database me-1"></i> Dataset Preview
+        </a>
+      </div>
+    </div>
+  </div>
+</div>
+
+<div class="row g-4">
+  <!-- Main Prediction Form Column -->
+  <div class="col-lg-8">
+    <div class="card analytics-card p-4">
+      <!-- Quick Fill Presets Bar -->
+      <div class="d-flex flex-wrap align-items-center justify-content-between pb-3 mb-3 border-bottom gap-2">
+        <div>
+          <h6 class="fw-bold text-dark mb-0">
+            <i class="fa-solid fa-sliders text-primary me-2"></i>Student Profile &amp; Assessment Form
+          </h6>
+          <small class="text-muted">Start Assessment: Enter custom indicators or choose a quick test preset.</small>
+        </div>
+        <div class="d-flex flex-wrap gap-2">
+          <button type="button" class="preset-btn" onclick="applyPreset('high')">
+            <i class="fa-solid fa-bolt text-success me-1"></i> High Performing
+          </button>
+          <button type="button" class="preset-btn" onclick="applyPreset('average')">
+            <i class="fa-solid fa-bolt text-warning me-1"></i> Average Student
+          </button>
+          <button type="button" class="preset-btn" onclick="applyPreset('atrisk')">
+            <i class="fa-solid fa-bolt text-danger me-1"></i> At-Risk Student
+          </button>
+        </div>
+      </div>
+
+      <!-- Form Submission -->
+      <form action="{{ url_for('predict') }}" method="POST" id="predictionForm">
+        <!-- Section 1: Target Subject & Student Identity -->
+        <div class="row g-3 mb-4">
+          <div class="col-md-6">
+            <label class="form-label fw-bold text-dark small">Student Name / Identifier</label>
+            <div class="input-group">
+              <span class="input-group-text bg-light text-muted"><i class="fa-solid fa-user"></i></span>
+              <input type="text" name="student_name" id="student_name" class="form-control"
+                value="{% if student and student.full_name %}{{ student.full_name }}{% else %}Student{% endif %}"
+                required>
+            </div>
+          </div>
+          <div class="col-md-6">
+            <label class="form-label fw-bold text-dark small">Target Curriculum Subject</label>
+            <div class="input-group">
+              <span class="input-group-text bg-light text-muted"><i class="fa-solid fa-book"></i></span>
+              <select name="subject" id="subject" class="form-select" required>
+                {% for subj in subjects %}
+                <option value="{{ subj }}" {% if loop.first %}selected{% endif %}>{{ subj }}</option>
+                {% endfor %}
+              </select>
+            </div>
+          </div>
+        </div>
+
+        <!-- Section 2: Demographic Profile -->
+        <div class="row g-3 mb-4">
+          <div class="col-sm-6 col-md-3">
+            <label class="form-label fw-bold text-dark small">Program Level</label>
+            <select name="course_type" id="course_type" class="form-select">
+              <option value="Masters" selected>Masters (MCA/M.Sc)</option>
+              <option value="UG">Undergraduate (BCA/B.Sc)</option>
+            </select>
+          </div>
+          <div class="col-sm-6 col-md-3">
+            <label class="form-label fw-bold text-dark small">Academic Year</label>
+            <select name="year_of_study" id="year_of_study" class="form-select">
+              <option value="1st Year">1st Year</option>
+              <option value="2nd Year" selected>2nd Year</option>
+              <option value="3rd Year">3rd Year</option>
+            </select>
+          </div>
+          <div class="col-sm-6 col-md-3">
+            <label class="form-label fw-bold text-dark small">Age Group</label>
+            <select name="age_group" id="age_group" class="form-select">
+              <option value="18-21">18-21</option>
+              <option value="22-25" selected>22-25</option>
+            </select>
+          </div>
+          <div class="col-sm-6 col-md-3">
+            <label class="form-label fw-bold text-dark small">Gender</label>
+            <select name="gender" id="gender" class="form-select">
+              <option value="Male" selected>Male</option>
+              <option value="Female">Female</option>
+            </select>
+          </div>
+        </div>
+
+        <div class="sidebar-nav-divider my-3"></div>
+
+        <!-- Section 3: Academic & Behavioral Predictors -->
+        <h6 class="fw-bold text-dark mb-3">
+          <i class="fa-solid fa-chart-line text-primary me-2"></i>Academic &amp; Behavioral Indicators
+        </h6>
+
+        <!-- 1. Prior Marks -->
+        <div class="mb-3 p-3 rounded-3 bg-light border">
+          <div class="d-flex justify-content-between align-items-center mb-1">
+            <label class="form-label fw-bold text-dark small mb-0">
+              <i class="fa-solid fa-award text-warning me-1"></i> Prior Academic Score (%)
+            </label>
+            <span class="badge bg-white text-dark border fw-bold fs-6" id="prior_marks_display">80%</span>
+          </div>
+          <input type="range" class="form-range" min="30" max="100" step="1" id="prior_marks_range" value="80"
+            oninput="syncRange('prior_marks', this.value, '%')">
+          <input type="hidden" name="prior_marks" id="prior_marks" value="80.0">
+          <small class="text-muted">Prerequisite exam score or previous semester percentage.</small>
+        </div>
+
+        <!-- 2. Weekly Study Hours -->
+        <div class="mb-3 p-3 rounded-3 bg-light border">
+          <div class="d-flex justify-content-between align-items-center mb-1">
+            <label class="form-label fw-bold text-dark small mb-0">
+              <i class="fa-solid fa-clock text-primary me-1"></i> Weekly Self-Study Hours (hrs/wk)
+            </label>
+            <span class="badge bg-white text-dark border fw-bold fs-6" id="study_hours_display">8.5 hrs</span>
+          </div>
+          <input type="range" class="form-range" min="1" max="25" step="0.5" id="study_hours_range" value="8.5"
+            oninput="syncRange('study_hours', this.value, ' hrs')">
+          <input type="hidden" name="study_hours" id="study_hours" value="8.5">
+          <small class="text-muted">Hours dedicated to individual problem-solving, reading, and labs outside
+            lectures.</small>
+        </div>
+
+        <!-- 3. Attendance Percentage -->
+        <div class="mb-4 p-3 rounded-3 bg-light border">
+          <div class="d-flex justify-content-between align-items-center mb-1">
+            <label class="form-label fw-bold text-dark small mb-0">
+              <i class="fa-solid fa-calendar-check text-success me-1"></i> Classroom Attendance Rate (%)
+            </label>
+            <span class="badge bg-white text-dark border fw-bold fs-6" id="attendance_display">85%</span>
+          </div>
+          <input type="range" class="form-range" min="40" max="100" step="1" id="attendance_range" value="85"
+            oninput="syncRange('attendance', this.value, '%')">
+          <input type="hidden" name="attendance" id="attendance" value="85.0">
+          <small class="text-muted">Cumulative semester lecture attendance percentage.</small>
+        </div>
+
+        <!-- Submit Button -->
+        <button type="submit" class="btn btn-primary btn-lg w-100 fw-bold py-3 shadow-sm"
+          style="background-color: var(--blue-700); border-color: var(--blue-700); border-radius: 10px;">
+          <i class="fa-solid fa-wand-magic-sparkles me-2"></i> Predict Student Learning Interest
+        </button>
+      </form>
+    </div>
+  </div>
+
+  <!-- Information & Pipeline Sidebar Column -->
+  <div class="col-lg-4">
+    <!-- Architecture Info Card -->
+    <div class="card analytics-card p-4 mb-4">
+      <h6 class="fw-bold text-dark mb-2">
+        <i class="fa-solid fa-microchip text-primary me-2"></i>Machine Learning Model
+      </h6>
+      <p class="small text-muted mb-3" style="line-height: 1.6;">
+        Trained on <strong>7,000 empirical interaction decisions</strong> from 1,000 university students using a
+        Balanced Random Forest Classifier.
+      </p>
+      <div class="p-2 rounded bg-light border mb-2 small d-flex justify-content-between">
+        <span class="text-muted">Algorithm:</span>
+        <strong class="text-dark">Balanced Random Forest</strong>
+      </div>
+      <div class="p-2 rounded bg-light border mb-2 small d-flex justify-content-between">
+        <span class="text-muted">Test Accuracy:</span>
+        <strong class="text-success">89.50%</strong>
+      </div>
+      <div class="p-2 rounded bg-light border mb-2 small d-flex justify-content-between">
+        <span class="text-muted">Macro F1 Score:</span>
+        <strong class="text-dark">0.9012</strong>
+      </div>
+      <div class="p-2 rounded bg-light border small d-flex justify-content-between">
+        <span class="text-muted">Target Classes:</span>
+        <span class="fw-bold text-primary">Low &bull; Medium &bull; High</span>
+      </div>
+    </div>
+
+    <!-- Target Tier Explanations -->
+    <div class="card analytics-card p-4">
+      <h6 class="fw-bold text-dark mb-3">
+        <i class="fa-solid fa-layer-group text-primary me-2"></i>Target Output Classes
+      </h6>
+
+      <div class="d-flex align-items-start gap-2 mb-3">
+        <span class="badge" style="background-color: #ecfdf5; color: #059669; border: 1px solid #a7f3d0;">High</span>
+        <p class="small text-muted mb-0">High intrinsic interest. Recommends Project-Based Learning and advanced
+          challenges.</p>
+      </div>
+
+      <div class="d-flex align-items-start gap-2 mb-3">
+        <span class="badge" style="background-color: #fffbeb; color: #d97706; border: 1px solid #fde68a;">Medium</span>
+        <p class="small text-muted mb-0">Moderate engagement. Recommends PowerPoint visual diagrams and structured
+          modeling.</p>
+      </div>
+
+      <div class="d-flex align-items-start gap-2">
+        <span class="badge" style="background-color: #fef2f2; color: #dc2626; border: 1px solid #fecaca;">Low
+          (At-Risk)</span>
+        <p class="small text-muted mb-0">At-risk cohort. Recommends Chalk &amp; Talk scaffolding and low-stakes
+          Interactive Quizzes.</p>
+      </div>
+    </div>
+  </div>
+</div>
+{% endblock %}
+
+{% block extra_scripts %}
+<script>
+  function syncRange(field, val, suffix) {
+    document.getElementById(field).value = val;
+    document.getElementById(field + '_display').innerText = val + suffix;
+  }
+
+  function applyPreset(type) {
+    if (type === 'high') {
+      document.getElementById('student_name').value = 'Kavitha Raman';
+      syncRange('prior_marks', 92, '%');
+      document.getElementById('prior_marks_range').value = 92;
+      syncRange('study_hours', 14.5, ' hrs');
+      document.getElementById('study_hours_range').value = 14.5;
+      syncRange('attendance', 95, '%');
+      document.getElementById('attendance_range').value = 95;
+      document.getElementById('course_type').value = 'Masters';
+      document.getElementById('year_of_study').value = '2nd Year';
+    } else if (type === 'average') {
+      document.getElementById('student_name').value = 'Suresh Nair';
+      syncRange('prior_marks', 72, '%');
+      document.getElementById('prior_marks_range').value = 72;
+      syncRange('study_hours', 7.5, ' hrs');
+      document.getElementById('study_hours_range').value = 7.5;
+      syncRange('attendance', 80, '%');
+      document.getElementById('attendance_range').value = 80;
+      document.getElementById('course_type').value = 'Masters';
+      document.getElementById('year_of_study').value = '1st Year';
+    } else if (type === 'atrisk') {
+      document.getElementById('student_name').value = 'Rahul Verma';
+      syncRange('prior_marks', 45, '%');
+      document.getElementById('prior_marks_range').value = 45;
+      syncRange('study_hours', 2.5, ' hrs');
+      document.getElementById('study_hours_range').value = 2.5;
+      syncRange('attendance', 58, '%');
+      document.getElementById('attendance_range').value = 58;
+      document.getElementById('course_type').value = 'UG';
+      document.getElementById('year_of_study').value = '1st Year';
+    }
+  }
+</script>
+{% endblock %}

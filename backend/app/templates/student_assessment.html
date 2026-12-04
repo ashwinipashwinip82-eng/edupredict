@@ -1,0 +1,243 @@
+{% extends "dashboard_base.html" %}
+
+{% block title %}Learning Assessment - EduPredict{% endblock %}
+{% block header_title %}Student Learning Assessment Form{% endblock %}
+{% block breadcrumb %}Learning Assessment{% endblock %}
+
+{% block content %}
+<div class="row justify-content-center">
+  <div class="col-lg-10">
+    <!-- Header Card -->
+    <div class="dashboard-header-card p-4 mb-4">
+      <div class="row align-items-center">
+        <div class="col-md-8">
+          <span class="badge px-3 py-1 rounded-pill mb-2" style="background-color: rgba(255,255,255,0.2); font-weight: 700;">
+            <i class="fa-solid fa-clipboard-check me-1"></i> LEARNING ASSESSMENT ENGINE
+          </span>
+          <h3 class="fw-bold text-white mb-1">Evaluate Learning Interest &amp; Methodology Fit</h3>
+          <p class="text-light-emphasis mb-0 small" style="color: #cbd5e1;">
+            Enter your academic performance, engagement indicators, and preferred curriculum parameters to generate a Random Forest prediction.
+          </p>
+        </div>
+        <div class="col-md-4 text-md-end mt-3 mt-md-0">
+          <span class="badge bg-success-subtle text-success p-2 px-3 fw-bold rounded-pill">
+            <i class="fa-solid fa-circle-check me-1"></i> Random Forest 89.5% Verified
+          </span>
+        </div>
+      </div>
+    </div>
+
+    <!-- Assessment Form Card -->
+    <div class="card shadow-sm rounded-4 border-0 overflow-hidden" style="border: 1.5px solid #e2e8f0 !important;">
+      <div class="card-body p-4 p-md-5 bg-white">
+        <form method="POST" action="{{ url_for('student_predict') }}" id="assessmentForm">
+          
+          <!-- SECTION 1: Personal & Curriculum Information -->
+          <div class="mb-4">
+            <div class="d-flex align-items-center gap-2 mb-3 pb-2 border-bottom">
+              <span class="badge bg-primary text-white rounded-circle p-2" style="width: 28px; height: 28px; display: inline-flex; align-items: center; justify-content: center;">1</span>
+              <h5 class="fw-bold text-dark mb-0">Curriculum &amp; Demographic Selection</h5>
+            </div>
+
+            <div class="row g-3">
+              <!-- Student Name -->
+              <div class="col-md-6">
+                <label for="student_name" class="form-label fw-bold text-dark small">Student Full Name</label>
+                <input type="text" class="form-control" id="student_name" name="student_name"
+                       value="{{ profile.full_name if profile else session.get('user_name', 'Student') }}" required>
+              </div>
+
+              <!-- Subject Selection (35 Subjects) -->
+              <div class="col-md-6">
+                <label for="subject" class="form-label fw-bold text-dark small">Target Curriculum Subject <span class="text-danger">*</span></label>
+                <select class="form-select form-select-lg fw-semibold" id="subject" name="subject" required style="border: 1.5px solid #2563eb;">
+                  {% for s in subjects %}
+                  <option value="{{ s }}" {% if s == 'Data Structures and Algorithms (DSA)' or s == 'Data Structures & Algorithms' %}selected{% endif %}>{{ s }}</option>
+                  {% endfor %}
+                </select>
+              </div>
+
+              <!-- Course Category -->
+              <div class="col-md-4">
+                <label for="course_category" class="form-label fw-bold text-dark small">Course Category</label>
+                <select class="form-select" id="course_category" name="course_category" onchange="updateCourseList()">
+                  <option value="Computer Applications" selected>Computer Applications</option>
+                  <option value="Engineering">Engineering &amp; Technology</option>
+                  <option value="Other">Management / Other</option>
+                </select>
+              </div>
+
+              <!-- Enrolled Course -->
+              <div class="col-md-4">
+                <label for="course" class="form-label fw-bold text-dark small">Enrolled Course / Degree</label>
+                <select class="form-select" id="course" name="course" required>
+                  {% for c in courses %}
+                  <option value="{{ c.name }}" {% if profile and profile.course == c.name %}selected{% endif %}>{{ c.name }}</option>
+                  {% endfor %}
+                </select>
+              </div>
+
+              <!-- Year of Study -->
+              <div class="col-md-4">
+                <label for="year_of_study" class="form-label fw-bold text-dark small">Year of Study</label>
+                <select class="form-select" id="year_of_study" name="year_of_study" required>
+                  <option value="1st Year" {% if profile and profile.year_of_study == '1st Year' %}selected{% endif %}>1st Year</option>
+                  <option value="2nd Year" {% if profile and profile.year_of_study == '2nd Year' or not profile %}selected{% endif %}>2nd Year</option>
+                  <option value="3rd Year" {% if profile and profile.year_of_study == '3rd Year' %}selected{% endif %}>3rd Year</option>
+                  <option value="4th Year" {% if profile and profile.year_of_study == '4th Year' %}selected{% endif %}>4th Year</option>
+                </select>
+              </div>
+
+              <!-- Preferred Language of Instruction (12 Options) -->
+              <div class="col-md-4">
+                <label for="preferred_language" class="form-label fw-bold text-dark small">Language of Instruction</label>
+                <select class="form-select" id="preferred_language" name="preferred_language" required>
+                  {% for lang in ['English', 'Kannada', 'Hindi', 'Tamil', 'Telugu', 'Malayalam', 'Marathi', 'Bengali', 'Gujarati', 'Punjabi', 'Urdu', 'Other'] %}
+                  <option value="{{ lang }}" {% if profile and profile.preferred_language == lang %}selected{% endif %}>{{ lang }}</option>
+                  {% endfor %}
+                </select>
+              </div>
+
+              <!-- Age Group -->
+              <div class="col-md-4">
+                <label for="age_group" class="form-label fw-bold text-dark small">Age Group</label>
+                <select class="form-select" id="age_group" name="age_group">
+                  <option value="18-21" {% if profile and profile.age_group == '18-21' %}selected{% endif %}>18-21 Years</option>
+                  <option value="22-25" {% if profile and profile.age_group == '22-25' or not profile %}selected{% endif %}>22-25 Years</option>
+                  <option value="26-30" {% if profile and profile.age_group == '26-30' %}selected{% endif %}>26-30 Years</option>
+                </select>
+              </div>
+
+              <!-- Gender -->
+              <div class="col-md-4">
+                <label for="gender" class="form-label fw-bold text-dark small">Gender</label>
+                <select class="form-select" id="gender" name="gender">
+                  <option value="Male" {% if profile and profile.gender == 'Male' or not profile %}selected{% endif %}>Male</option>
+                  <option value="Female" {% if profile and profile.gender == 'Female' %}selected{% endif %}>Female</option>
+                  <option value="Other" {% if profile and profile.gender == 'Other' %}selected{% endif %}>Other</option>
+                </select>
+              </div>
+            </div>
+          </div>
+
+          <!-- SECTION 2: Academic Performance Indicators -->
+          <div class="mb-4">
+            <div class="d-flex align-items-center gap-2 mb-3 pb-2 border-bottom">
+              <span class="badge bg-success text-white rounded-circle p-2" style="width: 28px; height: 28px; display: inline-flex; align-items: center; justify-content: center;">2</span>
+              <h5 class="fw-bold text-dark mb-0">Academic Performance Indicators (ML Features)</h5>
+            </div>
+
+            <div class="row g-4">
+              <!-- Prior Marks -->
+              <div class="col-md-4">
+                <label for="prior_marks" class="form-label fw-bold text-dark small d-flex justify-content-between">
+                  <span>Prior Academic Score:</span>
+                  <span class="text-primary fw-bold" id="prior_marks_val">82%</span>
+                </label>
+                <input type="range" class="form-range" id="prior_marks" name="prior_marks" min="30" max="100" value="82"
+                       oninput="document.getElementById('prior_marks_val').innerText = this.value + '%'">
+                <div class="d-flex justify-content-between text-muted" style="font-size: 0.72rem;">
+                  <span>30% (Pass)</span>
+                  <span>70% (First Class)</span>
+                  <span>100% (Distinction)</span>
+                </div>
+              </div>
+
+              <!-- Weekly Study Hours -->
+              <div class="col-md-4">
+                <label for="study_hours" class="form-label fw-bold text-dark small d-flex justify-content-between">
+                  <span>Weekly Self-Study:</span>
+                  <span class="text-primary fw-bold" id="study_hours_val">10.5 hrs/wk</span>
+                </label>
+                <input type="range" class="form-range" id="study_hours" name="study_hours" min="1" max="30" step="0.5" value="10.5"
+                       oninput="document.getElementById('study_hours_val').innerText = this.value + ' hrs/wk'">
+                <div class="d-flex justify-content-between text-muted" style="font-size: 0.72rem;">
+                  <span>1 hr (Low)</span>
+                  <span>12 hrs (Avg)</span>
+                  <span>30 hrs (High)</span>
+                </div>
+              </div>
+
+              <!-- Attendance Percentage -->
+              <div class="col-md-4">
+                <label for="attendance" class="form-label fw-bold text-dark small d-flex justify-content-between">
+                  <span>Lecture Attendance:</span>
+                  <span class="text-primary fw-bold" id="attendance_val">88%</span>
+                </label>
+                <input type="range" class="form-range" id="attendance" name="attendance" min="40" max="100" value="88"
+                       oninput="document.getElementById('attendance_val').innerText = this.value + '%'">
+                <div class="d-flex justify-content-between text-muted" style="font-size: 0.72rem;">
+                  <span>40% (Shortage)</span>
+                  <span>75% (Mandatory)</span>
+                  <span>100% (Full)</span>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- SECTION 3: Engagement & Pedagogical Indicators -->
+          <div class="mb-4">
+            <div class="d-flex align-items-center gap-2 mb-3 pb-2 border-bottom">
+              <span class="badge bg-warning text-dark rounded-circle p-2" style="width: 28px; height: 28px; display: inline-flex; align-items: center; justify-content: center;">3</span>
+              <h5 class="fw-bold text-dark mb-0">Engagement &amp; Classroom Indicators</h5>
+            </div>
+
+            <div class="row g-3">
+              <!-- Quiz Participation Rate -->
+              <div class="col-md-4">
+                <label for="quiz_participation" class="form-label fw-bold text-dark small">Quiz Participation Rate (%)</label>
+                <input type="number" class="form-control" id="quiz_participation" name="quiz_participation" min="0" max="100" value="85" required>
+              </div>
+
+              <!-- Assignment Completion Rate -->
+              <div class="col-md-4">
+                <label for="assignment_completion" class="form-label fw-bold text-dark small">Assignment Completion Rate (%)</label>
+                <input type="number" class="form-control" id="assignment_completion" name="assignment_completion" min="0" max="100" value="90" required>
+              </div>
+
+              <!-- Time Spent on LMS -->
+              <div class="col-md-4">
+                <label for="lms_hours" class="form-label fw-bold text-dark small">Time Spent on LMS (hrs/week)</label>
+                <input type="number" class="form-control" id="lms_hours" name="lms_hours" min="0" max="40" step="0.5" value="7.5" required>
+              </div>
+
+              <!-- Student Feedback Score -->
+              <div class="col-md-6">
+                <label for="feedback_score" class="form-label fw-bold text-dark small">Student Course Feedback Rating (1-5)</label>
+                <select class="form-select" id="feedback_score" name="feedback_score" required>
+                  <option value="5.0">5.0 - Excellent (Highly Engaged)</option>
+                  <option value="4.0" selected>4.0 - Good (Active Learner)</option>
+                  <option value="3.0">3.0 - Moderate (Average Satisfaction)</option>
+                  <option value="2.0">2.0 - Fair (Needs Support)</option>
+                  <option value="1.0">1.0 - Poor (At-Risk)</option>
+                </select>
+              </div>
+
+              <!-- Current Teaching Methodology -->
+              <div class="col-md-6">
+                <label for="current_methodology" class="form-label fw-bold text-dark small">Currently Used Teaching Method</label>
+                <select class="form-select" id="current_methodology" name="current_methodology" required>
+                  {% for m in methodologies %}
+                  <option value="{{ m.name }}">{{ m.name }}</option>
+                  {% endfor %}
+                </select>
+              </div>
+            </div>
+          </div>
+
+          <!-- Submit Action Button -->
+          <div class="pt-4 border-top text-center">
+            <button type="submit" class="btn btn-primary btn-lg fw-bold px-5 py-3 shadow rounded-3" style="background-color: #1e40af; font-size: 1.15rem;">
+              <i class="fa-solid fa-wand-magic-sparkles me-2"></i> Predict Learning Interest &amp; Get Recommendations
+            </button>
+            <div class="small text-muted mt-2">
+              <i class="fa-solid fa-shield-halved text-success me-1"></i> Executes verified Balanced Random Forest Classifier (89.5% Test Accuracy)
+            </div>
+          </div>
+
+        </form>
+      </div>
+    </div>
+  </div>
+</div>
+{% endblock %}

@@ -1,0 +1,188 @@
+{% extends "base.html" %}
+
+{% block title %}Faculty Registration - EduPredict Platform{% endblock %}
+
+{% block content %}
+<div class="row justify-content-center py-5">
+  <div class="col-md-10 col-lg-8">
+    <div class="card shadow-lg rounded-4 overflow-hidden" style="border: 1.5px solid #cbd5e1;">
+      <!-- Formal Oxford Academic Header -->
+      <div class="p-4 text-center text-white" style="background-color: #064e3b; border-bottom: 2px solid #059669;">
+        <div class="rounded-circle p-3 d-inline-flex align-items-center justify-content-center mb-2" style="width: 60px; height: 60px; background-color: rgba(255, 255, 255, 0.15); border: 1.5px solid rgba(255, 255, 255, 0.25);">
+          <i class="fa-solid fa-chalkboard-user fa-2x" style="color: #a7f3d0;"></i>
+        </div>
+        <h4 class="fw-bold mb-1">Teacher / Faculty Account Registration</h4>
+        <p class="small mb-0" style="color: #d1fae5 !important;">Register your faculty profile to access classroom pedagogical analytics, comparative methodology evaluations, and student interest predictions.</p>
+      </div>
+
+      <div class="card-body p-4 p-md-5 bg-white">
+        <!-- Approval Clarification Notice -->
+        <div class="p-3 mb-4 rounded-3 d-flex align-items-start gap-2" style="background-color: #ecfdf5; border: 1.5px solid #a7f3d0;">
+          <i class="fa-solid fa-circle-info text-success mt-1"></i>
+          <div>
+            <strong class="text-dark small d-block">Institutional Verification Policy:</strong>
+            <small class="text-muted" style="font-size: 0.8rem;">
+              New faculty registrations are placed in a <strong>Pending Approval</strong> state. An authorized System Administrator will review and approve your account before you can log in to the Faculty Portal.
+            </small>
+          </div>
+        </div>
+
+        <form method="POST" action="{{ url_for('faculty_register') }}">
+          <div class="row g-3">
+            <!-- Full Name -->
+            <div class="col-md-6">
+              <label for="full_name" class="form-label fw-bold text-dark" style="font-size: 0.9rem;">Full Name (with Title) <span class="text-danger">*</span></label>
+              <div class="input-group">
+                <span class="input-group-text bg-light text-muted border-end-0" style="border: 1.5px solid #cbd5e1; border-right: none;"><i class="fa-solid fa-user-tie"></i></span>
+                <input type="text" class="form-control border-start-0 ps-0" id="full_name" name="full_name" 
+                       placeholder="e.g. Dr. Ramesh Kumar" required value="{{ form.get('full_name', '') if form else '' }}"
+                       style="border: 1.5px solid #cbd5e1; border-left: none;">
+              </div>
+            </div>
+
+            <!-- Faculty / Employee ID -->
+            <div class="col-md-6">
+              <label for="faculty_id" class="form-label fw-bold text-dark" style="font-size: 0.9rem;">Institutional Faculty ID <span class="text-danger">*</span></label>
+              <div class="input-group">
+                <span class="input-group-text bg-light text-muted border-end-0" style="border: 1.5px solid #cbd5e1; border-right: none;"><i class="fa-solid fa-id-badge"></i></span>
+                <input type="text" class="form-control border-start-0 ps-0" id="faculty_id" name="faculty_id" 
+                       placeholder="e.g. FAC-2026-088" required value="{{ form.get('faculty_id', '') if form else '' }}"
+                       style="border: 1.5px solid #cbd5e1; border-left: none;">
+              </div>
+            </div>
+
+            <!-- Institutional Email Address -->
+            <div class="col-md-6">
+              <label for="email" class="form-label fw-bold text-dark" style="font-size: 0.9rem;">Institutional Email Address <span class="text-danger">*</span></label>
+              <div class="input-group">
+                <span class="input-group-text bg-light text-muted border-end-0" style="border: 1.5px solid #cbd5e1; border-right: none;"><i class="fa-solid fa-envelope"></i></span>
+                <input type="email" class="form-control border-start-0 ps-0" id="email" name="email" 
+                       placeholder="e.g. prof.ramesh@university.edu" required value="{{ form.get('email', '') if form else '' }}"
+                       style="border: 1.5px solid #cbd5e1; border-left: none;">
+              </div>
+            </div>
+
+            <!-- Department -->
+            <div class="col-md-6">
+              <label for="department" class="form-label fw-bold text-dark" style="font-size: 0.9rem;">Department <span class="text-danger">*</span></label>
+              <div class="input-group">
+                <span class="input-group-text bg-light text-muted border-end-0" style="border: 1.5px solid #cbd5e1; border-right: none;"><i class="fa-solid fa-building-columns"></i></span>
+                <select class="form-select border-start-0 ps-0" id="department" name="department" required
+                        style="border: 1.5px solid #cbd5e1; border-left: none;">
+                  <option value="Computer Science & Engineering">Computer Science &amp; Engineering</option>
+                  <option value="Computer Applications (MCA/BCA)" selected>Computer Applications (MCA/BCA)</option>
+                  <option value="Information Science & Engineering">Information Science &amp; Engineering</option>
+                  <option value="Artificial Intelligence & Data Science">Artificial Intelligence &amp; Data Science</option>
+                  <option value="Electronics & Communication">Electronics &amp; Communication</option>
+                  <option value="Electrical Engineering">Electrical Engineering</option>
+                  <option value="Mechanical Engineering">Mechanical Engineering</option>
+                  <option value="Civil Engineering">Civil Engineering</option>
+                  <option value="Mathematics & Computing">Mathematics &amp; Computing</option>
+                </select>
+              </div>
+            </div>
+
+            <!-- Designation -->
+            <div class="col-md-6">
+              <label for="designation" class="form-label fw-bold text-dark" style="font-size: 0.9rem;">Designation / Academic Rank <span class="text-danger">*</span></label>
+              <div class="input-group">
+                <span class="input-group-text bg-light text-muted border-end-0" style="border: 1.5px solid #cbd5e1; border-right: none;"><i class="fa-solid fa-briefcase"></i></span>
+                <select class="form-select border-start-0 ps-0" id="designation" name="designation" required
+                        style="border: 1.5px solid #cbd5e1; border-left: none;">
+                  <option value="Assistant Professor" selected>Assistant Professor</option>
+                  <option value="Associate Professor">Associate Professor</option>
+                  <option value="Professor">Professor</option>
+                  <option value="Head of Department (HoD)">Head of Department (HoD)</option>
+                  <option value="Senior Lecturer">Senior Lecturer</option>
+                  <option value="Guest Faculty / Adjunct">Guest Faculty / Adjunct</option>
+                </select>
+              </div>
+            </div>
+
+            <!-- Specialization -->
+            <div class="col-md-6">
+              <label for="specialization" class="form-label fw-bold text-dark" style="font-size: 0.9rem;">Academic Specialization <span class="text-danger">*</span></label>
+              <div class="input-group">
+                <span class="input-group-text bg-light text-muted border-end-0" style="border: 1.5px solid #cbd5e1; border-right: none;"><i class="fa-solid fa-star"></i></span>
+                <input type="text" class="form-control border-start-0 ps-0" id="specialization" name="specialization" 
+                       placeholder="e.g. Data Structures, Machine Learning, DBMS" required value="{{ form.get('specialization', '') if form else 'Database Systems & Data Structures' }}"
+                       style="border: 1.5px solid #cbd5e1; border-left: none;">
+              </div>
+            </div>
+
+            <!-- Assigned Courses -->
+            <div class="col-12">
+              <label for="assigned_courses" class="form-label fw-bold text-dark" style="font-size: 0.9rem;">Assigned Courses / Degrees <span class="text-danger">*</span></label>
+              <div class="input-group">
+                <span class="input-group-text bg-light text-muted border-end-0" style="border: 1.5px solid #cbd5e1; border-right: none;"><i class="fa-solid fa-graduation-cap"></i></span>
+                <input type="text" class="form-control border-start-0 ps-0" id="assigned_courses" name="assigned_courses" 
+                       placeholder="e.g. MCA, BCA, B.Tech CSE" required value="{{ form.get('assigned_courses', '') if form else 'MCA, BCA, B.Tech CSE' }}"
+                       style="border: 1.5px solid #cbd5e1; border-left: none;">
+              </div>
+              <small class="text-muted" style="font-size: 0.75rem;">List the degree programs you teach, separated by commas.</small>
+            </div>
+
+            <!-- Assigned Subjects -->
+            <div class="col-12">
+              <label for="assigned_subjects" class="form-label fw-bold text-dark" style="font-size: 0.9rem;">Assigned Curriculum Subjects <span class="text-danger">*</span></label>
+              <div class="input-group">
+                <span class="input-group-text bg-light text-muted border-end-0" style="border: 1.5px solid #cbd5e1; border-right: none;"><i class="fa-solid fa-book-open"></i></span>
+                <input type="text" class="form-control border-start-0 ps-0" id="assigned_subjects" name="assigned_subjects" 
+                       placeholder="e.g. Database Management Systems (DBMS), Data Structures & Algorithms" required 
+                       value="{{ form.get('assigned_subjects', '') if form else 'Database Management Systems (DBMS), Data Structures & Algorithms, Operating Systems' }}"
+                       style="border: 1.5px solid #cbd5e1; border-left: none;">
+              </div>
+              <small class="text-muted" style="font-size: 0.75rem;">Enter the subjects you instruct, separated by commas.</small>
+            </div>
+
+            <!-- Current Teaching Methodologies Used -->
+            <div class="col-12">
+              <label for="teaching_methodologies_used" class="form-label fw-bold text-dark" style="font-size: 0.9rem;">Teaching Methodologies Currently Practiced <span class="text-danger">*</span></label>
+              <div class="input-group">
+                <span class="input-group-text bg-light text-muted border-end-0" style="border: 1.5px solid #cbd5e1; border-right: none;"><i class="fa-solid fa-chalkboard"></i></span>
+                <input type="text" class="form-control border-start-0 ps-0" id="teaching_methodologies_used" name="teaching_methodologies_used" 
+                       placeholder="e.g. Chalk & Talk, Project-Based Learning, Interactive Quizzes" required
+                       value="{{ form.get('teaching_methodologies_used', '') if form else 'Chalk & Talk, Project-Based Learning, Interactive Quizzes' }}"
+                       style="border: 1.5px solid #cbd5e1; border-left: none;">
+              </div>
+            </div>
+
+            <!-- Password -->
+            <div class="col-md-6">
+              <label for="password" class="form-label fw-bold text-dark" style="font-size: 0.9rem;">Password <span class="text-danger">*</span></label>
+              <div class="input-group">
+                <span class="input-group-text bg-light text-muted border-end-0" style="border: 1.5px solid #cbd5e1; border-right: none;"><i class="fa-solid fa-lock"></i></span>
+                <input type="password" class="form-control border-start-0 ps-0" id="password" name="password" 
+                       placeholder="Min. 6 characters" required minlength="6"
+                       style="border: 1.5px solid #cbd5e1; border-left: none;">
+              </div>
+            </div>
+
+            <!-- Confirm Password -->
+            <div class="col-md-6">
+              <label for="confirm_password" class="form-label fw-bold text-dark" style="font-size: 0.9rem;">Confirm Password <span class="text-danger">*</span></label>
+              <div class="input-group">
+                <span class="input-group-text bg-light text-muted border-end-0" style="border: 1.5px solid #cbd5e1; border-right: none;"><i class="fa-solid fa-shield-halved"></i></span>
+                <input type="password" class="form-control border-start-0 ps-0" id="confirm_password" name="confirm_password" 
+                       placeholder="Re-enter password" required minlength="6"
+                       style="border: 1.5px solid #cbd5e1; border-left: none;">
+              </div>
+            </div>
+
+            <div class="col-12 mt-4">
+              <button type="submit" class="btn btn-success btn-lg w-100 fw-bold shadow-sm py-2" style="background-color: #059669; border-color: #059669;">
+                <i class="fa-solid fa-paper-plane me-2"></i> Submit Faculty Registration for Approval
+              </button>
+            </div>
+          </div>
+        </form>
+
+        <div class="text-center mt-4 pt-3 border-top" style="border-color: #cbd5e1 !important;">
+          <span class="text-muted small">Already approved by administration?</span>
+          <a href="{{ url_for('faculty_login') }}" class="fw-bold ms-1 text-success text-decoration-none">Faculty Sign In Here</a>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+{% endblock %}

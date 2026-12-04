@@ -1,0 +1,111 @@
+{% extends "dashboard_base.html" %}
+
+{% block title %}Course Management - Admin Portal{% endblock %}
+{% block header_title %}Degree &amp; Course Management Catalogue{% endblock %}
+{% block breadcrumb %}Course Management{% endblock %}
+
+{% block content %}
+<div class="row g-4">
+  <!-- Left Column: Add Course Form -->
+  <div class="col-lg-4">
+    <div class="card shadow-sm border-0 rounded-4 p-4 bg-white" style="border: 1.5px solid #e2e8f0 !important;">
+      <h5 class="fw-bold text-dark mb-3"><i class="fa-solid fa-plus-circle text-primary me-2"></i>Add Academic Course</h5>
+      <form method="POST" action="{{ url_for('admin_courses') }}">
+        <div class="mb-3">
+          <label for="name" class="form-label fw-bold text-dark small">Course Name <span class="text-danger">*</span></label>
+          <input type="text" class="form-control" id="name" name="name" placeholder="e.g. Master of Computer Applications (MCA)" required>
+        </div>
+
+        <div class="mb-3">
+          <label for="code" class="form-label fw-bold text-dark small">Course Code <span class="text-danger">*</span></label>
+          <input type="text" class="form-control text-uppercase" id="code" name="code" placeholder="e.g. MCA-NEW" required>
+        </div>
+
+        <div class="mb-3">
+          <label for="category" class="form-label fw-bold text-dark small">Discipline Category <span class="text-danger">*</span></label>
+          <select class="form-select" id="category" name="category" required>
+            <option value="Computer Applications" selected>Computer Applications</option>
+            <option value="Engineering">Engineering &amp; Technology</option>
+            <option value="Other">Management, Commerce &amp; Other</option>
+          </select>
+        </div>
+
+        <div class="mb-3">
+          <label for="degree_level" class="form-label fw-bold text-dark small">Degree Level <span class="text-danger">*</span></label>
+          <select class="form-select" id="degree_level" name="degree_level" required>
+            <option value="Undergraduate">Undergraduate (UG)</option>
+            <option value="Postgraduate" selected>Postgraduate (PG)</option>
+            <option value="Diploma">Diploma / Polytechnic</option>
+            <option value="Other">Other Level</option>
+          </select>
+        </div>
+
+        <div class="mb-3">
+          <label for="department" class="form-label fw-bold text-dark small">Department <span class="text-danger">*</span></label>
+          <input type="text" class="form-control" id="department" name="department" placeholder="e.g. Computer Science & Applications" required>
+        </div>
+
+        <div class="mb-4">
+          <label for="duration_years" class="form-label fw-bold text-dark small">Duration (Years)</label>
+          <input type="number" class="form-control" id="duration_years" name="duration_years" min="1" max="6" value="2" required>
+        </div>
+
+        <button type="submit" class="btn btn-primary fw-bold w-100 py-2 shadow-sm" style="background-color: #1e40af;">
+          <i class="fa-solid fa-plus me-1"></i> Add Degree Course
+        </button>
+      </form>
+    </div>
+  </div>
+
+  <!-- Right Column: Courses Catalogue Table -->
+  <div class="col-lg-8">
+    <div class="card shadow-sm border-0 rounded-4 overflow-hidden" style="border: 1.5px solid #e2e8f0 !important;">
+      <div class="card-header bg-white py-3 px-4 border-bottom d-flex justify-content-between align-items-center">
+        <div>
+          <h5 class="fw-bold mb-0 text-dark"><i class="fa-solid fa-graduation-cap text-indigo me-2"></i>Academic Courses Catalogue ({{ courses|length }})</h5>
+          <small class="text-muted">Organized across Engineering, Computer Applications, and Other disciplines.</small>
+        </div>
+      </div>
+
+      <div class="card-body p-0">
+        <div class="table-responsive">
+          <table class="table table-hover align-middle mb-0">
+            <thead class="table-light text-secondary small text-uppercase">
+              <tr>
+                <th class="ps-4">Code</th>
+                <th>Course Name</th>
+                <th>Category</th>
+                <th>Level</th>
+                <th>Department</th>
+                <th class="pe-4 text-end">Action</th>
+              </tr>
+            </thead>
+            <tbody>
+              {% for c in courses %}
+              <tr>
+                <td class="ps-4 fw-bold text-primary"><code>{{ c.code }}</code></td>
+                <td class="fw-bold text-dark">{{ c.name }}</td>
+                <td>
+                  <span class="badge {% if c.category == 'Computer Applications' %}bg-primary-subtle text-primary{% elif c.category == 'Engineering' %}bg-success-subtle text-success{% else %}bg-secondary-subtle text-secondary{% endif %} rounded-pill px-2 py-1">
+                    {{ c.category }}
+                  </span>
+                </td>
+                <td class="small text-muted">{{ c.degree_level }}</td>
+                <td class="small text-muted">{{ c.department }}</td>
+                <td class="pe-4 text-end">
+                  <form method="POST" action="{{ url_for('admin_delete_course', course_id=c.id) }}" class="d-inline" onsubmit="return confirm('Delete course {{ c.code }}?');">
+                    <button type="submit" class="btn btn-sm btn-outline-danger" title="Delete Course">
+                      <i class="fa-solid fa-trash"></i>
+                    </button>
+                  </form>
+                </td>
+              </tr>
+              {% endfor %}
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+{% endblock %}

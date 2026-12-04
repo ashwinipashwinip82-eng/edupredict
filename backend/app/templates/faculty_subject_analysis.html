@@ -1,0 +1,50 @@
+{% extends "dashboard_base.html" %}
+
+{% block title %}Subject-wise Analysis - EduPredict{% endblock %}
+{% block header_title %}Subject-wise Methodology &amp; Interest Analysis{% endblock %}
+{% block breadcrumb %}Subject Analysis{% endblock %}
+
+{% block content %}
+<div class="card shadow-sm border-0 rounded-4 overflow-hidden mb-4" style="border: 1.5px solid #e2e8f0 !important;">
+  <div class="card-header bg-white py-3 px-4 border-bottom">
+    <h5 class="fw-bold mb-0 text-dark">
+      <i class="fa-solid fa-chart-column text-success me-2"></i>Curriculum Subject Effectiveness Matrix (N=7,000 Interactions)
+    </h5>
+    <small class="text-muted">Displays empirically determined highest-ranking teaching methodology for each curriculum subject.</small>
+  </div>
+  <div class="card-body p-0">
+    <div class="table-responsive">
+      <table class="table table-hover align-middle mb-0">
+        <thead class="table-light text-secondary small text-uppercase">
+          <tr>
+            <th class="ps-4">Curriculum Subject</th>
+            <th>Chalk &amp; Talk</th>
+            <th>PowerPoint</th>
+            <th>Flipped Classroom</th>
+            <th>Project-Based</th>
+            <th>Interactive Quiz</th>
+            <th class="pe-4">Optimal Teaching Strategy</th>
+          </tr>
+        </thead>
+        <tbody>
+          {% for row in subject_matrix %}
+          <tr>
+            <td class="ps-4 fw-bold text-dark">{{ row.subject }}</td>
+            <td>{{ row.ratings.get('Chalk and Talk', 4.0) }}</td>
+            <td>{{ row.ratings.get('PowerPoint', 3.95) }}</td>
+            <td>{{ row.ratings.get('Flipped Classroom', 4.0) }}</td>
+            <td>{{ row.ratings.get('Project-Based Learning', 4.0) }}</td>
+            <td>{{ row.ratings.get('Interactive Quiz', 3.97) }}</td>
+            <td class="pe-4">
+              <span class="badge rounded-pill px-3 py-1 fw-bold text-white" style="background-color: {{ row.color }};">
+                {{ row.optimal_method }} ({{ row.optimal_score }})
+              </span>
+            </td>
+          </tr>
+          {% endfor %}
+        </tbody>
+      </table>
+    </div>
+  </div>
+</div>
+{% endblock %}
